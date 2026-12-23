@@ -21,7 +21,7 @@
         <item quantity="other">Xóa %1$d khoảnh khắc?</item>
     </plurals>
     <string name="audio_bookmarks_delete_moments_message">Các khoảnh khắc đã chọn sẽ bị xóa vĩnh viễn.</string>
-    <string name="easter_egg_thank_you">Cảm ơn bạn đã sử dụng PixelPlayer! ❤️</string>
+    <string name="easter_egg_thank_you">Cảm ơn bạn đã sử dụng Pixelx! ❤️</string>
     <string name="word_delimiter_section_title">Từ phân tách hiện tại</string>
     <string name="word_delimiter_section_subtitle">Các từ khóa này tách tên nghệ sĩ khi có khoảng trắng hai bên. Không phân biệt hoa thường. Nhấn để xóa.</string>
     <string name="word_delimiter_empty">Chưa cấu hình từ phân tách nào</string>
@@ -172,7 +172,7 @@
     <string name="crash_report_stack_preview_label">Xem trước nhật ký lỗi (Stack trace):</string>
     <string name="crash_report_clipboard_label">Sao chép nhật ký lỗi vào bộ nhớ tạm</string>
     <string name="toast_crash_log_copied">Đã sao chép nhật ký lỗi</string>
-    <string name="crash_report_share_subject">Báo cáo sự cố PixelPlayer</string>
+    <string name="crash_report_share_subject">Báo cáo sự cố Pixelx</string>
     <string name="crash_report_share_chooser">Chia sẻ nhật ký sự cố qua</string>
     <string name="action_copy">Sao chép</string>
     <string name="action_share">Chia sẻ</string>
@@ -193,11 +193,9 @@
     <string name="no_genres_available">Không có thể loại nào</string>
     <string name="about_tagline">Trình phát nhạc tinh tế, tự do và mạnh mẽ.</string>
     <string name="about_version_format">Phiên bản %1$s</string>
-    <string name="about_contributions_format">%1$d đóng góp</string>
     <string name="screen_about">Thông tin ứng dụng</string>
     <string name="about_maintainer_title">Người duy trì dự án</string>
-    <string name="about_maintainer_subtitle">Duy trì bản FOSS và bản gốc.</string>
-    <string name="about_project_title">Dự án PixelPlayer</string>
+    <string name="about_project_title">Dự án Pixelx</string>
     <string name="about_project_subtitle">Mã nguồn mở hoàn toàn theo giấy phép GPL.</string>
     <string name="about_link_source_title">Mã nguồn GitHub</string>
     <string name="about_licenses_title">Giấy phép mã nguồn mở</string>
@@ -224,15 +222,7 @@
     <string name="about_signal_open_source">Mã nguồn mở</string>
     <string name="about_signal_community_first">Ưu tiên cộng đồng</string>
     <string name="about_signal_material3">Thiết kế Material You</string>
-    <string name="about_support_eyebrow">Hỗ trợ dự án</string>
-    <string name="about_support_title">Ủng hộ PixelPlayer</string>
-    <string name="about_support_body">Giúp duy trì, đánh giá và kiểm thử phiên bản FOSS trên các thiết bị Android thực tế.</string>
-    <string name="about_support_chip_foss">FOSS</string>
-    <string name="about_support_chip_ci">Máy chủ CI/CD</string>
-    <string name="about_support_chip_streaming">Truyền phát</string>
-    <string name="about_support_cta">Ủng hộ dự án</string>
     <string name="cd_open_github_profile">Mở trang GitHub</string>
-    <string name="cd_open_telegram_profile">Mở trang Telegram</string>
     <string name="cd_contributor_avatar">Ảnh đại diện của %1$s</string>
     <string name="cd_contributor_icon">Biểu tượng của %1$s</string>
     <string name="screen_subsonic_dashboard_title">Bảng điều khiển Subsonic</string>
@@ -252,7 +242,7 @@
     <string name="dash_libraries_more_count">+%1$d thư viện khác</string>
     <string name="dash_libraries_change">Thay đổi</string>
     <string name="dash_libraries_load_failed">Không thể tải danh sách thư viện</string>
-    <string name="dash_libraries_sheet_subtitle">Chọn các thư viện bạn muốn đồng bộ vào PixelPlayer.</string>
+    <string name="dash_libraries_sheet_subtitle">Chọn các thư viện bạn muốn đồng bộ vào Pixelx.</string>
     <string name="dash_libraries_all_subtitle">Đồng bộ tất cả các thư viện âm nhạc có sẵn.</string>
     <string name="dash_libraries_folder_subtitle">Đồng bộ theo thư mục cụ thể.</string>
     <string name="dash_libraries_sync_needed">Cần đồng bộ để cập nhật</string>

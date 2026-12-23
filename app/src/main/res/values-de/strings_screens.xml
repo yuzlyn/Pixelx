@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">%1$d Beiträge</string>
     <string name="about_licenses_title">Lizenzen &amp; Namensnennung</string>
     <string name="about_licenses_subtitle">Open-Source-Bibliotheken, Schriftarten und mitgelieferte Daten</string>
     <string name="about_licenses_sheet_subtitle">Software, Schriftarten und Daten von Drittanbietern, die in dieser App enthalten sind.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">Schließen</string>
     <string name="licenses_cd_copy">Lizenztext kopieren</string>
     <string name="about_link_source_title">Quellcode</string>
-    <string name="about_maintainer_subtitle">Betreuung der FOSS- und der ursprünglichen/nicht-FOSS-Version.</string>
     <string name="about_maintainer_title">Maintainer</string>
     <string name="about_project_subtitle">Quellcode, Releases und Einstiegspunkte für die Community.</string>
     <string name="about_project_title">Projekt</string>
     <string name="about_signal_community_first">Community first</string>
     <string name="about_signal_material3">Material 3 Expressiv</string>
     <string name="about_signal_open_source">Open Source</string>
-    <string name="about_support_body">Hilf mit, die FOSS-Version gepflegt, geprüft und auf echten Android-Geräten getestet zu halten.</string>
-    <string name="about_support_chip_ci">CI und Releases</string>
-    <string name="about_support_chip_foss">FOSS-Pflege</string>
-    <string name="about_support_chip_streaming">Selbst gehostete Musik</string>
-    <string name="about_support_cta">Auf GitHub sponsern</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">Lokale Musik zuerst, selbst gehostetes Streaming und Material-3-Handwerk in einem FOSS-Player.</string>
     <string name="about_version_format">Version v%1$s</string>
     <string name="accounts_unable_open_screen">Dieser Bildschirm ist gerade nicht verfügbar.</string>
@@ -85,7 +77,6 @@
     <string name="cd_next_step">Weiter</string>
     <string name="cd_no_search_results">Keine Ergebnisse</string>
     <string name="cd_open_github_profile">GitHub-Profil öffnen</string>
-    <string name="cd_open_telegram_profile">Telegram-Profil öffnen</string>
     <string name="cd_options">Optionen</string>
     <string name="cd_play_album">Album abspielen</string>
     <string name="cd_play_artist">Künstler abspielen</string>
@@ -229,7 +220,7 @@
     <string name="setup_navbar_footer">Änderbar unter Einstellungen &gt; Darstellung &gt; NavBar-Stil.</string>
     <string name="setup_permission_alarms_title">Alarme &amp; Erinnerungen</string>
     <string name="setup_battery_optimization_title">Akku-Optimierung</string>
-    <string name="setup_battery_optimization_description">Manche Geräte beenden Apps im Hintergrund aggressiv. Akku-Optimierung für PixelPlayer deaktivieren, damit die Wiedergabe nicht unterbrochen wird.</string>
+    <string name="setup_battery_optimization_description">Manche Geräte beenden Apps im Hintergrund aggressiv. Akku-Optimierung für Pixelx deaktivieren, damit die Wiedergabe nicht unterbrochen wird.</string>
     <string name="setup_disable_battery_optimization">Optimierung deaktivieren</string>
     <string name="setup_permission_granted">Berechtigung erteilt</string>
     <string name="setup_permission_media_title">Medienberechtigung</string>
@@ -277,15 +268,14 @@
     <string name="word_delimiter_toast_invalid">Bereits vorhanden oder ungültig</string>
     <string name="word_delimiter_toast_reset">Wort-Trennzeichen zurückgesetzt</string>
     <string name="word_delimiters_screen_title">Wort-Trennzeichen</string>
-    <string name="easter_egg_thank_you">Danke, dass du PixelPlayer verwendest!</string>
-    <string name="setup_external_services_subtitle">PixelPlayer funktioniert standardmäßig offline. Aktiviere nur die Abfragen, die du möchtest.</string>
-    <string name="setup_permission_media_description">PixelPlayer benötigt Zugriff auf deine Audiodateien, um deine Musikbibliothek aufzubauen.</string>
-    <string name="setup_permission_alarms_description">Optional, aber empfehlenswert, wenn du den Sleep Timer nutzt und möchtest, dass PixelPlayer die Wiedergabe auf die Minute genau beendet.</string>
-    <string name="setup_backup_have_description">Wenn du bereits ein PixelPlayer-Backup hast, stelle es jetzt wieder her und überspringe den Großteil der restlichen Einrichtung auf diesem Gerät.</string>
-    <string name="setup_theme_dark_description">Das standardmäßige dunkle Material-3-Design für PixelPlayer.</string>
-    <string name="home_empty_placeholder_subtitle">Dein Mix erscheint hier, sobald PixelPlayer Songs findet oder eine Quelle synchronisiert.</string>
-    <string name="crash_report_share_subject">PixelPlayer-Absturzbericht</string>
-    <string name="about_support_title">PixelPlayer unterstützen</string>
+    <string name="easter_egg_thank_you">Danke, dass du Pixelx verwendest!</string>
+    <string name="setup_external_services_subtitle">Pixelx funktioniert standardmäßig offline. Aktiviere nur die Abfragen, die du möchtest.</string>
+    <string name="setup_permission_media_description">Pixelx benötigt Zugriff auf deine Audiodateien, um deine Musikbibliothek aufzubauen.</string>
+    <string name="setup_permission_alarms_description">Optional, aber empfehlenswert, wenn du den Sleep Timer nutzt und möchtest, dass Pixelx die Wiedergabe auf die Minute genau beendet.</string>
+    <string name="setup_backup_have_description">Wenn du bereits ein Pixelx-Backup hast, stelle es jetzt wieder her und überspringe den Großteil der restlichen Einrichtung auf diesem Gerät.</string>
+    <string name="setup_theme_dark_description">Das standardmäßige dunkle Material-3-Design für Pixelx.</string>
+    <string name="home_empty_placeholder_subtitle">Dein Mix erscheint hier, sobald Pixelx Songs findet oder eine Quelle synchronisiert.</string>
+    <string name="crash_report_share_subject">Pixelx-Absturzbericht</string>
     <string name="dash_jellyfin_sync_favorites_title">Favoriten synchronisieren</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Beidseitige Synchronisierung von Favoriten mit Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoriten mit Jellyfin synchronisiert</string>

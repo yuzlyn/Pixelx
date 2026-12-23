@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">%1$d bidrag.</string>
     <string name="about_licenses_title">Lisenser og kreditering</string>
     <string name="about_licenses_subtitle">Biblioteker med åpen kildekode, skrifttyper og medfølgende data</string>
     <string name="about_licenses_sheet_subtitle">Tredjepartsprogramvare, skrifttyper og data som følger med denne appen.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">Lukk</string>
     <string name="licenses_cd_copy">Kopier lisenstekst</string>
     <string name="about_link_source_title">Kildekode</string>
-    <string name="about_maintainer_subtitle">Vedlikehold av FOSS-utgaven og den opprinnelige, ikke-FOSS-utgaven.</string>
     <string name="about_maintainer_title">Vedlikeholdere</string>
     <string name="about_project_subtitle">Kildekode, utgivelser og veier inn i fellesskapet.</string>
     <string name="about_project_title">Prosjekt</string>
     <string name="about_signal_community_first">Samfunnet først</string>
     <string name="about_signal_material3">Material 3 ekspressiv</string>
     <string name="about_signal_open_source">Åpen kildekode</string>
-    <string name="about_support_body">Bidra til at FOSS-utgaven blir vedlikeholdt, gjennomgått og testet på ekte Android-enheter.</string>
-    <string name="about_support_chip_ci">CI og utgivelser</string>
-    <string name="about_support_chip_foss">FOSS-vedlikehold</string>
-    <string name="about_support_chip_streaming">Selvhostet musikk</string>
-    <string name="about_support_cta">Støtt på GitHub</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">Lokal musikk først, selvhostet strømming og Material 3-håndverk i én FOSS-spiller.</string>
     <string name="about_version_format">Versjon v%1$s</string>
     <string name="accounts_unable_open_screen">Kan ikke åpne denne skjermen akkurat nå.</string>
@@ -85,7 +77,6 @@
     <string name="cd_next_step">Neste</string>
     <string name="cd_no_search_results">Ingen resultater</string>
     <string name="cd_open_github_profile">Åpne GitHub-profil</string>
-    <string name="cd_open_telegram_profile">Åpne Telegram-profil</string>
     <string name="cd_options">Alternativer</string>
     <string name="cd_play_album">Spill album</string>
     <string name="cd_play_artist">Spill artist</string>
@@ -277,15 +268,14 @@
     <string name="word_delimiter_toast_invalid">Finnes allerede eller er ugyldig</string>
     <string name="word_delimiter_toast_reset">Orddelimitere tilbakestilt til standard</string>
     <string name="word_delimiters_screen_title">Orddelimitere</string>
-    <string name="easter_egg_thank_you">Takk for at du bruker PixelPlayer!</string>
-    <string name="setup_external_services_subtitle">PixelPlayer fungerer offline som standard. Aktiver bare oppslagene du vil ha.</string>
-    <string name="setup_permission_media_description">PixelPlayer trenger tilgang til lydfilene dine for å bygge musikkbiblioteket ditt.</string>
-    <string name="setup_permission_alarms_description">Valgfritt, men anbefalt hvis du bruker Sleep timer og vil at PixelPlayer skal stoppe avspillingen nøyaktig i tide.</string>
-    <string name="setup_backup_have_description">Hvis du allerede har en PixelPlayer-sikkerhetskopi, kan du gjenopprette den nå og hoppe over det meste av resten av oppsettet på denne enheten.</string>
-    <string name="setup_theme_dark_description">Standard mørkt Material 3-utseende for PixelPlayer.</string>
-    <string name="home_empty_placeholder_subtitle">Miksen din vises her når PixelPlayer finner sanger eller synkroniserer en kilde.</string>
-    <string name="crash_report_share_subject">Krasjrapport for PixelPlayer</string>
-    <string name="about_support_title">Støtt PixelPlayer</string>
+    <string name="easter_egg_thank_you">Takk for at du bruker Pixelx!</string>
+    <string name="setup_external_services_subtitle">Pixelx fungerer offline som standard. Aktiver bare oppslagene du vil ha.</string>
+    <string name="setup_permission_media_description">Pixelx trenger tilgang til lydfilene dine for å bygge musikkbiblioteket ditt.</string>
+    <string name="setup_permission_alarms_description">Valgfritt, men anbefalt hvis du bruker Sleep timer og vil at Pixelx skal stoppe avspillingen nøyaktig i tide.</string>
+    <string name="setup_backup_have_description">Hvis du allerede har en Pixelx-sikkerhetskopi, kan du gjenopprette den nå og hoppe over det meste av resten av oppsettet på denne enheten.</string>
+    <string name="setup_theme_dark_description">Standard mørkt Material 3-utseende for Pixelx.</string>
+    <string name="home_empty_placeholder_subtitle">Miksen din vises her når Pixelx finner sanger eller synkroniserer en kilde.</string>
+    <string name="crash_report_share_subject">Krasjrapport for Pixelx</string>
     <string name="dash_jellyfin_sync_favorites_title">Synkroniser favoritter</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Toveis synkronisering av likte sanger med Jellyfin-favoritter</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoritter synkronisert med Jellyfin</string>

@@ -10,9 +10,6 @@
   <a href="https://github.com/PixelPlayerHQ/PixelPlayer/releases">
     <img src="https://img.shields.io/github/downloads/PixelPlayerHQ/PixelPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
   </a>
-  <a href="https://github.com/sponsors/lostf1sh">
-    <img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors">
-  </a>
   <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11+">
   <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 license">
 </p>
@@ -121,10 +118,6 @@ In Obtainium, add `https://github.com/PixelPlayerHQ/PixelPlayer` as a new source
 1. In PixelPlayerOSS, open **Settings → Backup & Restore → Export Backup**. Save the `.pxpl` file outside the app and keep the password if you encrypted it.
 2. Install PixelPlayer alongside PixelPlayerOSS. No uninstall is required. During setup, restore the backup or use **Settings → Backup & Restore → Import Backup**.
 3. Let the library scan finish and check your playlists, favorites and listening history. Sign back into your servers and download any offline tracks again. Keep the old app and the backup until you have verified the transfer.
-
-## Support
-
-If PixelPlayer is useful to you, you can support ongoing development through [GitHub Sponsors](https://github.com/sponsors/lostf1sh).
 
 ## Project Structure
 

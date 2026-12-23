@@ -4,7 +4,7 @@
 <string name="do_not_show_again">不再提示</string>
 <string name="dismiss">关闭</string>
 <string name="all_files_access_title">需要特殊权限</string>
-<string name="all_files_access_description">为了编辑歌曲元数据（mp3文件），PixelPlayer需要全部文件访问权限，以此直接修改歌曲标签。请在下一界面授予权限，启用元数据编辑功能。</string>
+<string name="all_files_access_description">为了编辑歌曲元数据（mp3文件），Pixelx需要全部文件访问权限，以此直接修改歌曲标签。请在下一界面授予权限，启用元数据编辑功能。</string>
 <string name="grant_permission_button">授予权限</string>
 <string name="error">错误</string>
 <string name="ok">确定</string>

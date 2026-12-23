@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">%1$d مساهمة</string>
     <string name="about_licenses_title">التراخيص والإسناد</string>
     <string name="about_licenses_subtitle">المكتبات مفتوحة المصدر والخطوط والبيانات المضمّنة</string>
     <string name="about_licenses_sheet_subtitle">برامج الجهات الخارجية والخطوط والبيانات المضمّنة في هذا التطبيق.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">إغلاق</string>
     <string name="licenses_cd_copy">نسخ نص الترخيص</string>
     <string name="about_link_source_title">الكود المصدري</string>
-    <string name="about_maintainer_subtitle">الشخص الذي يقف وراء PixelPlayer.</string>
     <string name="about_maintainer_title">المشرف الرئيسي</string>
     <string name="about_project_subtitle">الكود المصدري والإصدارات ونقاط الدخول إلى المجتمع.</string>
     <string name="about_project_title">المشروع</string>
     <string name="about_signal_community_first">المجتمع أولاً</string>
     <string name="about_signal_material3">تصميم Material 3 معبر</string>
     <string name="about_signal_open_source">مفتوح المصدر</string>
-    <string name="about_support_body">ساعد في استمرار صيانة نسخة FOSS ومراجعتها واختبارها على أجهزة أندرويد حقيقية.</string>
-    <string name="about_support_chip_ci">التكامل المستمر والإصدارات</string>
-    <string name="about_support_chip_foss">صيانة نسخة FOSS</string>
-    <string name="about_support_chip_streaming">موسيقى مستضافة ذاتياً</string>
-    <string name="about_support_cta">ادعمنا على GitHub</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">مشغل موسيقى مفتوح المصدر تم بناؤه مع مجتمعه.</string>
     <string name="about_version_format">الإصدار v%1$s</string>
     <string name="accounts_unable_open_screen">تعذر فتح هذه الشاشة في الوقت الحالي.</string>
@@ -109,7 +101,6 @@
     <string name="cd_next_step">التالي</string>
     <string name="cd_no_search_results">لا توجد نتائج</string>
     <string name="cd_open_github_profile">فتح ملف GitHub الشخصي</string>
-    <string name="cd_open_telegram_profile">فتح ملف Telegram الشخصي</string>
     <string name="cd_options">خيارات</string>
     <string name="cd_play_album">تشغيل الألبوم</string>
     <string name="cd_play_artist">تشغيل الفنان</string>
@@ -241,7 +232,7 @@
     <string name="setup_navbar_footer">يمكنك تغيير هذا لاحقاً من الإعدادات &gt; المظهر &gt; نمط شريط التنقل.</string>
     <string name="setup_permission_alarms_title">المنبهات والتذكيرات</string>
     <string name="setup_battery_optimization_title">تحسين استهلاك البطارية</string>
-    <string name="setup_battery_optimization_description">تقوم بعض أجهزة Android بإغلاق تطبيقات الخلفية بشكل حاد. قم بتعطيل تحسين البطارية لتطبيق PixelPlayer لمنع انقطاع التشغيل غير المتوقع.</string>
+    <string name="setup_battery_optimization_description">تقوم بعض أجهزة Android بإغلاق تطبيقات الخلفية بشكل حاد. قم بتعطيل تحسين البطارية لتطبيق Pixelx لمنع انقطاع التشغيل غير المتوقع.</string>
     <string name="setup_disable_battery_optimization">تعطيل التحسين</string>
     <string name="setup_permission_granted">تم منح الإذن</string>
     <string name="setup_permission_media_title">إذن الوصول إلى الوسائط</string>
@@ -289,15 +280,14 @@
     <string name="word_delimiter_toast_invalid">موجود بالفعل أو غير صالح</string>
     <string name="word_delimiter_toast_reset">تمت إعادة تعيين محددات الكلمات إلى الافتراضية</string>
     <string name="word_delimiters_screen_title">محددات الكلمات</string>
-    <string name="easter_egg_thank_you">شكراً لاستخدامك PixelPlayer!</string>
-    <string name="setup_external_services_subtitle">يعمل PixelPlayer دون اتصال بشكل افتراضي. فعّل عمليات البحث التي تريدها فقط.</string>
-    <string name="setup_permission_media_description">يحتاج PixelPlayer إلى الوصول إلى ملفاتك الصوتية لبناء مكتبتك الموسيقية.</string>
-    <string name="setup_permission_alarms_description">اختياري، لكنه موصى به إذا كنت تستخدم مؤقت النوم وتريد أن يوقف PixelPlayer التشغيل في الوقت المحدد تماماً.</string>
-    <string name="setup_backup_have_description">إذا كانت لديك نسخة احتياطية من PixelPlayer، فاستعدها الآن لتتخطى معظم خطوات الإعداد المتبقية على هذا الجهاز.</string>
-    <string name="setup_theme_dark_description">مظهر Material 3 الداكن الافتراضي لتطبيق PixelPlayer.</string>
-    <string name="home_empty_placeholder_subtitle">سيظهر مزيجك الموسيقي هنا عندما يعثر PixelPlayer على أغانٍ أو يزامن مصدراً.</string>
-    <string name="crash_report_share_subject">تقرير تعطل PixelPlayer</string>
-    <string name="about_support_title">ادعم PixelPlayer</string>
+    <string name="easter_egg_thank_you">شكراً لاستخدامك Pixelx!</string>
+    <string name="setup_external_services_subtitle">يعمل Pixelx دون اتصال بشكل افتراضي. فعّل عمليات البحث التي تريدها فقط.</string>
+    <string name="setup_permission_media_description">يحتاج Pixelx إلى الوصول إلى ملفاتك الصوتية لبناء مكتبتك الموسيقية.</string>
+    <string name="setup_permission_alarms_description">اختياري، لكنه موصى به إذا كنت تستخدم مؤقت النوم وتريد أن يوقف Pixelx التشغيل في الوقت المحدد تماماً.</string>
+    <string name="setup_backup_have_description">إذا كانت لديك نسخة احتياطية من Pixelx، فاستعدها الآن لتتخطى معظم خطوات الإعداد المتبقية على هذا الجهاز.</string>
+    <string name="setup_theme_dark_description">مظهر Material 3 الداكن الافتراضي لتطبيق Pixelx.</string>
+    <string name="home_empty_placeholder_subtitle">سيظهر مزيجك الموسيقي هنا عندما يعثر Pixelx على أغانٍ أو يزامن مصدراً.</string>
+    <string name="crash_report_share_subject">تقرير تعطل Pixelx</string>
     <string name="dash_jellyfin_sync_favorites_title">مزامنة المفضلة</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">مزامنة ثنائية الاتجاه للأغاني المعجب بها مع مفضلة Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">تمت مزامنة المفضلة مع Jellyfin</string>

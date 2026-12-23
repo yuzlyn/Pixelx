@@ -25,7 +25,7 @@
         <item quantity="other">Delete %1$d moments?</item>
     </plurals>
     <string name="audio_bookmarks_delete_moments_message">The selected saved moments will be permanently removed. This can\'t be undone.</string>
-    <string name="easter_egg_thank_you">Thank you for using PixelPlayer!</string>
+    <string name="easter_egg_thank_you">Thank you for using Pixelx!</string>
 
     <string name="word_delimiter_section_title">Current Word Delimiters</string>
     <string name="word_delimiter_section_subtitle">These keywords split artist names when surrounded by spaces. Matched case-insensitively. Tap to remove.</string>
@@ -152,7 +152,7 @@
 
     <string name="home_your_mix_title">Your\nMix</string>
     <string name="home_empty_placeholder_title">No data to show yet</string>
-    <string name="home_empty_placeholder_subtitle">Your mix will appear here when PixelPlayer finds songs or syncs a source.</string>
+    <string name="home_empty_placeholder_subtitle">Your mix will appear here when Pixelx finds songs or syncs a source.</string>
     <string name="home_empty_placeholder_refresh">Refresh</string>
     <string name="cd_shuffle_play">Shuffle Play</string>
     <string name="cd_album_art_for_title">Album art for %1$s</string>
@@ -185,7 +185,7 @@
     <string name="crash_report_stack_preview_label">Stack trace (preview):</string>
     <string name="crash_report_clipboard_label">Crash log</string>
     <string name="toast_crash_log_copied">Crash log copied to clipboard</string>
-    <string name="crash_report_share_subject">PixelPlayer crash report</string>
+    <string name="crash_report_share_subject">Pixelx crash report</string>
     <string name="crash_report_share_chooser">Share crash report</string>
     <string name="action_copy">Copy</string>
     <string name="action_share">Share</string>
@@ -207,17 +207,13 @@
     <string name="browse_by_genre">Browse by genre</string>
     <string name="no_genres_available">No genres available.</string>
 
-    <string name="about_app_name" translatable="false">PixelPlayer</string>
     <string name="about_tagline">Local-first music, self-hosted streaming, and Material 3 craft in one FOSS player.</string>
     <string name="about_version_format">Version v%1$s</string>
-    <string name="about_contributions_format">%1$d contrib.</string>
     <string name="screen_about">About</string>
     <string name="about_maintainer_title">Maintainers</string>
-    <string name="about_maintainer_subtitle">FOSS and original/non-FOSS maintainership.</string>
     <string name="about_project_title">Project</string>
     <string name="about_project_subtitle">Source, releases, and community entry points.</string>
     <string name="about_link_source_title">Source code</string>
-    <string name="about_link_source_subtitle" translatable="false">github.com/PixelPlayerHQ/PixelPlayer</string>
     <string name="about_link_releases_subtitle" translatable="false">GitHub Releases</string>
     <string name="about_licenses_title">Licenses &amp; attribution</string>
     <string name="about_licenses_subtitle">Open-source libraries, fonts and bundled data</string>
@@ -243,15 +239,7 @@
     <string name="about_signal_open_source">Open source</string>
     <string name="about_signal_community_first">Community-first</string>
     <string name="about_signal_material3">Material 3 expressive</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
-    <string name="about_support_title">Support PixelPlayer</string>
-    <string name="about_support_body">Help keep the FOSS edition maintained, reviewed, and tested for real Android devices.</string>
-    <string name="about_support_chip_foss">FOSS maintenance</string>
-    <string name="about_support_chip_ci">CI and releases</string>
-    <string name="about_support_chip_streaming">Self-hosted music</string>
-    <string name="about_support_cta">Sponsor on GitHub</string>
     <string name="cd_open_github_profile">Open GitHub profile</string>
-    <string name="cd_open_telegram_profile">Open Telegram profile</string>
     <string name="cd_contributor_avatar">Avatar of %1$s</string>
     <string name="cd_contributor_icon">Icon of %1$s</string>
 

@@ -360,14 +360,14 @@
     <string name="presentation_batch_g_topbar_build_stable">مستقر</string>
     <string name="presentation_batch_g_topbar_cd_changelog">سجل التغييرات</string>
     <string name="presentation_batch_g_yes">نعم</string>
-    <string name="presentation_batch_g_artist_info_body">يقسّم PixelPlayer وسوم الفنانين باستخدام محددات الأحرف (/، ;، &amp;) ومحددات الكلمات (feat.، ft.، vs.، x). تتم مطابقة محددات الكلمات دون مراعاة حالة الأحرف.
+    <string name="presentation_batch_g_artist_info_body">يقسّم Pixelx وسوم الفنانين باستخدام محددات الأحرف (/، ;، &amp;) ومحددات الكلمات (feat.، ft.، vs.، x). تتم مطابقة محددات الكلمات دون مراعاة حالة الأحرف.
 
 "استخراج الفنانين من العنوان" يكتشف أنماطاً مثل (feat. Artist) في عناوين الأغاني.
 
 يمكن استخدام الشرطة المائلة العكسية (\) لتعطيل مفعول محددات الأحرف.</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">مرحباً بك في PixelPlayer %1$s</string>
-    <string name="presentation_batch_g_beta_sheet_before_2">حدّث إلى أحدث إصدار من PixelPlayer وتأكد من أن المشكلة لا تزال قائمة.</string>
-    <string name="presentation_batch_g_beta_sheet_env_version">إصدار PixelPlayer:</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">مرحباً بك في Pixelx %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_before_2">حدّث إلى أحدث إصدار من Pixelx وتأكد من أن المشكلة لا تزال قائمة.</string>
+    <string name="presentation_batch_g_beta_sheet_env_version">إصدار Pixelx:</string>
     <string-array name="presentation_batch_g_changelog_060_whats_new">
         <item>المشغلة حديثاً واستعادة قائمة الانتظار المحفوظة يُبقيان جلسة الاستماع جاهزة.</item>
         <item>أدوات النسخ الاحتياطي والاستعادة v3 وإدارة الحسابات متضمنة الآن.</item>

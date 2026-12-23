@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">기여 %1$d회</string>
     <string name="about_licenses_title">라이선스 및 저작자 표시</string>
     <string name="about_licenses_subtitle">오픈 소스 라이브러리, 글꼴 및 포함된 데이터</string>
     <string name="about_licenses_sheet_subtitle">이 앱에 포함된 서드파티 소프트웨어, 글꼴 및 데이터입니다.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">닫기</string>
     <string name="licenses_cd_copy">라이선스 텍스트 복사</string>
     <string name="about_link_source_title">소스 코드</string>
-    <string name="about_maintainer_subtitle">FOSS 버전과 원본/비FOSS 버전의 메인테이너입니다.</string>
     <string name="about_maintainer_title">메인테이너</string>
     <string name="about_project_subtitle">소스 코드, 릴리스, 커뮤니티로 이어지는 링크입니다.</string>
     <string name="about_project_title">프로젝트</string>
     <string name="about_signal_community_first">커뮤니티 중심</string>
     <string name="about_signal_material3">Material 3 디자인</string>
     <string name="about_signal_open_source">오픈 소스</string>
-    <string name="about_support_body">FOSS 버전이 계속 관리되고, 검토되고, 실제 Android 기기에서 테스트될 수 있도록 도와주세요.</string>
-    <string name="about_support_chip_ci">CI 및 릴리스</string>
-    <string name="about_support_chip_foss">FOSS 유지 관리</string>
-    <string name="about_support_chip_streaming">자체 호스팅 음악</string>
-    <string name="about_support_cta">GitHub에서 후원하기</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">로컬 우선 음악, 자체 호스팅 스트리밍, Material 3 감성을 하나에 담은 FOSS 플레이어입니다.</string>
     <string name="about_version_format">버전 v%1$s</string>
     <string name="accounts_unable_open_screen">현재 이 화면을 열 수 없습니다.</string>
@@ -82,7 +74,6 @@
     <string name="cd_next_step">다음</string>
     <string name="cd_no_search_results">결과 없음</string>
     <string name="cd_open_github_profile">GitHub 프로필 열기</string>
-    <string name="cd_open_telegram_profile">Telegram 프로필 열기</string>
     <string name="cd_options">옵션</string>
     <string name="cd_play_album">앨범 재생</string>
     <string name="cd_play_artist">아티스트 재생</string>
@@ -274,15 +265,14 @@
     <string name="word_delimiter_toast_invalid">이미 존재하거나 유효하지 않습니다</string>
     <string name="word_delimiter_toast_reset">단어 구분 기호가 기본값으로 재설정되었습니다</string>
     <string name="word_delimiters_screen_title">단어 구분 기호</string>
-    <string name="easter_egg_thank_you">PixelPlayer를 이용해 주셔서 감사합니다!</string>
-    <string name="setup_external_services_subtitle">PixelPlayer는 기본적으로 오프라인으로 작동합니다. 원하는 조회 기능만 활성화하세요.</string>
-    <string name="setup_permission_media_description">음악 라이브러리를 구성하려면 PixelPlayer가 오디오 파일에 접근할 수 있어야 합니다.</string>
-    <string name="setup_permission_alarms_description">선택 사항이지만, 취침 타이머를 사용하며 PixelPlayer가 정확한 시간에 재생을 멈추게 하려면 허용하는 것이 좋습니다.</string>
-    <string name="setup_backup_have_description">이미 PixelPlayer 백업이 있다면 지금 복구하여 이 기기의 나머지 설정 대부분을 건너뛸 수 있습니다.</string>
-    <string name="setup_theme_dark_description">PixelPlayer의 기본 Material 3 다크 룩입니다.</string>
-    <string name="home_empty_placeholder_subtitle">PixelPlayer가 곡을 찾거나 소스를 동기화하면 여기에 믹스가 표시됩니다.</string>
-    <string name="crash_report_share_subject">PixelPlayer 크래시 보고서</string>
-    <string name="about_support_title">PixelPlayer 후원하기</string>
+    <string name="easter_egg_thank_you">Pixelx를 이용해 주셔서 감사합니다!</string>
+    <string name="setup_external_services_subtitle">Pixelx는 기본적으로 오프라인으로 작동합니다. 원하는 조회 기능만 활성화하세요.</string>
+    <string name="setup_permission_media_description">음악 라이브러리를 구성하려면 Pixelx가 오디오 파일에 접근할 수 있어야 합니다.</string>
+    <string name="setup_permission_alarms_description">선택 사항이지만, 취침 타이머를 사용하며 Pixelx가 정확한 시간에 재생을 멈추게 하려면 허용하는 것이 좋습니다.</string>
+    <string name="setup_backup_have_description">이미 Pixelx 백업이 있다면 지금 복구하여 이 기기의 나머지 설정 대부분을 건너뛸 수 있습니다.</string>
+    <string name="setup_theme_dark_description">Pixelx의 기본 Material 3 다크 룩입니다.</string>
+    <string name="home_empty_placeholder_subtitle">Pixelx가 곡을 찾거나 소스를 동기화하면 여기에 믹스가 표시됩니다.</string>
+    <string name="crash_report_share_subject">Pixelx 크래시 보고서</string>
     <string name="dash_jellyfin_sync_favorites_title">즐겨찾기 동기화</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">좋아요한 곡을 Jellyfin 즐겨찾기와 양방향 동기화</string>
     <string name="dash_jellyfin_sync_favorites_synced">Jellyfin과 즐겨찾기를 동기화했습니다</string>

@@ -32,11 +32,9 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,11 +47,7 @@ import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -65,11 +59,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -89,10 +81,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp as lerpDp
-import androidx.compose.ui.util.lerp as lerpFloat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
 import androidx.media3.common.util.UnstableApi
@@ -111,48 +100,9 @@ import kotlinx.coroutines.launch
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import kotlin.math.roundToInt
 
-private data class Contributor(
-    val id: String,
-    val displayName: String,
-    val role: String,
-    val detail: String? = null,
-    val badge: String? = null,
-    val avatarUrl: String? = null,
-    @DrawableRes val iconRes: Int? = null,
-    val githubUrl: String? = null,
-    val telegramUrl: String? = null,
-    val contributions: Int? = null,
-)
-
-private val CoreMaintainer = Contributor(
-    id = "lostf1sh",
-    displayName = "@lostf1sh",
-    role = "FOSS Maintainer",
-    detail = "Maintains PixelPlayer. GitHub and Telegram: @lostf1sh.",
-    avatarUrl = "https://github.com/lostf1sh.png",
-    iconRes = R.drawable.round_developer_board_24,
-    githubUrl = "https://github.com/lostf1sh",
-    telegramUrl = "https://t.me/lostf1sh",
-)
-
-private val NonFossMaintainer = Contributor(
-    id = "theovilardo",
-    displayName = "@theovilardo",
-    role = "Author / Non-FOSS Maintainer",
-    detail = "Author and maintainer of the original Google Play / non-FOSS PixelPlayer release.",
-    badge = "Original app",
-    avatarUrl = "https://github.com/theovilardo.png",
-    iconRes = R.drawable.round_developer_board_24,
-    githubUrl = "https://github.com/theovilardo",
-)
-
-private val AboutMaintainers = listOf(
-    CoreMaintainer,
-    NonFossMaintainer,
-)
-
-private const val SourceRepoUrl = "https://github.com/yuzlyn/Pixelx"
-private const val SponsorUrl = "https://github.com/sponsors/lostf1sh"
+private const val Maintainer = "yuzlyn"
+private const val MaintainerUrl = "https://github.com/$Maintainer"
+private const val SourceRepoUrl = "$MaintainerUrl/Pixelx"
 
 private data class ProjectLink(
     val id: String,
@@ -182,7 +132,7 @@ fun AboutScreen(
         ProjectLink(
             id = "source",
             title = stringResource(R.string.about_link_source_title),
-            subtitle = stringResource(R.string.about_link_source_subtitle),
+            subtitle = SourceRepoUrl.removePrefix("https://"),
             icon = painterResource(R.drawable.github),
             onClick = { openUrl(context, SourceRepoUrl) },
         ),
@@ -319,16 +269,6 @@ fun AboutScreen(
                 )
             }
 
-            item(key = "support_card") {
-                AboutSupportCard(
-                    onSponsorClick = { openUrl(context, SponsorUrl) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .padding(top = 12.dp),
-                )
-            }
-
             item(key = "project_title") {
                 AboutSectionHeader(
                     title = stringResource(R.string.about_project_title),
@@ -355,24 +295,15 @@ fun AboutScreen(
             item(key = "maintainer_title") {
                 AboutSectionHeader(
                     title = stringResource(R.string.about_maintainer_title),
-                    subtitle = stringResource(R.string.about_maintainer_subtitle),
+                    subtitle = stringResource(R.string.app_name),
                     modifier = Modifier.padding(top = 24.dp),
                 )
             }
 
-            itemsIndexed(
-                items = AboutMaintainers,
-                key = { _, contributor -> "maintainer_${contributor.id}" },
-            ) { index, contributor ->
-                ContributorCard(
-                    contributor = contributor,
-                    shape = expressiveListShape(index = index, count = AboutMaintainers.size),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .padding(top = if (index == 0) 0.dp else 3.dp),
-                    showContributionCount = false,
-                    onCardClick = contributor.githubUrl?.let { url -> { openUrl(context, url) } },
+            item(key = "maintainer") {
+                MaintainerCard(
+                    onClick = { openUrl(context, MaintainerUrl) },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 )
             }
 
@@ -438,7 +369,7 @@ private fun AboutHeroCard(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text(
-                            text = stringResource(R.string.about_app_name),
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -523,113 +454,6 @@ private fun CommunitySignalsRow() {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun AboutSupportCard(
-    onSponsorClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val shape = AbsoluteSmoothCornerShape(30.dp, 60)
-
-    Surface(
-        modifier = modifier,
-        shape = shape,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        tonalElevation = 4.dp,
-    ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primary,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.rounded_favorite_24),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.padding(12.dp).size(24.dp),
-                    )
-                }
-
-                Spacer(Modifier.width(12.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.about_support_eyebrow),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f),
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(R.string.about_support_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
-            Text(
-                text = stringResource(R.string.about_support_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.86f),
-            )
-
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf(
-                    stringResource(R.string.about_support_chip_foss),
-                    stringResource(R.string.about_support_chip_ci),
-                    stringResource(R.string.about_support_chip_streaming),
-                ).forEach { label ->
-                    Surface(
-                        shape = AbsoluteSmoothCornerShape(16.dp, 60),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.10f),
-                    ) {
-                        Text(
-                            text = label,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
-
-            FilledTonalButton(
-                onClick = onSponsorClick,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.github),
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.about_support_cta),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
             }
         }
     }
@@ -736,126 +560,37 @@ private fun AboutLinkCard(
 }
 
 @Composable
-private fun ContributorCard(
-    contributor: Contributor,
-    shape: AbsoluteSmoothCornerShape,
-    modifier: Modifier = Modifier,
-    showContributionCount: Boolean,
-    onCardClick: (() -> Unit)? = null,
-) {
-    val clickableModifier = if (onCardClick != null) {
-        Modifier.clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = LocalIndication.current,
-            role = Role.Button,
-            onClick = onCardClick,
-        )
-    } else {
-        Modifier
-    }
-
+private fun MaintainerCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
-        modifier = modifier
-            .clip(shape)
-            .then(clickableModifier),
-        shape = shape,
+        onClick = onClick,
+        modifier = modifier,
+        shape = expressiveListShape(index = 0, count = 1),
         color = MaterialTheme.colorScheme.surfaceContainer,
         tonalElevation = 2.dp,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 12.dp),
+            modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ContributorAvatar(
-                name = contributor.displayName,
-                avatarUrl = contributor.avatarUrl,
-                iconRes = contributor.iconRes ?: R.drawable.rounded_person_24,
+                name = "@$Maintainer",
+                avatarUrl = "$MaintainerUrl.png",
+                iconRes = R.drawable.round_developer_board_24,
             )
-
-            Spacer(Modifier.width(12.dp))
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 8.dp),
-            ) {
-                Text(
-                    text = contributor.displayName,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                Text(
-                    text = contributor.role,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 1.dp),
-                )
-
-                contributor.detail?.takeIf { it.isNotBlank() }?.let { detail ->
-                    Text(
-                        text = detail,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    contributor.badge?.let { badge ->
-                        ContributorLabel(text = badge)
-                    }
-                    if (showContributionCount && contributor.contributions != null) {
-                        ContributorLabel(
-                            text = stringResource(
-                                R.string.about_contributions_format,
-                                contributor.contributions,
-                            ),
-                        )
-                    }
-                }
-            }
-
-            SocialIconButton(
-                painterRes = R.drawable.github,
+            Text(
+                text = "@$Maintainer",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                painter = painterResource(R.drawable.github),
                 contentDescription = stringResource(R.string.cd_open_github_profile),
-                url = contributor.githubUrl,
-            )
-            SocialIconButton(
-                painterRes = R.drawable.telegram,
-                contentDescription = stringResource(R.string.cd_open_telegram_profile),
-                url = contributor.telegramUrl,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp),
             )
         }
-    }
-}
-
-@Composable
-private fun ContributorLabel(text: String) {
-    Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-    ) {
-        Text(
-            text = text,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
     }
 }
 
@@ -938,27 +673,6 @@ private fun ContributorAvatar(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun SocialIconButton(
-    painterRes: Int,
-    contentDescription: String,
-    url: String?,
-    modifier: Modifier = Modifier,
-) {
-    if (url.isNullOrBlank()) return
-    val context = LocalContext.current
-    IconButton(
-        onClick = { openUrl(context, url) },
-        modifier = modifier.size(40.dp),
-    ) {
-        Icon(
-            painter = painterResource(painterRes),
-            contentDescription = contentDescription,
-            tint = MaterialTheme.colorScheme.primary,
-        )
     }
 }
 

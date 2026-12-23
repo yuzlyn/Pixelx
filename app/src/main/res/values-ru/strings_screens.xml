@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">%1$d вклад.</string>
     <string name="about_licenses_title">Лицензии и авторство</string>
     <string name="about_licenses_subtitle">Библиотеки с открытым исходным кодом, шрифты и встроенные данные</string>
     <string name="about_licenses_sheet_subtitle">Стороннее ПО, шрифты и данные, входящие в состав приложения.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">Закрыть</string>
     <string name="licenses_cd_copy">Копировать текст лицензии</string>
     <string name="about_link_source_title">Исходный код</string>
-    <string name="about_maintainer_subtitle">Сопровождение FOSS-версии и оригинальной (не-FOSS) версии.</string>
     <string name="about_maintainer_title">Сопровождающие</string>
     <string name="about_project_subtitle">Исходный код, выпуски и точки входа в сообщество.</string>
     <string name="about_project_title">Проект</string>
     <string name="about_signal_community_first">Ориентирован на сообщество</string>
     <string name="about_signal_material3">Material 3 Expressive</string>
     <string name="about_signal_open_source">Открытый исходный код</string>
-    <string name="about_support_body">Помогите поддерживать, проверять и тестировать FOSS-версию на реальных Android-устройствах.</string>
-    <string name="about_support_chip_ci">CI и выпуски</string>
-    <string name="about_support_chip_foss">Сопровождение FOSS</string>
-    <string name="about_support_chip_streaming">Музыка на своём сервере</string>
-    <string name="about_support_cta">Поддержать на GitHub</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">Локальная музыка, стриминг со своего сервера и Material 3 в одном FOSS-плеере.</string>
     <string name="about_version_format">Версия v%1$s</string>
     <string name="accounts_unable_open_screen">Сейчас невозможно открыть этот экран.</string>
@@ -91,7 +83,6 @@
     <string name="cd_next_step">Далее</string>
     <string name="cd_no_search_results">Нет результатов</string>
     <string name="cd_open_github_profile">Открыть профиль GitHub</string>
-    <string name="cd_open_telegram_profile">Открыть профиль Telegram</string>
     <string name="cd_options">Опции</string>
     <string name="cd_play_album">Воспроизвести альбом</string>
     <string name="cd_play_artist">Воспроизвести исполнителя</string>
@@ -235,7 +226,7 @@
     <string name="setup_navbar_footer">Позже это можно изменить в Настройки &gt; Внешний вид &gt; Стиль панели навигации.</string>
     <string name="setup_permission_alarms_title">Будильники и напоминания</string>
     <string name="setup_battery_optimization_title">Оптимизация батареи</string>
-    <string name="setup_battery_optimization_description">Некоторые устройства Android агрессивно закрывают фоновые приложения. Отключите оптимизацию батареи для PixelPlayer, чтобы избежать неожиданных прерываний воспроизведения.</string>
+    <string name="setup_battery_optimization_description">Некоторые устройства Android агрессивно закрывают фоновые приложения. Отключите оптимизацию батареи для Pixelx, чтобы избежать неожиданных прерываний воспроизведения.</string>
     <string name="setup_disable_battery_optimization">Отключить оптимизацию</string>
     <string name="setup_permission_granted">Разрешение предоставлено</string>
     <string name="setup_permission_media_title">Доступ к медиафайлам</string>
@@ -283,15 +274,14 @@
     <string name="word_delimiter_toast_invalid">Уже существует или недопустим</string>
     <string name="word_delimiter_toast_reset">Словесные разделители сброшены</string>
     <string name="word_delimiters_screen_title">Словесные разделители</string>
-    <string name="easter_egg_thank_you">Спасибо, что пользуетесь PixelPlayer!</string>
-    <string name="setup_external_services_subtitle">По умолчанию PixelPlayer работает офлайн. Включайте только те онлайн-запросы, которые вам нужны.</string>
-    <string name="setup_permission_media_description">PixelPlayer нужен доступ к вашим аудиофайлам, чтобы создать музыкальную медиатеку.</string>
-    <string name="setup_permission_alarms_description">Необязательно, но рекомендуется, если вы используете таймер сна и хотите, чтобы PixelPlayer останавливал воспроизведение точно вовремя.</string>
-    <string name="setup_backup_have_description">Если у вас уже есть резервная копия PixelPlayer, восстановите её сейчас и пропустите большую часть оставшейся настройки на этом устройстве.</string>
-    <string name="setup_theme_dark_description">Стандартная тёмная тема Material 3 для PixelPlayer.</string>
-    <string name="home_empty_placeholder_subtitle">Ваш микс появится здесь, когда PixelPlayer найдёт треки или синхронизирует источник.</string>
-    <string name="crash_report_share_subject">Отчёт о сбое PixelPlayer</string>
-    <string name="about_support_title">Поддержите PixelPlayer</string>
+    <string name="easter_egg_thank_you">Спасибо, что пользуетесь Pixelx!</string>
+    <string name="setup_external_services_subtitle">По умолчанию Pixelx работает офлайн. Включайте только те онлайн-запросы, которые вам нужны.</string>
+    <string name="setup_permission_media_description">Pixelx нужен доступ к вашим аудиофайлам, чтобы создать музыкальную медиатеку.</string>
+    <string name="setup_permission_alarms_description">Необязательно, но рекомендуется, если вы используете таймер сна и хотите, чтобы Pixelx останавливал воспроизведение точно вовремя.</string>
+    <string name="setup_backup_have_description">Если у вас уже есть резервная копия Pixelx, восстановите её сейчас и пропустите большую часть оставшейся настройки на этом устройстве.</string>
+    <string name="setup_theme_dark_description">Стандартная тёмная тема Material 3 для Pixelx.</string>
+    <string name="home_empty_placeholder_subtitle">Ваш микс появится здесь, когда Pixelx найдёт треки или синхронизирует источник.</string>
+    <string name="crash_report_share_subject">Отчёт о сбое Pixelx</string>
     <string name="dash_jellyfin_sync_favorites_title">Синхронизация избранного</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Двусторонняя синхронизация понравившихся треков с избранным Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Избранное синхронизировано с Jellyfin</string>

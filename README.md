@@ -86,7 +86,9 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 </details>
 
-## 程式來源與授權
+## 維護者與授權
+
+Pixelx 由 [@yuzlyn](https://github.com/yuzlyn) 維護。請到 [GitHub Issues](https://github.com/yuzlyn/Pixelx/issues) 回報問題，避免附上音源腳本、私人網址或帳號資料。
 
 - [PixelPlayer](https://github.com/PixelPlayerHQ/PixelPlayer/tree/f10cd4a4ab91ed03c813fbda1d0b85237e5652d3) 提供 Android 專案、介面和播放功能。保留[上游說明](README-PixelPlayer.md)供查閱原版功能。
 - [LX-N Music](https://github.com/souvenp/lx-netease-music-mobile/tree/2048457635a57a5ec1bf437bff827859c9ebef3c) 提供 QuickJS 橋接、預載腳本與曲庫模組。Pixelx 使用 Kotlin 協程、OkHttp 和 DataStore 連接 Android 與這些模組，無須另裝 React Native。

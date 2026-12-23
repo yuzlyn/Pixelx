@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_contributions_format">%1$d katkı</string>
     <string name="about_licenses_title">Lisanslar ve atıflar</string>
     <string name="about_licenses_subtitle">Açık kaynak kütüphaneler, yazı tipleri ve paketlenmiş veriler</string>
     <string name="about_licenses_sheet_subtitle">Bu uygulamayla birlikte gelen üçüncü taraf yazılımlar, yazı tipleri ve veriler.</string>
@@ -22,19 +21,12 @@
     <string name="licenses_cd_close">Kapat</string>
     <string name="licenses_cd_copy">Lisans metnini kopyala</string>
     <string name="about_link_source_title">Kaynak kodu</string>
-    <string name="about_maintainer_subtitle">FOSS ve orijinal/FOSS olmayan sürümlerin bakımı.</string>
     <string name="about_maintainer_title">Bakımcılar</string>
     <string name="about_project_subtitle">Kaynak kodu, sürümler ve topluluk bağlantıları.</string>
     <string name="about_project_title">Proje</string>
     <string name="about_signal_community_first">Önce topluluk</string>
     <string name="about_signal_material3">Etkileyici Material 3</string>
     <string name="about_signal_open_source">Açık kaynak</string>
-    <string name="about_support_body">FOSS sürümünün bakımının yapılmasına, gözden geçirilmesine ve gerçek Android cihazlarda test edilmesine destek olun.</string>
-    <string name="about_support_chip_ci">CI ve sürümler</string>
-    <string name="about_support_chip_foss">FOSS bakımı</string>
-    <string name="about_support_chip_streaming">Kendi barındırdığınız müzik</string>
-    <string name="about_support_cta">GitHub\'da sponsor ol</string>
-    <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_tagline">Yerel öncelikli müzik, kendi barındırdığınız akış ve Material 3 işçiliği tek bir FOSS oynatıcıda.</string>
     <string name="about_version_format">Sürüm v%1$s</string>
     <string name="accounts_unable_open_screen">Bu ekran şu anda açılamıyor.</string>
@@ -85,7 +77,6 @@
     <string name="cd_next_step">İleri</string>
     <string name="cd_no_search_results">Sonuç yok</string>
     <string name="cd_open_github_profile">GitHub profilini aç</string>
-    <string name="cd_open_telegram_profile">Telegram profilini aç</string>
     <string name="cd_options">Seçenekler</string>
     <string name="cd_play_album">Albümü oynat</string>
     <string name="cd_play_artist">Sanatçıyı oynat</string>
@@ -229,7 +220,7 @@
     <string name="setup_navbar_footer">Bunu daha sonra Ayarlar &gt; Görünüm &gt; Navigasyon Çubuğu Stili bölümünden değiştirebilirsiniz.</string>
     <string name="setup_permission_alarms_title">Alarmlar ve Hatırlatıcılar</string>
     <string name="setup_battery_optimization_title">Pil Optimizasyonu</string>
-    <string name="setup_battery_optimization_description">Bazı Android cihazlar arka plan uygulamalarını agresif bir şekilde kapatır. Beklenmedik oynatma kesintilerini önlemek için PixelPlayer için pil optimizasyonunu devre dışı bırakın.</string>
+    <string name="setup_battery_optimization_description">Bazı Android cihazlar arka plan uygulamalarını agresif bir şekilde kapatır. Beklenmedik oynatma kesintilerini önlemek için Pixelx için pil optimizasyonunu devre dışı bırakın.</string>
     <string name="setup_disable_battery_optimization">Optimizasyonu Devre Dışı Bırak</string>
     <string name="setup_permission_granted">İzin Verildi</string>
     <string name="setup_permission_media_title">Medya İzni</string>
@@ -277,15 +268,14 @@
     <string name="word_delimiter_toast_invalid">Zaten var veya geçersiz</string>
     <string name="word_delimiter_toast_reset">Kelime sınırlayıcıları varsayılana sıfırlandı</string>
     <string name="word_delimiters_screen_title">Kelime Sınırlayıcıları</string>
-    <string name="easter_egg_thank_you">PixelPlayer\'i kullandığınız için teşekkürler!</string>
-    <string name="setup_external_services_subtitle">PixelPlayer varsayılan olarak çevrimdışı çalışır. Yalnızca istediğiniz aramaları etkinleştirin.</string>
-    <string name="setup_permission_media_description">PixelPlayer\'in müzik kitaplığınızı oluşturabilmesi için ses dosyalarınıza erişmesi gerekir.</string>
-    <string name="setup_permission_alarms_description">İsteğe bağlıdır, ancak uyku zamanlayıcısını kullanıyorsanız ve PixelPlayer\'in oynatmayı tam zamanında durdurmasını istiyorsanız önerilir.</string>
-    <string name="setup_backup_have_description">Zaten bir PixelPlayer yedeğiniz varsa şimdi geri yükleyin ve bu cihazdaki kurulumun çoğunu atlayın.</string>
-    <string name="setup_theme_dark_description">PixelPlayer için varsayılan Material 3 koyu görünümü.</string>
-    <string name="home_empty_placeholder_subtitle">PixelPlayer şarkı bulduğunda veya bir kaynağı senkronize ettiğinde miksiniz burada görünecek.</string>
-    <string name="crash_report_share_subject">PixelPlayer çökme raporu</string>
-    <string name="about_support_title">PixelPlayer\'e destek ol</string>
+    <string name="easter_egg_thank_you">Pixelx\'i kullandığınız için teşekkürler!</string>
+    <string name="setup_external_services_subtitle">Pixelx varsayılan olarak çevrimdışı çalışır. Yalnızca istediğiniz aramaları etkinleştirin.</string>
+    <string name="setup_permission_media_description">Pixelx\'in müzik kitaplığınızı oluşturabilmesi için ses dosyalarınıza erişmesi gerekir.</string>
+    <string name="setup_permission_alarms_description">İsteğe bağlıdır, ancak uyku zamanlayıcısını kullanıyorsanız ve Pixelx\'in oynatmayı tam zamanında durdurmasını istiyorsanız önerilir.</string>
+    <string name="setup_backup_have_description">Zaten bir Pixelx yedeğiniz varsa şimdi geri yükleyin ve bu cihazdaki kurulumun çoğunu atlayın.</string>
+    <string name="setup_theme_dark_description">Pixelx için varsayılan Material 3 koyu görünümü.</string>
+    <string name="home_empty_placeholder_subtitle">Pixelx şarkı bulduğunda veya bir kaynağı senkronize ettiğinde miksiniz burada görünecek.</string>
+    <string name="crash_report_share_subject">Pixelx çökme raporu</string>
     <string name="dash_jellyfin_sync_favorites_title">Favorileri eşitle</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Beğenilen şarkıları Jellyfin favorileriyle çift yönlü eşitle</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoriler Jellyfin ile eşitlendi</string>

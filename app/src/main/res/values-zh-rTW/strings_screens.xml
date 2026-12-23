@@ -205,10 +205,8 @@
 
     <string name="about_tagline">優先本地播放、支援自建流媒體，基於 Material 3 的開源播放器。</string>
     <string name="about_version_format">版本 v%1$s</string>
-    <string name="about_contributions_format">%1$d 位貢獻者</string>
     <string name="screen_about">關於</string>
     <string name="about_maintainer_title">維護者</string>
-    <string name="about_maintainer_subtitle">開源版本與原版維護團隊。</string>
     <string name="about_project_title">專案資訊</string>
     <string name="about_project_subtitle">原始碼、釋出版本以及社群入口。</string>
     <string name="about_link_source_title">原始碼</string>
@@ -236,15 +234,7 @@
     <string name="about_signal_open_source">開源</string>
     <string name="about_signal_community_first">社群驅動</string>
     <string name="about_signal_material3">Material 3 設計風格</string>
-    <string name="about_support_eyebrow">GitHub 贊助</string>
-    <string name="about_support_title">支援 Pixelx</string>
-    <string name="about_support_body">幫助維護開源版本，完成真實安卓裝置的稽核與測試。</string>
-    <string name="about_support_chip_foss">開源版本維護</string>
-    <string name="about_support_chip_ci">持續整合與版本釋出</string>
-    <string name="about_support_chip_streaming">自建音樂流媒體支援</string>
-    <string name="about_support_cta">前往 GitHub 贊助</string>
     <string name="cd_open_github_profile">開啟 GitHub 主頁</string>
-    <string name="cd_open_telegram_profile">開啟 Telegram 主頁</string>
     <string name="cd_contributor_avatar">%1$s 的頭像</string>
     <string name="cd_contributor_icon">%1$s 的圖示</string>
 

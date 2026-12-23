@@ -1,16 +1,16 @@
-# Contributing to PixelPlayer
+# Contributing to Pixelx
 
-Thanks for your interest in improving PixelPlayer! This guide covers the
-conventions that aren't obvious from the code alone. Target `master`. There is one
-public FOSS edition, with no proprietary SDKs. Keep `com.pixel.player` as the
+Thanks for your interest in improving Pixelx! This guide covers the
+conventions that aren't obvious from the code alone. Target `main`. There is one
+public FOSS edition, with no proprietary SDKs. Keep `com.yuzlyn.pixelx` as the
 release application ID. The Kotlin namespace and Room schema paths are unchanged
 from PixelPlayerOSS.
 
 ## Getting started
 
 ```sh
-git clone https://github.com/PixelPlayerHQ/PixelPlayer.git
-cd PixelPlayer
+git clone https://github.com/yuzlyn/Pixelx.git
+cd Pixelx
 
 # Universal debug APK for local installation
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Ppixelplayer.enableAbiSplits=false

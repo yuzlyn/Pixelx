@@ -285,11 +285,11 @@
     <string name="toast_regenerated_palettes_partial">Meregenerasi %1$d dari %2$d palet sampul album</string>
     <string name="toast_stats_regeneration_started">Regenerasi statistik dimulai</string>
     <string name="working_ellipsis">Bekerja…</string>
-    <string name="setcat_about_pixelplayer_title">Tentang PixelPlayer</string>
+    <string name="setcat_about_pixelplayer_title">Tentang Pixelx</string>
     <string name="updates_title">Pembaruan</string>
     <string name="updates_settings_subtitle">Pemeriksaan versi dan saluran rilis</string>
     <string name="updates_check_row_title">Periksa pembaruan</string>
-    <string name="updates_installed_title">PixelPlayer diperbarui</string>
+    <string name="updates_installed_title">Pixelx diperbarui</string>
     <string name="updates_installed_version">Terpasang: %1$s</string>
     <string name="updates_channel_stable">Stabil</string>
     <string name="updates_channel_alpha">Alpha</string>
@@ -307,7 +307,7 @@
     <string name="updates_status_reinstall_signature">Versi %1$s tidak dapat diinstal di atas build ini: ditandatangani dengan kunci yang berbeda atau menggunakan nama paket yang berbeda (misalnya, build debug).</string>
     <string name="updates_status_downloading">Mengunduh %1$s…</string>
     <string name="updates_status_downloading_progress">Mengunduh %1$s… %2$d%%</string>
-    <string name="updates_status_permission">Izinkan PixelPlayer menginstal aplikasi untuk menyelesaikan pembaruan ke %1$s.</string>
+    <string name="updates_status_permission">Izinkan Pixelx menginstal aplikasi untuk menyelesaikan pembaruan ke %1$s.</string>
     <string name="updates_status_confirm">Konfirmasikan instalasi %1$s pada dialog sistem.</string>
     <string name="updates_status_installing">Menginstal %1$s…</string>
     <string name="updates_error_check">Tidak dapat menjangkau server pembaruan. Periksa koneksi Anda dan coba lagi.</string>
@@ -334,8 +334,8 @@
     <string name="updates_switch_action_close">Tutup</string>
     <string name="updates_notification_channel">Pembaruan aplikasi</string>
     <string name="updates_notification_title">Pembaruan tersedia</string>
-    <string name="updates_notification_text">PixelPlayer %1$s siap diinstal.</string>
-    <string name="updates_notification_confirm_title">Selesaikan pembaruan PixelPlayer</string>
+    <string name="updates_notification_text">Pixelx %1$s siap diinstal.</string>
+    <string name="updates_notification_confirm_title">Selesaikan pembaruan Pixelx</string>
     <string name="updates_notification_confirm_text">Ketuk untuk mengonfirmasi instalasi.</string>
     <string name="setcat_m3u_sync_section">Sinkronisasi playlist</string>
     <string name="setcat_m3u_sync_title">Sinkronisasi M3U otomatis</string>
