@@ -87,6 +87,7 @@ const catalog = {
           name: data.name,
           albumName: data.album,
           albumId: data.albumId,
+          year: data.publishDate?.toString().slice(0, 4),
           songmid: data.songId,
           copyrightId: data.copyrightId,
           source: 'mg',

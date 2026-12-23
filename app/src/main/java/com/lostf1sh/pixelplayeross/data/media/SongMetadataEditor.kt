@@ -40,6 +40,7 @@ import kotlinx.coroutines.withContext
 import org.gagravarr.opus.OpusFile
 import org.gagravarr.opus.OpusTags
 import org.jaudiotagger.audio.AudioFileIO
+import org.jaudiotagger.audio.flac.metadatablock.MetadataBlockDataPicture
 import org.jaudiotagger.tag.FieldKey
 import org.jaudiotagger.tag.Tag
 import org.jaudiotagger.tag.aiff.AiffTag
@@ -628,6 +629,44 @@ class SongMetadataEditor(
         }
     }
 
+    /** Add missing download tags without clearing other fields, ReplayGain, or user artwork. */
+    internal suspend fun fillDownloadTags(
+        file: File,
+        extension: String,
+        fields: Map<FieldKey, String>,
+        cover: CoverArtUpdate?,
+        published: Boolean,
+    ): Boolean {
+        fun writeCopy(path: String): Boolean {
+            val audio = AudioFileIO.read(File(path))
+            val tag = audio.tagOrCreateAndSetDefault
+            for ((key, value) in fields) {
+                if (tag.getFirst(key).isNullOrBlank()) tag.setField(key, value)
+            }
+            if (cover != null && tag.firstArtwork == null) tag.applyCoverArtUpdate(cover)
+            val seconds = audio.audioHeader.trackLength
+            audio.commit()
+            return AudioFileIO.read(File(path)).audioHeader.trackLength == seconds
+        }
+        if (!published) {
+            // Stage beside the private file so rename is atomic even when tagging fails.
+            val copy = File.createTempFile(file.nameWithoutExtension + ".", ".$extension", file.parentFile)
+            return try {
+                file.copyTo(copy, overwrite = true)
+                writeCopy(copy.path) && copy.renameTo(file)
+            } finally {
+                copy.delete()
+            }
+        }
+        return writeBackGate.writeSong(file.path, refused = { false }) {
+            val row = audioRowNamingPath(file.path) ?: return@writeSong false
+            if (!writeMetadataViaExtensionSwap(row.id, file.path, extension, ::writeCopy)) return@writeSong false
+            AlbumArtUtils.clearCacheForSong(context, row.id)
+            context.scanAudioFile(file, null)
+            true
+        }
+    }
+
     /**
      * Copies [originalPath] to a temp file with [correctExtension], runs [writer] on the temp
      * path (so JAudioTagger/TagLib pick the correct parser by extension), and streams the edited
@@ -1202,33 +1241,7 @@ class SongMetadataEditor(
             tag.applyReplayGainUpdate(REPLAYGAIN_ALBUM_GAIN_KEY, replayGainAlbumUpdate)
             tag.applyCustomMetadataChanges(customMetadataChanges, tagFamily)
 
-            coverArtUpdate?.let { update ->
-                if (update.isDeletion) {
-                    tag.deleteArtworkField()
-                    Timber.tag(TAG).d("JAUDIOTAGGER: Removed cover art")
-                } else if (update.bytes != null) {
-                    try {
-                        tag.deleteArtworkField()
-                        val artwork = AndroidArtwork()
-                        artwork.binaryData = update.bytes
-                        artwork.mimeType = update.mimeType
-                        artwork.pictureType = 3
-                        
-                        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                        BitmapFactory.decodeByteArray(update.bytes, 0, update.bytes.size, options)
-                        artwork.width = options.outWidth
-                        artwork.height = options.outHeight
-                        
-                        tag.setField(artwork)
-                        Timber.tag(TAG)
-                            .d("JAUDIOTAGGER: Embedded new cover art (${update.mimeType}, ${options.outWidth}x${options.outHeight})")
-                    } catch (e: Exception) {
-                        Timber.tag(TAG).e(e, "JAUDIOTAGGER: Failed to create artwork from bytes")
-                    }
-                } else {
-                    Timber.tag(TAG).w("JAUDIOTAGGER: Ignoring invalid CoverArtUpdate with no bytes and no deletion flag")
-                }
-            }
+            tag.applyCoverArtUpdate(coverArtUpdate)
 
             audioFile.commit()
             Timber.tag(TAG).d("JAUDIOTAGGER: SUCCESS - Updated file metadata: $filePath")
@@ -1452,6 +1465,43 @@ class SongMetadataEditor(
         } catch (e: Exception) {
             Timber.tag(TAG).e("getFilePathFromMediaStore: Error querying MediaStore: ${e.message}")
             null
+        }
+    }
+}
+
+private fun Tag.applyCoverArtUpdate(coverArtUpdate: CoverArtUpdate?) {
+    coverArtUpdate?.let { update ->
+        if (update.isDeletion) {
+            deleteArtworkField()
+            Timber.tag(TAG).d("JAUDIOTAGGER: Removed cover art")
+        } else if (update.bytes != null) {
+            try {
+                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeByteArray(update.bytes, 0, update.bytes.size, options)
+                require(options.outWidth > 0 && options.outHeight > 0)
+                deleteArtworkField()
+                if (this is FlacTag) {
+                    // FlacTag's Artwork overload calls setImageFromData, unsupported by AndroidArtwork.
+                    setField(MetadataBlockDataPicture(
+                        update.bytes, 3, update.mimeType, "Front Cover",
+                        options.outWidth, options.outHeight, 24, 0
+                    ))
+                } else {
+                    setField(AndroidArtwork().apply {
+                        binaryData = update.bytes
+                        mimeType = update.mimeType
+                        pictureType = 3
+                        width = options.outWidth
+                        height = options.outHeight
+                    })
+                }
+                Timber.tag(TAG)
+                    .d("JAUDIOTAGGER: Embedded new cover art (${update.mimeType}, ${options.outWidth}x${options.outHeight})")
+            } catch (e: Exception) {
+                Timber.tag(TAG).e(e, "JAUDIOTAGGER: Failed to create artwork from bytes")
+            }
+        } else {
+            Timber.tag(TAG).w("JAUDIOTAGGER: Ignoring invalid CoverArtUpdate with no bytes and no deletion flag")
         }
     }
 }

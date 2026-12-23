@@ -167,7 +167,7 @@ class CloudTrackDownloadWorkerTest {
             val row = checkNotNull(dao.getByDownloadId(entity.downloadId))
             dao.upsert(row.copy(localPath = old.absolutePath))
             val sync = mockk<SyncManager>(relaxed = true)
-            val downloads = LxLocalDownloads(context, dao, exports, sync)
+            val downloads = LxLocalDownloads(context, dao, exports, sync, mockk(relaxed = true))
             downloads.migrate()
             downloads.migrate()
             verify(exactly = 1) { sync.onMusicDownloaded() }
@@ -196,7 +196,7 @@ class CloudTrackDownloadWorkerTest {
                 workerParameters: WorkerParameters
             ): ListenableWorker = CloudTrackDownloadWorker(
                 appContext, workerParameters, dao, navidrome, jellyfin, exports, lx,
-                LxLocalDownloads(appContext, dao, exports, mockk(relaxed = true)), client
+                LxLocalDownloads(appContext, dao, exports, mockk(relaxed = true), mockk(relaxed = true)), client
             )
         }
         return TestListenableWorkerBuilder<CloudTrackDownloadWorker>(context)

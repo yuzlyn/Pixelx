@@ -158,6 +158,8 @@ const catalog = {
         interval: item.interval ? formatPlayTime(item.interval) : null,
         songId: item.id,
         albumMid: item.album?.mid ?? '',
+        trackNumber: item.index_album,
+        year: item.time_public?.toString().slice(0, 4),
         strMediaMid: item.file.media_mid,
         songmid: item.mid,
         img:

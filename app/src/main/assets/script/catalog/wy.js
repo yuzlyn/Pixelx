@@ -55,6 +55,8 @@ const catalog = {
         alias: item.alia && item.alia.length ? item.alia[0] : '',
         albumName: item.al.name,
         albumId: item.al.id,
+        trackNumber: item.no,
+        year: item.publishTime > 0 ? new Date(item.publishTime).getUTCFullYear() : undefined,
         source: 'wy',
         interval: formatPlayTime(item.dt / 1000),
         songmid: item.id,

@@ -35,6 +35,9 @@ interface OfflineTrackDao {
     @Query("UPDATE offline_tracks SET local_path = :destination WHERE download_id = :id AND attempt_id = :attempt AND state = 'complete' AND local_path = :source")
     suspend fun moveLocalFile(id: String, attempt: String, source: String, destination: String): Int
 
+    @Query("UPDATE offline_tracks SET bytes_downloaded = :size, total_bytes = :size WHERE download_id = :id AND attempt_id = :attempt AND state = 'complete'")
+    suspend fun updateTaggedSize(id: String, attempt: String, size: Long): Int
+
     @Query("SELECT * FROM offline_tracks WHERE state = 'complete'")
     suspend fun getCompleted(): List<OfflineTrackEntity>
 

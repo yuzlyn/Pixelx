@@ -151,6 +151,10 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
                     tempFile.delete()
                 }
                 finalizedFile = finalFile
+                if (entity.provider == LxProtocol.SCHEME) {
+                    localDownloads.prepareDownload(entity, finalFile)
+                    copied = finalFile.length()
+                }
                 coroutineContext.ensureActive()
                 withContext(NonCancellable) {
                     val completed = dao.updateState(
@@ -158,7 +162,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
                         attemptId = attemptId,
                         state = OfflineDownloadStatus.COMPLETE.storageValue,
                         bytesDownloaded = copied,
-                        totalBytes = total ?: copied,
+                        totalBytes = copied,
                         localPath = finalFile.absolutePath,
                         errorMessage = null,
                         updatedAt = System.currentTimeMillis()

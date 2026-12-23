@@ -75,6 +75,7 @@ const catalog = {
         source: 'kw',
         songmid: songId,
         albumId: decodeName(info.ALBUMID || ''),
+        year: info.RELEASEDATE?.toString().slice(0, 4),
         interval: Number.isNaN(interval) ? 0 : formatPlayTime(interval),
         albumName: info.ALBUM ? decodeName(info.ALBUM) : '',
         lrc: null,

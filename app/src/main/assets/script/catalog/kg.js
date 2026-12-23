@@ -158,6 +158,7 @@ const catalog = {
         name: decodeName(item.SongName),
         albumName: decodeName(item.AlbumName),
         albumId: item.AlbumID,
+        year: item.PublishTime?.toString().slice(0, 4),
         songmid: item.Audioid,
         source: 'kg',
         interval: formatPlayTime(item.Duration),

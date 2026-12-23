@@ -61,6 +61,7 @@ class LxLocalDownloads @Inject constructor(
     private val dao: OfflineTrackDao,
     private val exports: CloudDownloadExports,
     private val sync: SyncManager,
+    private val metadata: LxDownloadMetadata,
 ) {
     private val resolver get() = context.contentResolver
     private val mutex = Mutex()
@@ -68,9 +69,25 @@ class LxLocalDownloads @Inject constructor(
     // Also resumes an interrupted publish. Never re-download or re-publish a public file.
     suspend fun migrate() {
         val directory = CloudOfflineRepository.downloadDirectory(context)
+        val upgrades = context.getSharedPreferences("lx_download_migrations", Context.MODE_PRIVATE)
+        val previous = if (!upgrades.getBoolean("embedded_tags_v1", false)) {
+            dao.getCompleted().filter { it.provider == LxProtocol.SCHEME && it.localPath?.let(::File)?.parentFile != directory }
+        } else emptyList()
         for (track in dao.privateLxDownloads("${directory.absolutePath}/")) {
             publish(track, File(track.localPath ?: continue))
         }
+        // One pass for files published by older versions. Leave edited/replaced files alone.
+        for (track in previous) {
+            val file = File(track.localPath ?: continue)
+            if (!file.isFile || file.length() != track.bytesDownloaded || !file.canWrite()) continue
+            val uri = Uri.parse(track.sourceUri)
+            val info = runCatching { LxProtocol.decode(uri.host!!, uri.lastPathSegment!!) }.getOrNull() ?: continue
+            if (metadata.fill(file, file.extension, info, published = true)) {
+                dao.updateTaggedSize(track.downloadId, track.attemptId, file.length())
+                sync.onMusicDownloaded()
+            }
+        }
+        if (!upgrades.contains("embedded_tags_v1")) upgrades.edit().putBoolean("embedded_tags_v1", true).apply()
     }
 
     internal suspend fun publish(track: OfflineTrackEntity, file: File): File? = mutex.withLock {
@@ -89,19 +106,33 @@ class LxLocalDownloads @Inject constructor(
         }
     }
 
+    // Run network lookups before reporting completion and outside the library publication lock.
+    internal suspend fun prepareDownload(track: OfflineTrackEntity, source: File) {
+        val uri = Uri.parse(track.sourceUri)
+        val info = LxProtocol.decode(requireNotNull(uri.host), requireNotNull(uri.lastPathSegment))
+        metadata.fill(source, detectExtension(source), info, published = false)
+    }
+
+    private fun detectExtension(source: File): String {
+        // Some sources serve FLAC or M4A as application/octet-stream.
+        val detected = MediaMetadataRetrieverPool.withRetriever {
+            it.setDataSource(source.absolutePath)
+            it.extractMetadata(MediaMetadataRetriever.METADATA_KEY_MIMETYPE)
+        }
+        return detected?.let { CloudTrackDownloadWorker.extensionFor(it, null) } ?: source.extension
+    }
+
     private suspend fun publishFile(track: OfflineTrackEntity, source: File): File {
         val uri = Uri.parse(track.sourceUri)
         val info = LxProtocol.decode(requireNotNull(uri.host), requireNotNull(uri.lastPathSegment))
         val artist = info.optString("singer").trim()
         val name = listOf(track.title, artist).filter(String::isNotBlank).joinToString(" - ")
             .replace(unsupportedFileNameCharacters, "_").trim(' ', '.').take(72).ifBlank { "Track" }
-        // Some sources serve FLAC or M4A as application/octet-stream.
-        val detected = MediaMetadataRetrieverPool.withRetriever {
-            it.setDataSource(source.absolutePath)
-            it.extractMetadata(MediaMetadataRetriever.METADATA_KEY_MIMETYPE)
-        }
-        val extension = detected?.let { CloudTrackDownloadWorker.extensionFor(it, null) } ?: source.extension
+        val extension = detectExtension(source)
         val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension) ?: "audio/mpeg"
+        if (track.state == OfflineDownloadStatus.COMPLETE.storageValue && metadata.fill(source, extension, info, published = false)) {
+            dao.updateTaggedSize(track.downloadId, track.attemptId, source.length())
+        }
         val displayName = "$name.$extension"
         val folder = exports.musicFolder.first()?.uri
         val target = if (folder == null) {
