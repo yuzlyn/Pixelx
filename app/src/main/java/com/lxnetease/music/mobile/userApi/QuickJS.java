@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.util.Base64;
-import android.util.Log;
 import com.lxnetease.music.mobile.crypto.AES;
 import com.lxnetease.music.mobile.crypto.RSA;
 import android.content.Context;
@@ -63,7 +62,6 @@ public class QuickJS {
       try {
         return new String(Base64.encode(((String) args[0]).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
       } catch (Exception e) {
-        Log.e("UserApi [utils]", "utils_str2b64 error: " + e.getMessage());
         return "";
       }
     });
@@ -80,20 +78,17 @@ public class QuickJS {
         jsonArrayString.append("]");
         return jsonArrayString.toString();
       } catch (Exception e) {
-        Log.e("UserApi [utils]", "utils_b642buf error: " + e.getMessage());
         return "";
       }
     });
     jsContext.getGlobalObject().setProperty("__lx_native_call__utils_str2md5", args -> {
       try {
-        // Log.d("UserApi [script call]", "utils_str2md5: " + args[0]);
         String str;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
           str = URLDecoder.decode((String) args[0], StandardCharsets.UTF_8);
         } else {
           str = URLDecoder.decode((String) args[0], "UTF-8");
         }
-        // Log.d("UserApi [script call]", "utils_str2md5: " + str);
         MessageDigest md = MessageDigest.getInstance("MD5");
         byte[] md5Bytes = md.digest(str.getBytes(StandardCharsets.UTF_8));
         StringBuilder md5String = new StringBuilder();
@@ -102,7 +97,6 @@ public class QuickJS {
         }
         return md5String.toString();
       } catch (Exception e) {
-        Log.e("UserApi [utils]", "utils_str2md5 error: " + e.getMessage());
         return "";
       }
     });
@@ -110,7 +104,6 @@ public class QuickJS {
       try {
         return AES.encrypt((String) args[0], (String) args[1], (String) args[2], (String) args[3]);
       } catch (Exception e) {
-        Log.e("UserApi [utils]", "utils_aes_encrypt error: " + e.getMessage());
         return "";
       }
     });
@@ -118,7 +111,6 @@ public class QuickJS {
       try {
         return RSA.encryptRSAToString((String) args[0], (String) args[1], (String) args[2]);
       } catch (Exception e) {
-        Log.e("UserApi [utils]", "utils_rsa_encrypt error: " + e.getMessage());
         return "";
       }
     });

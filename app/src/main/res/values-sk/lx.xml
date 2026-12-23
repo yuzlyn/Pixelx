@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Vlastné zdroje hudby</string>
+    <string name="lx_subtitle">Import a správa skriptov LX Music</string>
+    <string name="lx_add">Pridať zdroj</string>
+    <string name="lx_trust">Zapínajte iba dôveryhodné skripty. Môžu odosielať sieťové požiadavky a získavať údaje o prehrávaných skladbách.</string>
+    <string name="lx_file">Importovať zo súboru</string>
+    <string name="lx_url">Importovať z URL</string>
+    <string name="lx_link">URL skriptu</string>
+    <string name="lx_empty">Importujte súbor .js a ťuknutím na názov zdroja ho aktivujte.</string>
+    <string name="lx_imported">Import dokončený. Ťuknutím zdroj aktivujete.</string>
+    <string name="lx_quality">Preferovaná kvalita</string>
+    <string name="lx_ready">Aktívny · Vo vyhľadávaní vyberte platformu.</string>
+    <string name="lx_remove">Odstrániť %1$s z tohto zariadenia?</string>
+    <string name="lx_failed">Import zlyhal. Skontrolujte URL a použite nový skript LX s veľkosťou do 2 MiB.</string>
+    <string name="lx_init_failed">Aktivácia zlyhala. Overte podporu online prehrávania a skúste to znova.</string>
+    <string name="lx_search_failed">Výsledky hľadania z tejto platformy sa nepodarilo načítať.</string>
+    <string name="lx_prev">Predchádzajúca strana</string>
+    <string name="lx_next">Ďalšia strana</string>
+    <string name="lx_update">Aktualizácia zdroja</string>
+    <string name="lx_open">Otvoriť odkaz</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

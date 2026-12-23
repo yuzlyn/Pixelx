@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Özel müzik kaynakları</string>
+    <string name="lx_subtitle">LX Music betiklerini içe aktar ve yönet</string>
+    <string name="lx_add">Kaynak ekle</string>
+    <string name="lx_trust">Yalnızca güvendiğiniz betikleri etkinleştirin. Betikler ağ istekleri gönderebilir ve çaldığınız şarkılar hakkında bilgi alabilir.</string>
+    <string name="lx_file">Dosyadan içe aktar</string>
+    <string name="lx_url">Bağlantıdan içe aktar</string>
+    <string name="lx_link">Betik adresi</string>
+    <string name="lx_empty">Bir .js dosyası içe aktarın ve etkinleştirmek için kaynak adına dokunun.</string>
+    <string name="lx_imported">İçe aktarıldı. Etkinleştirmek için kaynağa dokunun.</string>
+    <string name="lx_quality">Tercih edilen kalite</string>
+    <string name="lx_ready">Etkin · Arama ekranında bir platform seçin.</string>
+    <string name="lx_remove">%1$s bu cihazdan silinsin mi?</string>
+    <string name="lx_failed">İçe aktarılamadı. Adresi kontrol edin ve en fazla 2 MiB boyutunda yeni bir LX betiği kullanın.</string>
+    <string name="lx_init_failed">Etkinleştirilemedi. Kaynağın çevrimiçi oynatmayı desteklediğini kontrol edip tekrar deneyin.</string>
+    <string name="lx_search_failed">Bu platformun arama sonuçları yüklenemedi.</string>
+    <string name="lx_prev">Önceki sayfa</string>
+    <string name="lx_next">Sonraki sayfa</string>
+    <string name="lx_update">Kaynak güncellemesi</string>
+    <string name="lx_open">Bağlantıyı aç</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

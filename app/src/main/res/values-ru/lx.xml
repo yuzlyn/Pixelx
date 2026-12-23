@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Свои источники музыки</string>
+    <string name="lx_subtitle">Импорт и управление скриптами LX Music</string>
+    <string name="lx_add">Добавить источник</string>
+    <string name="lx_trust">Включайте только проверенные скрипты. Они могут отправлять сетевые запросы и получать сведения о воспроизводимых треках.</string>
+    <string name="lx_file">Импорт из файла</string>
+    <string name="lx_url">Импорт по ссылке</string>
+    <string name="lx_link">Ссылка на скрипт</string>
+    <string name="lx_empty">Импортируйте файл .js и нажмите на название источника, чтобы включить его.</string>
+    <string name="lx_imported">Импорт завершён. Нажмите на источник, чтобы включить его.</string>
+    <string name="lx_quality">Предпочитаемое качество</string>
+    <string name="lx_ready">Включён · Выберите платформу в поиске.</string>
+    <string name="lx_remove">Удалить %1$s с этого устройства?</string>
+    <string name="lx_failed">Ошибка импорта. Проверьте ссылку и выберите новый скрипт LX размером до 2 МиБ.</string>
+    <string name="lx_init_failed">Не удалось включить источник. Проверьте поддержку онлайн-воспроизведения и повторите попытку.</string>
+    <string name="lx_search_failed">Не удалось загрузить результаты поиска с этой платформы.</string>
+    <string name="lx_prev">Предыдущая страница</string>
+    <string name="lx_next">Следующая страница</string>
+    <string name="lx_update">Обновление источника</string>
+    <string name="lx_open">Открыть ссылку</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

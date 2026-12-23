@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">مصادر موسيقى مخصصة</string>
+    <string name="lx_subtitle">استيراد نصوص LX Music البرمجية وإدارتها</string>
+    <string name="lx_add">إضافة مصدر</string>
+    <string name="lx_trust">لا تفعّل إلا النصوص البرمجية الموثوقة. يمكنها إرسال طلبات عبر الشبكة وتلقّي معلومات عن الأغاني التي تشغلها.</string>
+    <string name="lx_file">استيراد من ملف</string>
+    <string name="lx_url">استيراد من رابط</string>
+    <string name="lx_link">رابط النص البرمجي</string>
+    <string name="lx_empty">استورد ملف ‎.js ثم اضغط على اسم المصدر لتفعيله.</string>
+    <string name="lx_imported">تم الاستيراد. اضغط على المصدر لتفعيله.</string>
+    <string name="lx_quality">الجودة المفضلة</string>
+    <string name="lx_ready">مفعّل · اختر منصة في صفحة البحث.</string>
+    <string name="lx_remove">هل تريد حذف %1$s من هذا الجهاز؟</string>
+    <string name="lx_failed">تعذّر الاستيراد. تحقق من الرابط واستخدم نص LX برمجيًا جديدًا لا يتجاوز حجمه 2 ميبيبايت.</string>
+    <string name="lx_init_failed">تعذّر التفعيل. تأكد من أن المصدر يدعم التشغيل عبر الإنترنت ثم أعد المحاولة.</string>
+    <string name="lx_search_failed">تعذّر تحميل نتائج البحث من هذه المنصة.</string>
+    <string name="lx_prev">الصفحة السابقة</string>
+    <string name="lx_next">الصفحة التالية</string>
+    <string name="lx_update">تحديث المصدر</string>
+    <string name="lx_open">فتح الرابط</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

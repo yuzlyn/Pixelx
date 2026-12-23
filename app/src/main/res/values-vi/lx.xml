@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Nguồn nhạc tùy chỉnh</string>
+    <string name="lx_subtitle">Nhập và quản lý tập lệnh LX Music</string>
+    <string name="lx_add">Thêm nguồn</string>
+    <string name="lx_trust">Chỉ bật tập lệnh bạn tin cậy. Tập lệnh có thể gửi yêu cầu qua mạng và nhận thông tin về các bài hát bạn phát.</string>
+    <string name="lx_file">Nhập từ tệp</string>
+    <string name="lx_url">Nhập từ URL</string>
+    <string name="lx_link">URL tập lệnh</string>
+    <string name="lx_empty">Nhập tệp .js rồi nhấn vào tên nguồn để bật.</string>
+    <string name="lx_imported">Đã nhập. Nhấn vào nguồn để bật.</string>
+    <string name="lx_quality">Chất lượng ưu tiên</string>
+    <string name="lx_ready">Đã bật · Chọn nền tảng trong mục tìm kiếm.</string>
+    <string name="lx_remove">Xóa %1$s khỏi thiết bị này?</string>
+    <string name="lx_failed">Không thể nhập. Kiểm tra URL và dùng tập lệnh LX mới có kích thước tối đa 2 MiB.</string>
+    <string name="lx_init_failed">Không thể bật. Hãy kiểm tra xem nguồn có hỗ trợ phát trực tuyến không rồi thử lại.</string>
+    <string name="lx_search_failed">Không thể tải kết quả tìm kiếm từ nền tảng này.</string>
+    <string name="lx_prev">Trang trước</string>
+    <string name="lx_next">Trang sau</string>
+    <string name="lx_update">Cập nhật nguồn</string>
+    <string name="lx_open">Mở liên kết</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

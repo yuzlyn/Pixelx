@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Egendefinerte musikkilder</string>
+    <string name="lx_subtitle">Importer og administrer LX Music-skript</string>
+    <string name="lx_add">Legg til kilde</string>
+    <string name="lx_trust">Aktiver bare skript du stoler på. De kan sende nettverksforespørsler og motta informasjon om sangene du spiller.</string>
+    <string name="lx_file">Importer fra fil</string>
+    <string name="lx_url">Importer fra nettadresse</string>
+    <string name="lx_link">Nettadresse til skript</string>
+    <string name="lx_empty">Importer en .js-fil og trykk på navnet til kilden for å aktivere den.</string>
+    <string name="lx_imported">Importert. Trykk på kilden for å aktivere den.</string>
+    <string name="lx_quality">Foretrukket kvalitet</string>
+    <string name="lx_ready">Aktiv · Velg en plattform i søket.</string>
+    <string name="lx_remove">Slette %1$s fra denne enheten?</string>
+    <string name="lx_failed">Importen mislyktes. Sjekk nettadressen og bruk et nytt LX-skript på maks 2 MiB.</string>
+    <string name="lx_init_failed">Kunne ikke aktivere kilden. Sjekk at den støtter avspilling på nett, og prøv igjen.</string>
+    <string name="lx_search_failed">Kunne ikke hente søkeresultater fra denne plattformen.</string>
+    <string name="lx_prev">Forrige side</string>
+    <string name="lx_next">Neste side</string>
+    <string name="lx_update">Oppdatering av kilde</string>
+    <string name="lx_open">Åpne lenke</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Sumber musik khusus</string>
+    <string name="lx_subtitle">Impor dan kelola skrip LX Music</string>
+    <string name="lx_add">Tambahkan sumber</string>
+    <string name="lx_trust">Hanya aktifkan skrip yang Anda percayai. Skrip dapat mengirim permintaan jaringan dan menerima informasi tentang lagu yang Anda putar.</string>
+    <string name="lx_file">Impor dari file</string>
+    <string name="lx_url">Impor dari URL</string>
+    <string name="lx_link">URL skrip</string>
+    <string name="lx_empty">Impor file .js, lalu ketuk nama sumber untuk mengaktifkannya.</string>
+    <string name="lx_imported">Berhasil diimpor. Ketuk sumber untuk mengaktifkannya.</string>
+    <string name="lx_quality">Kualitas pilihan</string>
+    <string name="lx_ready">Aktif · Pilih platform di pencarian.</string>
+    <string name="lx_remove">Hapus %1$s dari perangkat ini?</string>
+    <string name="lx_failed">Gagal mengimpor. Periksa URL dan gunakan skrip LX baru berukuran maksimal 2 MiB.</string>
+    <string name="lx_init_failed">Gagal mengaktifkan. Pastikan sumber mendukung pemutaran online, lalu coba lagi.</string>
+    <string name="lx_search_failed">Tidak dapat memuat hasil pencarian dari platform ini.</string>
+    <string name="lx_prev">Halaman sebelumnya</string>
+    <string name="lx_next">Halaman berikutnya</string>
+    <string name="lx_update">Pembaruan sumber</string>
+    <string name="lx_open">Buka tautan</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

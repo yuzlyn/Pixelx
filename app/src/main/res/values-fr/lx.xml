@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Sources musicales personnalisées</string>
+    <string name="lx_subtitle">Importer et gérer les scripts LX Music</string>
+    <string name="lx_add">Ajouter une source</string>
+    <string name="lx_trust">Activez uniquement les scripts de confiance. Ils peuvent envoyer des requêtes réseau et recevoir des informations sur les titres écoutés.</string>
+    <string name="lx_file">Importer un fichier</string>
+    <string name="lx_url">Importer depuis une URL</string>
+    <string name="lx_link">URL du script</string>
+    <string name="lx_empty">Importez un fichier .js, puis appuyez sur le nom de la source pour l’activer.</string>
+    <string name="lx_imported">Importation terminée. Appuyez sur la source pour l’activer.</string>
+    <string name="lx_quality">Qualité préférée</string>
+    <string name="lx_ready">Activée · Sélectionnez une plateforme dans la recherche.</string>
+    <string name="lx_remove">Supprimer %1$s de cet appareil ?</string>
+    <string name="lx_failed">Échec de l’importation. Vérifiez l’URL et utilisez un nouveau script LX de 2 Mio maximum.</string>
+    <string name="lx_init_failed">Échec de l’activation. Vérifiez que la source permet la lecture en ligne et réessayez.</string>
+    <string name="lx_search_failed">Impossible de charger les résultats de cette plateforme.</string>
+    <string name="lx_prev">Page précédente</string>
+    <string name="lx_next">Page suivante</string>
+    <string name="lx_update">Mise à jour de la source</string>
+    <string name="lx_open">Ouvrir le lien</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>
