@@ -1,4 +1,20 @@
-# Changelog
+# Pixelx 版本紀錄
+
+## [v0.8.0](https://github.com/yuzlyn/Pixelx/releases/tag/v0.8.0) · 2026-12-23
+
+Pixelx 首次公開發佈，支援 Android 11 以上的 64 位元與 32 位元 ARM 裝置。
+
+- 沿用 PixelPlayer 的 Compose 介面、音樂庫、播放佇列與 Media3 播放引擎，最佳化播放器展開及收起動畫。
+- 移除首頁側欄，將聆聽統計和音訊書籤移到「設定」。
+- 整合 LX-N Music 的自訂音源，可從檔案或網址匯入、啟用、切換與刪除腳本。
+- 搜尋頁支援五個線上曲庫和分頁。可用平台取決於已啟用的音源。
+- 沿用 PixelPlayer 的分段按鈕和切換動畫選擇偏好音質。
+
+詳見 [安裝與音源設定](README.md)。
+
+---
+
+# PixelPlayer 上游版本紀錄
 
 This changelog follows the PixelPlayerOSS codebase into PixelPlayer.
 

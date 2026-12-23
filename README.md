@@ -1,24 +1,48 @@
-# Pixelx
+<div align="center">
+  <img src="assets/icon.png" width="112" height="112" alt="Pixelx">
+  <h1>Pixelx</h1>
+  <p>在同一個 Android 播放器裡，聽本機音樂、搜尋線上曲庫，管理自己的 LX 音源。</p>
+  <p><a href="https://github.com/yuzlyn/Pixelx/releases/latest"><strong>下載最新版本</strong></a> · <a href="CHANGELOG.md">版本紀錄</a> · <a href="PRIVACY.md">隱私說明</a> · <a href="LICENSE">GPLv3</a></p>
+</div>
 
-Pixelx 是 Android 11 以上的音樂播放器。它直接沿用 PixelPlayer 的 Compose 介面、音樂庫、佇列和 Media3 播放引擎，並加入 LX-N Music 的自訂音源功能。應用程式 ID 為 `com.yuzlyn.pixelx`，可和 PixelPlayer 並存。
+## 下載與安裝
 
-## 使用自訂音源
+Pixelx 需要 **Android 11 或以上版本**。大多數手機請選第一個 APK，兩個版本只需安裝其中一個。
 
-1. 在「設定 → 自訂音源」選擇「從檔案匯入」或「從網址匯入」。網址需直接回傳 LX Music 的 `.js` 腳本。每個腳本上限為 2 MiB。
-2. 確認來源可信後點選音源名稱。初始化成功才會切換，若失敗會保留上一個可用音源。可保存多個音源，同時啟用一個。
-3. 選擇偏好音質。若該歌曲或音源未提供這個音質，會依音源支援的順序選擇可用音質。
-4. 在「搜尋」輸入關鍵字，再點選線上平台。點選歌曲後，Pixelx 會向音源請求播放網址。可用平台取決於腳本宣告的能力。
-5. 再點一次已啟用的音源即可停用。點選垃圾桶並確認可刪除腳本。若腳本提供更新提示，可自行檢視連結並匯入新版本。
+| 裝置架構 | v0.8.0 安裝檔 |
+| --- | --- |
+| 64 位元 ARM，適合大多數手機 | [下載 arm64-v8a](https://github.com/yuzlyn/Pixelx/releases/download/v0.8.0/Pixelx-0.8.0-1000000-arm64-v8a.apk) |
+| 32 位元 ARM 系統 | [下載 armeabi-v7a](https://github.com/yuzlyn/Pixelx/releases/download/v0.8.0/Pixelx-0.8.0-1000000-armeabi-v7a.apk) |
 
-本專案不附第三方播放音源。只啟用信任且有權使用的腳本，優先使用 HTTPS。腳本可以發出網路請求並取得播放歌曲的資訊。詳見 [隱私說明](PRIVACY.md)。
+下載後開啟 APK，依照 Android 提示安裝。你可以用 [SHA256SUMS.txt](https://github.com/yuzlyn/Pixelx/releases/download/v0.8.0/SHA256SUMS.txt) 核對檔案。
 
-## 相容範圍
+正式版 `com.yuzlyn.pixelx` 可與 PixelPlayer、測試版 `com.yuzlyn.pixelx.debug` 並存。它們各自保存設定、播放清單和音源。從測試版轉到正式版時，請重新匯入音源，確認所需資料都已保留再移除舊版。
 
-- 使用 LX 的 `inited`、`request` 和 `musicUrl` 介面，支援網易雲音樂 `wy`、酷我 `kw`、酷狗 `kg`、QQ 音樂 `tx` 和咪咕 `mg` 的歌曲搜尋與分頁。
-- 搜尋由內建的 LX-N 曲庫模組處理，播放時才由選取的音源解析網址。佇列保存歌曲資料，播放時重新解析，以免已過期的連結留在佇列中。
-- 能否播放由腳本、平台、所在地及歌曲授權決定。此版本沒有接入 LX 帳號同步、腳本歌詞、腳本封面或 LX 離線下載。
+## 開始使用
+
+- **本機播放**　授予音樂存取權限後即可瀏覽專輯、藝人和播放清單。本機播放無須設定 LX 音源。
+- **播放控制**　從迷你播放器展開播放畫面，查看佇列、歌詞或調整等化器。首頁側欄已移除，聆聽統計與音訊書籤移到「設定」。
+- **線上搜尋**　啟用相容音源後，可在搜尋頁選擇網易雲音樂、酷我音樂、酷狗音樂、QQ 音樂或咪咕音樂。實際顯示的平台由音源決定。
+
+### 匯入音源與切換音質
+
+1. 開啟「設定 → 自訂音源」，選擇「從檔案匯入」或「從網址匯入」。請使用 LX Music 的 `.js` 檔案，或直接回傳腳本內容的網址。每個腳本上限為 2 MiB。
+2. 點選音源名稱。看到「已啟用」後，就能在「偏好音質」按鈕中選擇音質。若歌曲或平台不支援所選音質，播放器會依音源提供的順序選擇可用項目。
+3. 到「搜尋」輸入歌名或歌手，再選擇線上平台。點選歌曲時，播放器會向音源請求播放網址。
+4. 可以保存多個音源，同時啟用一個。點選另一個音源即可切換，初始化失敗會保留原音源。再點一次已啟用的音源即可停用。若要移除，點選垃圾桶並確認。
+
+> **安全提醒**　Pixelx 不附第三方播放音源。腳本可發出網路請求並取得你播放的線上歌曲資訊。請只啟用信任且有權使用的腳本，優先使用 HTTPS。收到腳本更新提示時，請先確認連結來源再匯入。
+
+### 為什麼能搜到歌曲，卻無法播放？
+
+搜尋由內建的 LX-N 曲庫模組處理，播放網址由你啟用的音源提供。歌曲能否播放取決於腳本、平台、所在地及歌曲授權。佇列會保存歌曲資料，播放時重新解析網址，避免沿用過期連結。
+
+Pixelx 支援 LX 的 `inited`、`request` 和 `musicUrl` 介面，以及 `wy`、`kw`、`kg`、`tx`、`mg` 五個曲庫的搜尋與分頁。此版本尚未接入 LX 帳號同步、腳本歌詞、腳本封面或 LX 離線下載。
 
 ## 建置與測試
+
+<details>
+<summary>開發環境、單元測試與裝置測試</summary>
 
 使用 JDK 21、Android SDK 37 與專案內的 Gradle Wrapper。設定 `ANDROID_HOME` 或在 `local.properties` 指定 `sdk.dir`。
 
@@ -31,7 +55,10 @@ Pixelx 是 Android 11 以上的音樂播放器。它直接沿用 PixelPlayer 的
 
 通用測試版位於 `app/build/outputs/apk/debug/app-debug.apk`，套件名稱為 `com.yuzlyn.pixelx.debug`。最後一項測試需連接 Android 裝置或模擬器。
 
-### 在手機上測試動畫效能
+</details>
+
+<details>
+<summary>在手機上測試動畫效能</summary>
 
 比較動畫時，請用與正式版相同的 R8 最佳化和 Baseline Profile。下列命令產生可覆蓋本機 Debug 版的 APK，需使用相同的 Debug 金鑰。
 
@@ -43,6 +70,21 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 這個選項只供本機測試。套件名稱仍為 `com.yuzlyn.pixelx.debug`，應用程式顯示為「Pixelx」，無法附加除錯器。發佈時請省略 `-Ppixelx.localPerformanceBuild=true` 並重新建置，以使用正式套件名稱和簽章設定。
 
 測試時先在首頁展開、收起播放器一次。執行 `adb shell dumpsys gfxinfo com.yuzlyn.pixelx.debug reset`，重複同一動作 8 輪，再執行 `adb shell dumpsys gfxinfo com.yuzlyn.pixelx.debug framestats`。分別記錄 `Janky frames` 和 `95th percentile`，並固定手機、歌曲與播放狀態。比較分頁切換或拖曳時，請為每一組動作重新計數。
+
+</details>
+
+<details>
+<summary>建置自行簽署的正式版</summary>
+
+使用 JDK 21 和 Android SDK 37。在專案根目錄的 `keystore.properties` 設定 `storeFile`、`storePassword`、`keyAlias` 和 `keyPassword`。請將金鑰存放在版本庫外，妥善備份金鑰與密碼，並在後續更新沿用相同的簽章。
+
+```sh
+./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=true
+```
+
+兩個 ARM 安裝檔位於 `app/build/outputs/apk/release/`。可用 Android SDK Build Tools 的 `apksigner verify --verbose --print-certs` 加上 APK 路徑檢查簽章。自行簽署的版本需使用相同金鑰才能覆蓋更新。
+
+</details>
 
 ## 程式來源與授權
 

@@ -5,6 +5,7 @@ hs_err_pid*.log
 *.apk
 *.aab
 **.jks
+*.p12
 
 .idea/
 
