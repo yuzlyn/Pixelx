@@ -174,7 +174,9 @@ public class QuickJS {
         try {
           callJS("__run_error__");
         } catch (Exception ignored) {}
-        if (inited) throw e;
+        // As in LX-N Music, let the first init event decide. Its payload is still
+        // validated by LxProtocol even if the script throws after registering.
+        if (inited) return "";
         inited = true;
         return e.getMessage();
       }

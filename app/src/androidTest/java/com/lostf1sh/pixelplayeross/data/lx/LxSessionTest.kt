@@ -23,6 +23,26 @@ class LxSessionTest {
     }
     private val repository = LxRepository(context, LxHttp(OkHttpClient()))
 
+    @Test fun initEventWinsOverLaterScriptError() = runBlocking {
+        val script = File(context.noBackupFilesDir, "post-init.js")
+        script.writeText("""
+            /**
+             * @name Post-init error
+             */
+            lx.on(lx.EVENT_NAMES.request, async () => 'https://example.org/song')
+            lx.send(lx.EVENT_NAMES.inited, {sources:{
+              wy:{type:'music', actions:['musicUrl'], qualitys:['128k']}
+            }})
+            throw new Error('after init')
+        """.trimIndent())
+        val source = repository.importSource(Uri.fromFile(script), "")
+        repository.select(source.id)
+        assertEquals(setOf("wy"), repository.settings.first().platforms.keys)
+        val song = LxProtocol.song("wy", JSONObject("""{"source":"wy","songmid":1,"name":"Test"}"""))
+        assertEquals("https://example.org/song", repository.resolve(Uri.parse(song.contentUriString)))
+        repository.remove(source.id, delete = true)
+    }
+
     @Test fun fileImportSwitchFailureAndPlayback() = runBlocking {
         val script = File(context.noBackupFilesDir, "test.js")
         script.writeText("""
