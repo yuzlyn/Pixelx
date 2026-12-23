@@ -73,7 +73,7 @@ internal object LxProtocol {
     private fun songId(source: String, info: JSONObject): String =
         "lx_${source}_${info.get("songmid")}_${info.optString("hash", "")}"
 
-    private fun decode(source: String, payload: String): JSONObject {
+    fun decode(source: String, payload: String): JSONObject {
         val info = JSONObject(String(Base64.getUrlDecoder().decode(payload), Charsets.UTF_8))
         require(source in catalogs && info.getString("source") == source)
         return info
@@ -85,8 +85,7 @@ internal object LxProtocol {
         return songId(source, decode(source, uri.substringAfterLast('/')))
     }
 
-    fun musicRequest(source: String, payload: String, qualities: List<String>, preferred: String): JSONObject {
-        val info = decode(source, payload)
+    fun musicRequest(info: JSONObject, qualities: List<String>, preferred: String): JSONObject {
         val available = info.optJSONObject("_types")
         val matches = qualities.filter { available?.has(it) == true }.ifEmpty { qualities }
         val quality = preferred.takeIf { it in matches } ?: matches.first()

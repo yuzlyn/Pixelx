@@ -8,7 +8,10 @@
     <string name="lx_link">脚本网址</string>
     <string name="lx_empty">导入 .js 文件后，点按音源名称即可启用。</string>
     <string name="lx_imported">已导入，点按音源即可启用。</string>
-    <string name="lx_quality">首选音质</string>
+    <string name="lx_auto_switch">自动切换平台</string>
+    <string name="lx_auto_switch_summary">无法获取歌曲链接时，从当前音源支持的其他平台查找同一首歌。</string>
+    <string name="lx_quality">播放与下载音质</string>
+    <string name="lx_quality_unavailable">此歌曲无法以 %1$s 下载，请选择其他音质。</string>
     <string name="lx_ready">已启用 · 在搜索页选择平台</string>
     <string name="lx_remove">从此设备删除 %1$s？</string>
     <string name="lx_failed">导入失败。请检查网址和脚本格式，文件不能重复或超过 2 MiB。</string>
@@ -23,4 +26,5 @@
     <string name="lx_kg">酷狗音乐</string>
     <string name="lx_tx">QQ 音乐</string>
     <string name="lx_mg">咪咕音乐</string>
+    <string name="lx_music_folder_failed">已保存为离线歌曲，加入音乐库失败。请在设置中检查音源下载目录。</string>
 </resources>

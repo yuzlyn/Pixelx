@@ -33,11 +33,11 @@ class LxProtocolTest {
         assertEquals(185000L, song.duration)
         assertEquals("四季", song.title)
         val payload = song.contentUriString.substringAfterLast('/')
-        val request = LxProtocol.musicRequest("kg", payload, listOf("128k", "320k", "flac"), "320k")
+        val request = LxProtocol.musicRequest(LxProtocol.decode("kg", payload), listOf("128k", "320k", "flac"), "320k")
         assertEquals("320k", request.getString("type"))
         assertEquals(info.toString(), request.getJSONObject("musicInfo").toString())
-        assertEquals("128k", LxProtocol.musicRequest("kg", payload, listOf("128k", "flac"), "flac").getString("type"))
-        assertThrows(IllegalArgumentException::class.java) { LxProtocol.musicRequest("wy", payload, listOf("128k"), "128k") }
+        assertEquals("128k", LxProtocol.musicRequest(LxProtocol.decode("kg", payload), listOf("128k", "flac"), "flac").getString("type"))
+        assertThrows(IllegalArgumentException::class.java) { LxProtocol.decode("wy", payload) }
     }
 
     @Test fun usesOkHttpForFormsAndRejectsNonHttpUris() {

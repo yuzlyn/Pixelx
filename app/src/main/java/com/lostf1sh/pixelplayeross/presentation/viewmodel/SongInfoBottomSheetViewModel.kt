@@ -4,7 +4,7 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
-import android.media.MediaScannerConnection
+import com.lostf1sh.pixelplayeross.data.media.scanAudioFile
 import android.media.RingtoneManager
 import android.net.Uri
 import android.provider.MediaStore
@@ -35,9 +35,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.resume
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -313,7 +311,7 @@ class SongInfoBottomSheetViewModel @Inject constructor(
         val file = File(song.path)
         if (!file.exists()) return null
 
-        return scanAudioFile(file, song.mimeType)
+        return appContext.scanAudioFile(file, song.mimeType)
             ?.takeIf { it.authority == MediaStore.AUTHORITY }
             ?: findMediaStoreAudioUriByPath(song.path)
     }
@@ -341,22 +339,6 @@ class SongInfoBottomSheetViewModel @Inject constructor(
             }
         }.getOrNull()
     }
-
-    private suspend fun scanAudioFile(file: File, mimeType: String?): Uri? =
-        suspendCancellableCoroutine { continuation ->
-            val mimeTypes = mimeType
-                ?.takeIf { it.isNotBlank() }
-                ?.let { arrayOf(it) }
-            MediaScannerConnection.scanFile(
-                appContext,
-                arrayOf(file.absolutePath),
-                mimeTypes,
-            ) { _, uri ->
-                if (continuation.isActive) {
-                    continuation.resume(uri)
-                }
-            }
-        }
 
     private fun mediaStoreAudioExists(uri: Uri): Boolean {
         return runCatching {

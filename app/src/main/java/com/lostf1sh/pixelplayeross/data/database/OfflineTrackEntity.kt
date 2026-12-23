@@ -6,7 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * Persistent state for an app-private copy of a cloud track.
+ * Persistent state for a downloaded track in local music storage or app-private storage.
  *
  * [sourceUri] remains the canonical identity (for example `navidrome://abc`). The player can
  * therefore resolve an existing queue item to [localPath] without rewriting the library row.

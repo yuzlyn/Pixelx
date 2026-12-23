@@ -4,8 +4,10 @@ import android.content.Context
 import android.net.Uri
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.lostf1sh.pixelplayeross.R
 import com.lostf1sh.pixelplayeross.data.model.Song
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okio.buffer
 import okio.source
@@ -31,7 +34,10 @@ internal data class LxSettings(
     val selected: String? = null,
     val platforms: LxPlatforms = emptyMap(),
     val quality: String = "128k",
+    val autoSwitch: Boolean = true,
 )
+
+internal class LxQualityUnavailable(message: String) : IOException(message)
 
 internal data class CatalogPage(val songs: List<Song>, val pages: Int)
 internal data class LxUpdate(val sourceId: String, val log: String, val url: String?)
@@ -47,6 +53,7 @@ class LxRepository @Inject constructor(
     private val selected = stringPreferencesKey("selected")
     private val capabilities = stringPreferencesKey("capabilities")
     private val quality = stringPreferencesKey("quality")
+    private val autoSwitch = booleanPreferencesKey("auto_switch_platform")
     private val mutex = Mutex()
     private data class Active(val id: String, val session: LxSession, val platforms: LxPlatforms)
     private var active: Active? = null
@@ -57,7 +64,7 @@ class LxRepository @Inject constructor(
             if (key.name.startsWith("user_api_")) LxSource.parse(key.name, value as String) else null
         }
         val platforms = prefs[capabilities]?.let { LxProtocol.platforms(JSONObject(it)) }.orEmpty()
-        LxSettings(sources, prefs[selected], platforms, prefs[quality] ?: "128k")
+        LxSettings(sources, prefs[selected], platforms, prefs[quality] ?: "128k", prefs[autoSwitch] ?: true)
     }.flowOn(Dispatchers.Default)
 
     internal suspend fun importSource(file: Uri?, url: String) = withContext(Dispatchers.IO) {
@@ -121,31 +128,79 @@ class LxRepository @Inject constructor(
         store.edit { it[quality] = type }
     }
 
-    suspend fun resolve(uri: Uri): String = withContext(Dispatchers.IO) {
+    internal suspend fun setAutoSwitch(enabled: Boolean) {
+        store.edit { it[autoSwitch] = enabled }
+    }
+
+    suspend fun resolve(uri: Uri, forDownload: Boolean = false): String = withContext(Dispatchers.IO) {
         val platform = requireNotNull(uri.host)
-        val (runtime, preferred) = mutex.withLock {
+        val original = LxProtocol.decode(platform, requireNotNull(uri.lastPathSegment))
+        val (runtime, prefs) = mutex.withLock {
             val prefs = store.data.first()
             val id = prefs[selected] ?: throw IOException("LX disabled")
-            (active?.takeIf { it.id == id } ?: activate(id, prefs)) to (prefs[quality] ?: "128k")
+            (active?.takeIf { it.id == id } ?: activate(id, prefs)) to prefs
         }
-        val qualities = runtime.platforms[platform] ?: throw IOException("Unsupported LX platform")
-        val info = LxProtocol.musicRequest(platform, requireNotNull(uri.lastPathSegment), qualities, preferred)
-        val result = runtime.session.request(platform, "musicUrl", info)
-        result.getJSONObject("data").getString("url").toHttpUrl().toString()
+        val choices = runtime.platforms.values.flatten()
+        val preferred = (prefs[quality] ?: "128k").takeIf { it in choices } ?: choices.first()
+        suspend fun request(song: JSONObject): String {
+            val code = song.getString("source")
+            val qualities = runtime.platforms[code] ?: throw IOException("Unsupported LX platform")
+            val info = LxProtocol.musicRequest(song, qualities, preferred)
+            val available = song.optJSONObject("_types")
+            if (forDownload && (preferred !in qualities ||
+                    (available != null && available.length() > 0 && !available.has(preferred)))) {
+                throw LxQualityUnavailable(context.getString(R.string.lx_quality_unavailable, preferred))
+            }
+            val result = runtime.session.request(code, "musicUrl", info)
+            return result.getJSONObject("data").getString("url").toHttpUrl().toString()
+        }
+
+        try {
+            request(original)
+        } catch (error: IOException) {
+            val alternatives = runtime.platforms.filter { (code, types) ->
+                code != platform && (!forDownload || preferred in types)
+            }.keys
+            if (prefs[autoSwitch] == false || alternatives.isEmpty() || original.optString("singer").isBlank() ||
+                original.optString("name").isBlank() || error.message?.contains("429") == true) throw error
+
+            // Keep the selected script and queue identity. Only the platform of this request changes.
+            withTimeoutOrNull(15_000L) {
+                val adapters = alternatives.joinToString(",") { "(() => {\n${adapter(it)}\nreturn catalog\n})()" }
+                val matches = runCatalog(platform, "const catalogs = [$adapters]\n${adapter("match")}", original)
+                    .getJSONArray("list")
+                for (index in 0 until matches.length()) {
+                    val match = matches.getJSONObject(index)
+                    if (match.optString("source") !in alternatives) continue
+                    try {
+                        return@withTimeoutOrNull request(match)
+                    } catch (failure: IOException) {
+                        if (failure.message?.contains("429") == true) throw failure
+                    }
+                }
+                null
+            } ?: throw error
+        }
+    }
+
+    private fun adapter(name: String) =
+        context.assets.open("script/catalog/$name.js").bufferedReader().use { it.readText() }
+
+    private suspend fun runCatalog(code: String, body: String, info: JSONObject): JSONObject {
+        val script = "(() => {\n${adapter("common")}\n$body\n})()"
+        return LxSession(context, http).use { catalog ->
+            catalog.start(LxSource("catalog", code, "", "", "", ""), script)
+            catalog.request(code, "catalogSearch", info)
+        }
     }
 
     // Never run imported scripts during catalog search or expose the query to them.
     internal suspend fun search(code: String, query: String, page: Int) = withContext(Dispatchers.IO) {
         require(code in LxProtocol.catalogs && code in settings.first().platforms)
-        val script = listOf("common", code, "start").joinToString("\n", "(() => {\n", "\n})()") {
-            context.assets.open("script/catalog/$it.js").bufferedReader().use { reader -> reader.readText() }
-        }
-        LxSession(context, http).use { catalog ->
-            catalog.start(LxSource("catalog", code, "", "", "", ""), script)
-            val result = catalog.request(code, "catalogSearch", JSONObject().put("query", query).put("page", page))
-            val list = result.getJSONArray("list")
-            val songs = List(list.length()) { LxProtocol.song(code, list.getJSONObject(it)) }
-            CatalogPage(songs.distinctBy(Song::id), result.optInt("allPage", 1).coerceAtLeast(1))
-        }
+        val result = runCatalog(code, "${adapter(code)}\n${adapter("start")}",
+            JSONObject().put("query", query).put("page", page))
+        val list = result.getJSONArray("list")
+        val songs = List(list.length()) { LxProtocol.song(code, list.getJSONObject(it)) }
+        CatalogPage(songs.distinctBy(Song::id), result.optInt("allPage", 1).coerceAtLeast(1))
     }
 }

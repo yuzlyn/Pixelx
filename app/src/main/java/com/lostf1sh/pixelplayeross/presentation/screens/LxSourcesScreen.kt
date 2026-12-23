@@ -79,6 +79,7 @@ internal class LxViewModel @Inject constructor(private val repository: LxReposit
             catch (_: IOException) { message = R.string.error_unknown }
         }
     }
+    fun setAutoSwitch(enabled: Boolean) = perform(R.string.error_unknown) { repository.setAutoSwitch(enabled) }
     suspend fun search(code: String, query: String, page: Int) = repository.search(code, query, page)
 }
 
@@ -150,6 +151,14 @@ internal fun LxSourcesScreen(onBackClick: () -> Unit, viewModel: LxViewModel = h
                 }
             }
             if (state.selected != null) item(key = "lx_quality") {
+                SwitchSettingItem(
+                    title = stringResource(R.string.lx_auto_switch),
+                    subtitle = stringResource(R.string.lx_auto_switch_summary),
+                    checked = state.autoSwitch,
+                    onCheckedChange = viewModel::setAutoSwitch,
+                    enabled = !viewModel.busy,
+                )
+                Spacer(Modifier.height(12.dp))
                 val names = state.platforms.keys.map { platformName(it) }
                 Text(stringResource(R.string.lx_quality), style = MaterialTheme.typography.titleMedium)
                 Text(names.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)

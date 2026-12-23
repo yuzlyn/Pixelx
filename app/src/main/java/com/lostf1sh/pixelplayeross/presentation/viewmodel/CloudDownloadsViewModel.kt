@@ -63,6 +63,7 @@ class CloudDownloadsViewModel @Inject constructor(
     private val exports: CloudDownloadExports
 ) : ViewModel() {
     val exportFolder = exports.folder
+    val musicFolder = exports.musicFolder
     private val _feedback = MutableSharedFlow<CloudDownloadFeedback>()
     val feedback = _feedback.asSharedFlow()
     private val _queueingAll = MutableStateFlow(false)
@@ -113,6 +114,10 @@ class CloudDownloadsViewModel @Inject constructor(
             }
         }
     }
+
+    fun selectMusicFolder(uri: Uri) = updateExportFolder { exports.selectFolder(uri, music = true) }
+
+    fun clearMusicFolder() = updateExportFolder { exports.clearFolder(music = true) }
 
     fun selectExportFolder(uri: Uri) = updateExportFolder { exports.selectFolder(uri) }
 

@@ -40,15 +40,20 @@ class CloudDownloadExports @Inject constructor(
     private val resolver get() = context.contentResolver
     private val configurationMutex = Mutex()
 
-    val folder: Flow<CloudExportFolder?> = preferences.data.map { saved ->
-        val uri = saved[FOLDER_URI] ?: return@map null
-        CloudExportFolder(Uri.parse(uri), saved[FOLDER_NAME].orEmpty())
-    }.distinctUntilChanged()
+    val folder = observeFolder(FOLDER_URI, FOLDER_NAME)
+    val musicFolder = observeFolder(MUSIC_URI, MUSIC_NAME)
 
-    suspend fun selectFolder(uri: Uri) = withContext(Dispatchers.IO) {
+    private fun observeFolder(uriKey: Preferences.Key<String>, nameKey: Preferences.Key<String>): Flow<CloudExportFolder?> =
+        preferences.data.map { saved ->
+            val uri = saved[uriKey] ?: return@map null
+            CloudExportFolder(Uri.parse(uri), saved[nameKey].orEmpty())
+        }.distinctUntilChanged()
+
+    suspend fun selectFolder(uri: Uri, music: Boolean = false) = withContext(Dispatchers.IO) {
         configurationMutex.withLock {
             require(DocumentsContract.isTreeUri(uri))
-            val previous = folder.first()?.uri
+            val previous = (if (music) musicFolder else folder).first()?.uri
+            if (music) requireNotNull(context.localMusicFile(uri, tree = true))
             resolver.takePersistableUriPermission(uri, TREE_FLAGS)
             var saved = false
             try {
@@ -66,8 +71,10 @@ class CloudDownloadExports @Inject constructor(
                     ) null else cursor.getString(0)
                 } ?: throw IOException()
                 preferences.edit {
-                    it[FOLDER_URI] = uri.toString()
-                    it[FOLDER_NAME] = name
+                    it[if (music) MUSIC_URI else FOLDER_URI] = uri.toString()
+                    it[if (music) MUSIC_NAME else FOLDER_NAME] = if (music) {
+                        DocumentsContract.getTreeDocumentId(uri).substringAfter(':')
+                    } else name
                 }
                 saved = true
             } finally {
@@ -77,12 +84,12 @@ class CloudDownloadExports @Inject constructor(
         }
     }
 
-    suspend fun clearFolder() = withContext(Dispatchers.IO) {
+    suspend fun clearFolder(music: Boolean = false) = withContext(Dispatchers.IO) {
         configurationMutex.withLock {
-            val previous = folder.first()?.uri
+            val previous = (if (music) musicFolder else folder).first()?.uri
             preferences.edit {
-                it.remove(FOLDER_URI)
-                it.remove(FOLDER_NAME)
+                it.remove(if (music) MUSIC_URI else FOLDER_URI)
+                it.remove(if (music) MUSIC_NAME else FOLDER_NAME)
             }
             previous?.let { releaseFolder(it) }
         }
@@ -163,6 +170,7 @@ class CloudDownloadExports @Inject constructor(
     }
 
     private suspend fun releaseFolder(uri: Uri) {
+        if (folder.first()?.uri == uri || musicFolder.first()?.uri == uri) return
         if (m3uPreferences.snapshot().treeUri == uri.toString()) return
         runCatching { resolver.releasePersistableUriPermission(uri, TREE_FLAGS) }
     }
@@ -171,6 +179,8 @@ class CloudDownloadExports @Inject constructor(
         DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
 
     private companion object {
+        val MUSIC_URI = stringPreferencesKey("lx_download_tree_uri")
+        val MUSIC_NAME = stringPreferencesKey("lx_download_tree_name")
         val FOLDER_URI = stringPreferencesKey("cloud_download_export_tree_uri")
         val FOLDER_NAME = stringPreferencesKey("cloud_download_export_tree_name")
         const val TREE_FLAGS =
@@ -178,7 +188,7 @@ class CloudDownloadExports @Inject constructor(
     }
 }
 
-private val unsupportedFileNameCharacters = Regex("""[\\/:*?"<>|\p{Cc}]""")
+internal val unsupportedFileNameCharacters = Regex("""[\\/:*?"<>|\p{Cc}]""")
 
 internal fun exportFileName(title: String, id: String, extension: String, idLength: Int = 12): String {
     val stem = title.replace(unsupportedFileNameCharacters, "_")

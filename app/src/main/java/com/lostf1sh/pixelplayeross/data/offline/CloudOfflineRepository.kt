@@ -189,7 +189,11 @@ class CloudOfflineRepository @Inject constructor(
             try {
                 workManager.cancelAllWorkByTag(workName(entity.downloadId)).await()
             } finally {
-                entity.localPath?.let(::File)?.takeIf { it.exists() }?.delete()
+                entity.localPath?.let(::File)?.takeIf { it.isFile }?.let { file ->
+                    if (!file.delete() && entity.provider == LxProtocol.SCHEME) {
+                        context.deleteMusicDocument(file)
+                    }
+                }
                 deleteAttemptFiles(context, entity.downloadId, entity.attemptId)
             }
         }
@@ -203,8 +207,10 @@ class CloudOfflineRepository @Inject constructor(
         if (file?.isFile == true && file.length() > 0L) {
             Uri.fromFile(file)
         } else {
-            dao.deleteBySourceUriForAttempt(entity.sourceUri, entity.attemptId)
-            null
+            // A concurrent library publish can move a completed file between the query and open.
+            if (dao.deleteMissingFile(entity.downloadId, entity.attemptId, entity.localPath) > 0) return@withContext null
+            dao.getByDownloadId(entity.downloadId)?.takeIf { it.state == OfflineDownloadStatus.COMPLETE.storageValue }
+                ?.localPath?.let(::File)?.takeIf { it.isFile && it.length() > 0L }?.let(Uri::fromFile)
         }
     }
 

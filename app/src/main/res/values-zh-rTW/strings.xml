@@ -284,4 +284,14 @@
     <string name="musicbrainz_match_score">匹配度：%1$d%%</string>
     <string name="musicbrainz_applied">已儲存 MusicBrainz 識別符號，並補全了缺失的年份和佔位名稱。</string>
     <string name="cloud_playlist_download">下載歌單</string>
+    <string name="cloud_download_export_folder_description">在另一個資料夾另存新下載的副本。</string>
+    <string name="lx_download_folder">音源下載目錄</string>
+    <string name="lx_download_path">新下載的歌曲會加入音樂庫並存入 %1$s。請選擇本機資料夾。</string>
+    <string name="lx_download_reset">還原為 Music/Pixelx</string>
+    <string name="cloud_download_export_folder_title">額外匯出資料夾</string>
+    <string name="cloud_download_export_folder_selected">另存到 %1$s</string>
+    <string name="cloud_download_export_choose_folder">選擇資料夾</string>
+    <string name="cloud_download_export_change_folder">變更資料夾</string>
+    <string name="cloud_download_export_disable">停止另存副本</string>
+    <string name="cloud_download_export_folder_failed">請選擇可寫入的本機資料夾。</string>
 </resources>

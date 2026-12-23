@@ -8,7 +8,10 @@
     <string name="lx_link">Script URL</string>
     <string name="lx_empty">Import a .js file, then tap its name to enable it.</string>
     <string name="lx_imported">Imported. Tap the source to enable it.</string>
-    <string name="lx_quality">Preferred quality</string>
+    <string name="lx_auto_switch">Automatic platform switching</string>
+    <string name="lx_auto_switch_summary">If a song URL is unavailable, look for the same track on other platforms supported by this source.</string>
+    <string name="lx_quality">Playback and download quality</string>
+    <string name="lx_quality_unavailable">%1$s is unavailable for this download. Try another quality.</string>
     <string name="lx_ready">Enabled · Open Search and select a platform</string>
     <string name="lx_remove">Delete %1$s from this device?</string>
     <string name="lx_failed">Could not import. Check the URL and use a new LX script up to 2 MiB.</string>
@@ -23,4 +26,5 @@
     <string name="lx_kg">Kugou</string>
     <string name="lx_tx">QQ Music</string>
     <string name="lx_mg">Migu</string>
+    <string name="lx_music_folder_failed">Saved offline. Could not add the song to your library. Check the LX download folder in Settings.</string>
 </resources>

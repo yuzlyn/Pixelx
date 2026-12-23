@@ -8,7 +8,10 @@
     <string name="lx_link">腳本網址</string>
     <string name="lx_empty">匯入 .js 檔案後，點選音源名稱即可啟用。</string>
     <string name="lx_imported">已匯入，點選音源即可啟用。</string>
-    <string name="lx_quality">偏好音質</string>
+    <string name="lx_auto_switch">自動切換平台</string>
+    <string name="lx_auto_switch_summary">無法取得歌曲連結時，從目前音源支援的其他平台尋找同一首歌。</string>
+    <string name="lx_quality">播放與下載音質</string>
+    <string name="lx_quality_unavailable">此歌曲無法以 %1$s 下載，請選擇其他音質。</string>
     <string name="lx_ready">已啟用 · 在搜尋頁選擇平台</string>
     <string name="lx_remove">從這部裝置刪除 %1$s？</string>
     <string name="lx_failed">匯入失敗。請檢查網址與腳本格式，檔案不能重複或超過 2 MiB。</string>
@@ -23,4 +26,5 @@
     <string name="lx_kg">酷狗音樂</string>
     <string name="lx_tx">QQ 音樂</string>
     <string name="lx_mg">咪咕音樂</string>
+    <string name="lx_music_folder_failed">已存為離線歌曲，加入音樂庫失敗。請在設定中檢查音源下載目錄。</string>
 </resources>

@@ -3,6 +3,7 @@ package com.lostf1sh.pixelplayeross.data.worker
 import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
+import android.provider.MediaStore
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -21,12 +22,15 @@ import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
 import com.lostf1sh.pixelplayeross.data.lx.LxRepository
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeRepository
 import com.lostf1sh.pixelplayeross.data.offline.CloudDownloadExports
+import com.lostf1sh.pixelplayeross.data.offline.LxLocalDownloads
 import com.lostf1sh.pixelplayeross.data.offline.CloudExportResult
 import com.lostf1sh.pixelplayeross.data.offline.CloudOfflineRepository
 import com.lostf1sh.pixelplayeross.data.offline.OfflineDownloadStatus
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.every
+import kotlinx.coroutines.flow.flowOf
 import io.mockk.verify
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -56,7 +60,7 @@ class CloudTrackDownloadWorkerTest {
                 sourceUri = "navidrome://track",
                 provider = "navidrome",
                 title = "Export test track",
-                mimeType = "audio/mpeg",
+                mimeType = "audio/wav",
                 localPath = file.absolutePath,
                 state = OfflineDownloadStatus.COMPLETE.storageValue,
                 createdAt = 0L,
@@ -120,15 +124,21 @@ class CloudTrackDownloadWorkerTest {
             provider = "lx", title = song.title, mimeType = null, localPath = null,
             state = OfflineDownloadStatus.QUEUED.storageValue, createdAt = 0L, updatedAt = 0L
         )
-        val audio = "offline audio fixture"
+        // A twelve-second PCM WAV is long enough for Pixelx's normal music filter.
+        val dataSize = 12 * 8000 * 2
+        val audio = okio.Buffer().writeUtf8("RIFF").writeIntLe(dataSize + 36).writeUtf8("WAVEfmt ")
+            .writeIntLe(16).writeShortLe(1).writeShortLe(1).writeIntLe(8000).writeIntLe(16000)
+            .writeShortLe(2).writeShortLe(16).writeUtf8("data").writeIntLe(dataSize)
+            .write(ByteArray(dataSize)).readByteArray()
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             check(chain.request().url.toString() == "https://example.org/320k")
             check(chain.request().header("Authorization") == null)
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
-                .code(200).message("OK").header("Content-Type", "audio/mpeg")
+                .code(200).message("OK").header("Content-Type", "audio/wav")
                 .body(audio.toResponseBody()).build()
         }.build()
         val exports = mockk<CloudDownloadExports>()
+        every { exports.musicFolder } returns flowOf(null)
         coEvery { exports.exportDownloadedTrack(any(), any(), any(), false) } returns CloudExportResult.DISABLED
         try {
             dao.upsert(entity)
@@ -140,7 +150,31 @@ class CloudTrackDownloadWorkerTest {
             val refreshed = LxProtocol.song("wy", info.put("img", "https://example.org/new.jpg"))
             assertThat(offline.observe(refreshed).first()?.status).isEqualTo(OfflineDownloadStatus.COMPLETE)
             val copy = checkNotNull(offline.resolveLocalUri(refreshed.contentUriString))
-            assertThat(File(checkNotNull(copy.path)).readText()).isEqualTo(audio)
+            val published = File(checkNotNull(copy.path))
+            assertThat(published.parent).endsWith("/Music/Pixelx")
+            assertThat(published.readBytes()).isEqualTo(audio)
+            context.contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+                arrayOf(MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.IS_PENDING),
+                "${MediaStore.Audio.Media.DATA} = ?", arrayOf(published.path), null)!!.use {
+                assertThat(it.moveToFirst()).isTrue()
+                assertThat(it.getLong(0)).isEqualTo(12_000L)
+                assertThat(it.getInt(1)).isEqualTo(0)
+            }
+            // Simulate a previous version's private file. Migration should run only once.
+            val old = File(CloudOfflineRepository.downloadDirectory(context), "${entity.attemptId}.wav")
+            published.copyTo(old)
+            published.delete()
+            val row = checkNotNull(dao.getByDownloadId(entity.downloadId))
+            dao.upsert(row.copy(localPath = old.absolutePath))
+            val sync = mockk<SyncManager>(relaxed = true)
+            val downloads = LxLocalDownloads(context, dao, exports, sync)
+            downloads.migrate()
+            downloads.migrate()
+            verify(exactly = 1) { sync.onMusicDownloaded() }
+            assertThat(old.exists()).isFalse()
+            // A player still looking at the old path must not remove the relocated entry.
+            assertThat(dao.deleteMissingFile(row.downloadId, row.attemptId, old.absolutePath)).isEqualTo(0)
+            assertThat(offline.resolveLocalUri(refreshed.contentUriString)?.path).contains("/Music/Pixelx/")
         } finally {
             lx.remove(source.id, delete = true)
             dao.getByDownloadId(entity.downloadId)?.localPath?.let { File(it).delete() }
@@ -161,7 +195,8 @@ class CloudTrackDownloadWorkerTest {
                 workerClassName: String,
                 workerParameters: WorkerParameters
             ): ListenableWorker = CloudTrackDownloadWorker(
-                appContext, workerParameters, dao, navidrome, jellyfin, exports, lx, client
+                appContext, workerParameters, dao, navidrome, jellyfin, exports, lx,
+                LxLocalDownloads(appContext, dao, exports, mockk(relaxed = true)), client
             )
         }
         return TestListenableWorkerBuilder<CloudTrackDownloadWorker>(context)

@@ -343,6 +343,12 @@ class SyncManager @Inject constructor(
         }
     }
 
+    internal fun onMusicDownloaded() {
+        localLibraryChangeTracker.onMediaStoreChanged()
+        mediaStoreObserver.forceRescan()
+        sharingScope.launch { enqueueBypassLocalSync() }
+    }
+
     private fun observeStorageChanges() {
         sharingScope.launch {
             mediaStoreObserver.externalMediaStoreChanges.collect {

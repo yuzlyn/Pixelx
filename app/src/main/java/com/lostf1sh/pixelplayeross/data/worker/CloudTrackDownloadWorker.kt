@@ -12,9 +12,11 @@ import com.lostf1sh.pixelplayeross.data.database.OfflineTrackEntity
 import com.lostf1sh.pixelplayeross.data.jellyfin.JellyfinRepository
 import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
 import com.lostf1sh.pixelplayeross.data.lx.LxRepository
+import com.lostf1sh.pixelplayeross.data.lx.LxQualityUnavailable
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeRepository
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeSongUri
 import com.lostf1sh.pixelplayeross.data.offline.CloudDownloadExports
+import com.lostf1sh.pixelplayeross.data.offline.LxLocalDownloads
 import com.lostf1sh.pixelplayeross.data.offline.CloudDownloadNotifications
 import com.lostf1sh.pixelplayeross.data.offline.CloudExportResult
 import com.lostf1sh.pixelplayeross.data.offline.CloudOfflineRepository
@@ -45,6 +47,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
     private val jellyfinRepository: JellyfinRepository,
     private val exports: CloudDownloadExports,
     private val lxRepository: LxRepository,
+    private val localDownloads: LxLocalDownloads,
     baseOkHttpClient: OkHttpClient
 ) : CoroutineWorker(appContext, workerParams) {
     private val client = baseOkHttpClient.newBuilder()
@@ -176,7 +179,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         } catch (error: Throwable) {
             tempFile.delete()
             finalizedFile?.delete()
-            val shouldRetry = runAttemptCount < MAX_RETRIES &&
+            val shouldRetry = runAttemptCount < MAX_RETRIES && error !is LxQualityUnavailable &&
                 (error is IOException || (error is DownloadHttpException && error.code >= 500))
             Timber.tag(TAG).w(error, "Cloud track download failed for %s", downloadId)
             val updated = dao.updateState(
@@ -215,7 +218,9 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         resumeInterruptedCopy: Boolean
     ) {
         if (!dao.isCurrentAttempt(entity.downloadId, entity.attemptId)) return
-        val export = exports.exportDownloadedTrack(file, entity.title, entity.attemptId, resumeInterruptedCopy)
+        val local = if (entity.provider == LxProtocol.SCHEME) localDownloads.publish(entity, file) else file
+        val export = if (local == null) CloudExportResult.FAILED
+            else exports.exportDownloadedTrack(local, entity.title, entity.attemptId, resumeInterruptedCopy)
         if (!dao.isCurrentAttempt(entity.downloadId, entity.attemptId)) return
         CloudDownloadNotifications.show(
             applicationContext,
@@ -223,7 +228,8 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
             when (export) {
                 CloudExportResult.DISABLED -> R.string.cloud_download_saved_offline
                 CloudExportResult.EXPORTED -> R.string.cloud_download_saved_and_exported
-                CloudExportResult.FAILED -> R.string.cloud_download_saved_export_failed
+                CloudExportResult.FAILED -> if (local == null) R.string.lx_music_folder_failed
+                    else R.string.cloud_download_saved_export_failed
             },
             failed = export == CloudExportResult.FAILED
         )
@@ -255,7 +261,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
             ?: throw IOException("Cloud track identifier is missing")
         if (parsed.scheme == LxProtocol.SCHEME) {
             // Resolve when work starts, including retries. LX stream URLs can expire.
-            val url = lxRepository.resolve(parsed).toHttpUrlOrNull() ?: throw IOException("Invalid LX URL")
+            val url = lxRepository.resolve(parsed, forDownload = true).toHttpUrlOrNull() ?: throw IOException("Invalid LX URL")
             if (CloudStreamSecurity.isLocalServerHost(url.host) || url.username.isNotEmpty() || url.password.isNotEmpty()) {
                 throw IOException("Unsafe LX download URL")
             }

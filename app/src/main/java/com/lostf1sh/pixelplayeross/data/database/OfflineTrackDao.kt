@@ -29,6 +29,12 @@ interface OfflineTrackDao {
     @Query("SELECT * FROM offline_tracks ORDER BY updated_at DESC")
     fun observeAll(): Flow<List<OfflineTrackEntity>>
 
+    @Query("SELECT * FROM offline_tracks WHERE provider = 'lx' AND state = 'complete' AND instr(local_path, :directory) = 1")
+    suspend fun privateLxDownloads(directory: String): List<OfflineTrackEntity>
+
+    @Query("UPDATE offline_tracks SET local_path = :destination WHERE download_id = :id AND attempt_id = :attempt AND state = 'complete' AND local_path = :source")
+    suspend fun moveLocalFile(id: String, attempt: String, source: String, destination: String): Int
+
     @Query("SELECT * FROM offline_tracks WHERE state = 'complete'")
     suspend fun getCompleted(): List<OfflineTrackEntity>
 
@@ -63,6 +69,9 @@ interface OfflineTrackDao {
 
     @Query("DELETE FROM offline_tracks WHERE source_uri = :sourceUri AND attempt_id = :attemptId")
     suspend fun deleteBySourceUriForAttempt(sourceUri: String, attemptId: String): Int
+
+    @Query("DELETE FROM offline_tracks WHERE download_id = :id AND attempt_id = :attempt AND local_path IS :path")
+    suspend fun deleteMissingFile(id: String, attempt: String, path: String?): Int
 
     @Query("DELETE FROM offline_tracks WHERE download_id = :downloadId")
     suspend fun deleteByDownloadId(downloadId: String)

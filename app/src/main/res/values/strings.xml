@@ -287,7 +287,7 @@
     <string name="cloud_download_batch_queued">Queued downloads: %1$d</string>
     <string name="cloud_download_batch_failed">Could not queue all cloud downloads. Check Downloads for any tracks already queued.</string>
     <string name="cloud_download_export_folder_title">Export folder</string>
-    <string name="cloud_download_export_folder_description">Offline copies always stay private to Pixelx. Choose a folder, such as Music, to also save a separate copy of new downloads.</string>
+    <string name="cloud_download_export_folder_description">Save an extra copy of new downloads in a separate folder.</string>
     <string name="cloud_download_export_folder_selected">Saving copies to: %1$s</string>
     <string name="cloud_download_export_choose_folder">Choose folder</string>
     <string name="cloud_download_export_change_folder">Change folder</string>
@@ -310,4 +310,7 @@
     <string name="musicbrainz_match_score">Match confidence: %1$d%%</string>
     <string name="musicbrainz_applied">MusicBrainz identifiers saved. Missing year and placeholder names were enriched.</string>
 
+    <string name="lx_download_folder">LX download folder</string>
+    <string name="lx_download_path">New songs will appear in the library and in %1$s. Choose a local folder.</string>
+    <string name="lx_download_reset">Reset to Music/Pixelx</string>
 </resources>

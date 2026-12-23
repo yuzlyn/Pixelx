@@ -107,6 +107,8 @@ constructor(
         PreferencesKeys.EMBEDDED_TAG_SCAN_VERSION.name,
         PreferencesKeys.LOCAL_ALBUM_GROUPING_REVISION.name,
         PreferencesKeys.APPLIED_LOCAL_ALBUM_GROUPING_VERSION.name,
+        "lx_download_tree_uri",
+        "lx_download_tree_name",
         "cloud_download_export_tree_uri",
         "cloud_download_export_tree_name",
         "listenbrainz_token",

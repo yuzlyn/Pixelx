@@ -257,7 +257,7 @@
     <string name="cloud_download_batch_queued">Sťahovania vo fronte: %1$d</string>
     <string name="cloud_download_batch_failed">Nie všetky sťahovania z cloudu sa podarilo zaradiť do frontu. V časti Stiahnuté súbory nájdete tie, ktoré už sú vo fronte.</string>
     <string name="cloud_download_export_folder_title">Priečinok exportu</string>
-    <string name="cloud_download_export_folder_description">Kópie na počúvanie offline zostávajú prístupné len v aplikácii Pixelx. Ak chcete ukladať aj samostatné kópie nových súborov, vyberte priečinok, napríklad Hudba.</string>
+    <string name="cloud_download_export_folder_description">Uložiť ďalšiu kópiu nových stiahnutých skladieb do samostatného priečinka.</string>
     <string name="cloud_download_export_folder_selected">Kópie sa ukladajú do: %1$s</string>
     <string name="cloud_download_export_choose_folder">Vybrať priečinok</string>
     <string name="cloud_download_export_change_folder">Zmeniť priečinok</string>

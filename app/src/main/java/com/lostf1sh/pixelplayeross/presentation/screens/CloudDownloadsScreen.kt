@@ -78,9 +78,13 @@ fun CloudDownloadsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val exportFolder by viewModel.exportFolder.collectAsStateWithLifecycle(initialValue = null)
+    val musicFolder by viewModel.musicFolder.collectAsStateWithLifecycle(initialValue = null)
     val queueingAll by viewModel.queueingAll.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var confirmDownloadAll by rememberSaveable { mutableStateOf(false) }
+    val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        uri?.let(viewModel::selectMusicFolder)
+    }
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         uri?.let(viewModel::selectExportFolder)
     }
@@ -178,6 +182,15 @@ fun CloudDownloadsScreen(
 
             item {
                 ExportFolderCard(
+                    folderName = musicFolder?.name,
+                    onChoose = { musicPicker.launch(musicFolder?.uri) },
+                    onClear = viewModel::clearMusicFolder,
+                    music = true,
+                )
+            }
+
+            item {
+                ExportFolderCard(
                     folderName = exportFolder?.name,
                     onChoose = { folderPicker.launch(exportFolder?.uri) },
                     onClear = viewModel::clearExportFolder
@@ -241,7 +254,8 @@ fun CloudDownloadsScreen(
 private fun ExportFolderCard(
     folderName: String?,
     onChoose: () -> Unit,
-    onClear: () -> Unit
+    onClear: () -> Unit,
+    music: Boolean = false,
 ) {
     ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
         Column(
@@ -249,15 +263,16 @@ private fun ExportFolderCard(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                stringResource(R.string.cloud_download_export_folder_title),
+                stringResource(if (music) R.string.lx_download_folder else R.string.cloud_download_export_folder_title),
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                stringResource(R.string.cloud_download_export_folder_description),
+                if (music) stringResource(R.string.lx_download_path, folderName ?: "Music/Pixelx")
+                else stringResource(R.string.cloud_download_export_folder_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            if (folderName != null) {
+            if (!music && folderName != null) {
                 Text(
                     stringResource(R.string.cloud_download_export_folder_selected, folderName),
                     style = MaterialTheme.typography.bodyMedium,
@@ -275,7 +290,7 @@ private fun ExportFolderCard(
             }
             if (folderName != null) {
                 TextButton(onClick = onClear) {
-                    Text(stringResource(R.string.cloud_download_export_disable))
+                    Text(stringResource(if (music) R.string.lx_download_reset else R.string.cloud_download_export_disable))
                 }
             }
         }
