@@ -89,11 +89,11 @@ class PlayerSheetSemanticsTest {
         val english = resourcesFor("values")
 
         assertEquals(
-            "PixelPlayer player sheet collapsed, Bones",
+            "Pixelx player sheet collapsed, Bones",
             playerSheetContentDescription(english, PlayerSheetState.COLLAPSED, "Bones"),
         )
         assertEquals(
-            "PixelPlayer player sheet expanded, Bones",
+            "Pixelx player sheet expanded, Bones",
             playerSheetContentDescription(english, PlayerSheetState.EXPANDED, "Bones"),
         )
     }
@@ -103,11 +103,11 @@ class PlayerSheetSemanticsTest {
         val english = resourcesFor("values")
 
         assertEquals(
-            "PixelPlayer player sheet collapsed",
+            "Pixelx player sheet collapsed",
             playerSheetContentDescription(english, PlayerSheetState.COLLAPSED, null),
         )
         assertEquals(
-            "PixelPlayer player sheet expanded",
+            "Pixelx player sheet expanded",
             playerSheetContentDescription(english, PlayerSheetState.EXPANDED, "  "),
         )
     }
@@ -120,7 +120,18 @@ class PlayerSheetSemanticsTest {
             "Bones",
         )
 
-        assertEquals("PixelPlayer 播放器面板已收起，Bones", description)
+        assertEquals("Pixelx 播放器面板已收起，Bones", description)
+    }
+
+    @Test
+    fun `traditional chinese description identifies Pixelx and the expanded track`() {
+        val description = playerSheetContentDescription(
+            resourcesFor("values-zh-rTW"),
+            PlayerSheetState.EXPANDED,
+            "Bones",
+        )
+
+        assertEquals("Pixelx 播放器面板已展開，Bones", description)
     }
 
     @Test
