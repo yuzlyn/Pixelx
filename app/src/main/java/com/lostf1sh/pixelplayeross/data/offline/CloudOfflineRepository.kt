@@ -11,11 +11,11 @@ import androidx.work.await
 import androidx.work.workDataOf
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackDao
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackEntity
+import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
 import com.lostf1sh.pixelplayeross.data.model.Song
 import com.lostf1sh.pixelplayeross.data.worker.CloudTrackDownloadWorker
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
-import java.security.MessageDigest
 import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okio.ByteString.Companion.encodeUtf8
 
 enum class OfflineDownloadStatus(val storageValue: String) {
     QUEUED("queued"),
@@ -67,7 +68,7 @@ class CloudOfflineRepository @Inject constructor(
     fun observe(song: Song): Flow<OfflineDownload?> = observe(song.contentUriString)
 
     fun observe(sourceUri: String): Flow<OfflineDownload?> =
-        dao.observeBySourceUri(sourceUri).map { it?.toModel() }
+        dao.observeByDownloadId(downloadId(sourceUri)).map { it?.toModel() }
 
     fun observeCompleted(): Flow<List<OfflineDownload>> =
         dao.observeCompleted().map { rows -> rows.map(OfflineTrackEntity::toModel) }
@@ -83,13 +84,14 @@ class CloudOfflineRepository @Inject constructor(
         mutationMutex.withLock {
             var queued = 0
             for (batch in downloadCandidates(songs).chunked(QUEUE_BATCH_SIZE)) {
-                val existingByUri = dao.getBySourceUris(batch.map(Song::contentUriString))
-                    .associateBy(OfflineTrackEntity::sourceUri)
+                val byId = batch.associateBy { downloadId(it.contentUriString) }
+                val existingById = dao.getByDownloadIds(byId.keys.toList())
+                    .associateBy(OfflineTrackEntity::downloadId)
                 val now = System.currentTimeMillis()
-                val attempts = batch.mapNotNull { song ->
+                val attempts = byId.mapNotNull { (id, song) ->
                     val sourceUri = song.contentUriString
                     val provider = providerFor(sourceUri) ?: return@mapNotNull null
-                    val existing = existingByUri[sourceUri]
+                    val existing = existingById[id]
                     val completedFileAvailable = existing?.localPath?.let(::File)
                         ?.let { it.isFile && it.length() > 0L } == true
                     if (!shouldStartNewAttempt(existing?.state, completedFileAvailable)) {
@@ -100,7 +102,7 @@ class CloudOfflineRepository @Inject constructor(
                         deleteAttemptFiles(context, it.downloadId, it.attemptId)
                     }
                     OfflineTrackEntity(
-                        downloadId = existing?.downloadId ?: downloadId(sourceUri),
+                        downloadId = id,
                         attemptId = UUID.randomUUID().toString(),
                         songId = song.id,
                         sourceUri = sourceUri,
@@ -118,7 +120,7 @@ class CloudOfflineRepository @Inject constructor(
                     dao.upsertAll(attempts)
                     try {
                         workManager.enqueue(attempts.map { attempt ->
-                            downloadRequest(attempt.downloadId, attempt.attemptId, attempt.sourceUri)
+                            downloadRequest(attempt.downloadId, attempt.attemptId)
                         }).await()
                     } catch (error: Exception) {
                         attempts.forEach { attempt ->
@@ -144,7 +146,7 @@ class CloudOfflineRepository @Inject constructor(
 
     suspend fun retry(sourceUri: String) = withContext(Dispatchers.IO) {
         mutationMutex.withLock {
-            val existing = dao.getBySourceUri(sourceUri) ?: return@withLock
+            val existing = dao.getByDownloadId(downloadId(sourceUri)) ?: return@withLock
             if (existing.state != OfflineDownloadStatus.FAILED.storageValue) return@withLock
 
             existing.localPath?.let(::File)?.delete()
@@ -153,8 +155,7 @@ class CloudOfflineRepository @Inject constructor(
             val attemptId = UUID.randomUUID().toString()
             val request = downloadRequest(
                 downloadId = existing.downloadId,
-                attemptId = attemptId,
-                sourceUri = sourceUri
+                attemptId = attemptId
             )
             dao.upsert(
                 existing.copy(
@@ -179,9 +180,9 @@ class CloudOfflineRepository @Inject constructor(
 
     suspend fun remove(sourceUri: String) = withContext(Dispatchers.IO) {
         mutationMutex.withLock {
-            val entity = dao.getBySourceUri(sourceUri) ?: return@withLock
+            val entity = dao.getByDownloadId(downloadId(sourceUri)) ?: return@withLock
             // Remove ownership first. Any in-flight worker update after this point is a no-op.
-            if (dao.deleteBySourceUriForAttempt(sourceUri, entity.attemptId) == 0) {
+            if (dao.deleteBySourceUriForAttempt(entity.sourceUri, entity.attemptId) == 0) {
                 return@withLock
             }
 
@@ -196,13 +197,13 @@ class CloudOfflineRepository @Inject constructor(
 
     /** Called on ExoPlayer's loading thread; Room I/O is dispatched by the caller. */
     suspend fun resolveLocalUri(sourceUri: String): Uri? = withContext(Dispatchers.IO) {
-        val entity = dao.getBySourceUri(sourceUri) ?: return@withContext null
+        val entity = dao.getByDownloadId(downloadId(sourceUri)) ?: return@withContext null
         if (entity.state != OfflineDownloadStatus.COMPLETE.storageValue) return@withContext null
         val file = entity.localPath?.let(::File)
         if (file?.isFile == true && file.length() > 0L) {
             Uri.fromFile(file)
         } else {
-            dao.deleteBySourceUri(sourceUri)
+            dao.deleteBySourceUriForAttempt(entity.sourceUri, entity.attemptId)
             null
         }
     }
@@ -222,13 +223,19 @@ class CloudOfflineRepository @Inject constructor(
         ) {
             "navidrome" -> "navidrome"
             "jellyfin" -> "jellyfin"
+            LxProtocol.SCHEME -> LxProtocol.SCHEME
             else -> null
         }
 
-        fun downloadId(sourceUri: String): String =
-            MessageDigest.getInstance("SHA-256")
-                .digest(sourceUri.toByteArray(Charsets.UTF_8))
-                .joinToString("") { "%02x".format(it) }
+        fun providerLabel(provider: String): String =
+            if (provider == LxProtocol.SCHEME) "LX Music" else provider.replaceFirstChar { it.uppercase() }
+
+        fun downloadId(sourceUri: String): String {
+            val key = if (providerFor(sourceUri) == LxProtocol.SCHEME) {
+                runCatching { LxProtocol.offlineKey(sourceUri) }.getOrDefault(sourceUri)
+            } else sourceUri
+            return key.encodeUtf8().sha256().hex()
+        }
 
         fun workName(downloadId: String): String = "cloud_track_download_$downloadId"
 
@@ -263,8 +270,7 @@ class CloudOfflineRepository @Inject constructor(
 
     private fun downloadRequest(
         downloadId: String,
-        attemptId: String,
-        sourceUri: String
+        attemptId: String
     ) = OneTimeWorkRequestBuilder<CloudTrackDownloadWorker>()
         .setConstraints(
             Constraints.Builder()
@@ -275,8 +281,7 @@ class CloudOfflineRepository @Inject constructor(
         .setInputData(
             workDataOf(
                 CloudTrackDownloadWorker.KEY_DOWNLOAD_ID to downloadId,
-                CloudTrackDownloadWorker.KEY_ATTEMPT_ID to attemptId,
-                CloudTrackDownloadWorker.KEY_SOURCE_URI to sourceUri
+                CloudTrackDownloadWorker.KEY_ATTEMPT_ID to attemptId
             )
         )
         .addTag(CloudTrackDownloadWorker.TAG)

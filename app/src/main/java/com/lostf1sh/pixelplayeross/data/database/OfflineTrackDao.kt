@@ -14,14 +14,11 @@ interface OfflineTrackDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(entities: List<OfflineTrackEntity>)
 
-    @Query("SELECT * FROM offline_tracks WHERE source_uri = :sourceUri LIMIT 1")
-    fun observeBySourceUri(sourceUri: String): Flow<OfflineTrackEntity?>
+    @Query("SELECT * FROM offline_tracks WHERE download_id = :downloadId LIMIT 1")
+    fun observeByDownloadId(downloadId: String): Flow<OfflineTrackEntity?>
 
-    @Query("SELECT * FROM offline_tracks WHERE source_uri = :sourceUri LIMIT 1")
-    suspend fun getBySourceUri(sourceUri: String): OfflineTrackEntity?
-
-    @Query("SELECT * FROM offline_tracks WHERE source_uri IN (:sourceUris)")
-    suspend fun getBySourceUris(sourceUris: List<String>): List<OfflineTrackEntity>
+    @Query("SELECT * FROM offline_tracks WHERE download_id IN (:downloadIds)")
+    suspend fun getByDownloadIds(downloadIds: List<String>): List<OfflineTrackEntity>
 
     @Query("SELECT * FROM offline_tracks WHERE download_id = :downloadId LIMIT 1")
     suspend fun getByDownloadId(downloadId: String): OfflineTrackEntity?
@@ -63,9 +60,6 @@ interface OfflineTrackDao {
             "WHERE download_id = :downloadId AND attempt_id = :attemptId)"
     )
     suspend fun isCurrentAttempt(downloadId: String, attemptId: String): Boolean
-
-    @Query("DELETE FROM offline_tracks WHERE source_uri = :sourceUri")
-    suspend fun deleteBySourceUri(sourceUri: String)
 
     @Query("DELETE FROM offline_tracks WHERE source_uri = :sourceUri AND attempt_id = :attemptId")
     suspend fun deleteBySourceUriForAttempt(sourceUri: String, attemptId: String): Int

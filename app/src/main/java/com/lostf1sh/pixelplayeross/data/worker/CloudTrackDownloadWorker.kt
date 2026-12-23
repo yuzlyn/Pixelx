@@ -10,6 +10,8 @@ import com.lostf1sh.pixelplayeross.R
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackDao
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackEntity
 import com.lostf1sh.pixelplayeross.data.jellyfin.JellyfinRepository
+import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
+import com.lostf1sh.pixelplayeross.data.lx.LxRepository
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeRepository
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeSongUri
 import com.lostf1sh.pixelplayeross.data.offline.CloudDownloadExports
@@ -42,6 +44,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
     private val navidromeRepository: NavidromeRepository,
     private val jellyfinRepository: JellyfinRepository,
     private val exports: CloudDownloadExports,
+    private val lxRepository: LxRepository,
     baseOkHttpClient: OkHttpClient
 ) : CoroutineWorker(appContext, workerParams) {
     private val client = baseOkHttpClient.newBuilder()
@@ -54,11 +57,10 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
             ?: return@withContext Result.failure()
         val attemptId = inputData.getString(KEY_ATTEMPT_ID)
             ?: return@withContext Result.failure()
-        val sourceUri = inputData.getString(KEY_SOURCE_URI)
-            ?: return@withContext Result.failure()
+        // Keep the potentially large LX metadata in Room, outside WorkManager's Data limit.
         val entity = dao.getByDownloadId(downloadId)
             ?: return@withContext Result.success()
-        if (entity.attemptId != attemptId || entity.sourceUri != sourceUri) {
+        if (entity.attemptId != attemptId) {
             return@withContext Result.success()
         }
         if (entity.state == OfflineDownloadStatus.COMPLETE.storageValue) {
@@ -87,7 +89,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         var completedFile: File? = null
 
         val result = try {
-            val source = resolveSource(sourceUri)
+            val source = resolveSource(entity.sourceUri)
             val requestBuilder = Request.Builder().url(source.url)
             source.headers.forEach { (name, value) -> requestBuilder.header(name, value) }
 
@@ -176,7 +178,7 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
             finalizedFile?.delete()
             val shouldRetry = runAttemptCount < MAX_RETRIES &&
                 (error is IOException || (error is DownloadHttpException && error.code >= 500))
-            Timber.tag(TAG).w(error, "Cloud track download failed for %s", sourceUri)
+            Timber.tag(TAG).w(error, "Cloud track download failed for %s", downloadId)
             val updated = dao.updateState(
                 downloadId = downloadId,
                 attemptId = attemptId,
@@ -247,10 +249,18 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         setProgress(workDataOf(KEY_BYTES to copied, KEY_TOTAL_BYTES to (total ?: -1L)))
     }
 
-    private fun resolveSource(sourceUri: String): DownloadSource {
+    private suspend fun resolveSource(sourceUri: String): DownloadSource {
         val parsed = sourceUri.toUri()
         val id = parsed.host ?: parsed.path?.removePrefix("/")
             ?: throw IOException("Cloud track identifier is missing")
+        if (parsed.scheme == LxProtocol.SCHEME) {
+            // Resolve when work starts, including retries. LX stream URLs can expire.
+            val url = lxRepository.resolve(parsed).toHttpUrlOrNull() ?: throw IOException("Invalid LX URL")
+            if (CloudStreamSecurity.isLocalServerHost(url.host) || url.username.isNotEmpty() || url.password.isNotEmpty()) {
+                throw IOException("Unsafe LX download URL")
+            }
+            return DownloadSource(url = url.toString(), allowedHost = null)
+        }
         return when (parsed.scheme?.lowercase()) {
             "navidrome" -> {
                 val songId = NavidromeSongUri.parseId(sourceUri)
@@ -304,7 +314,6 @@ class CloudTrackDownloadWorker @AssistedInject constructor(
         const val TAG = "cloud_track_download"
         const val KEY_DOWNLOAD_ID = "download_id"
         const val KEY_ATTEMPT_ID = "attempt_id"
-        const val KEY_SOURCE_URI = "source_uri"
         const val KEY_BYTES = "bytes"
         const val KEY_TOTAL_BYTES = "total_bytes"
         const val KEY_ERROR = "error"

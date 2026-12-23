@@ -1196,15 +1196,7 @@ class DualPlayerEngine @Inject constructor(
             override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
                 val uri = dataSpec.uri
                 val scheme = uri.scheme
-                if (scheme == LxProtocol.SCHEME) {
-                    try {
-                        val url = runBlocking { lxRepository.resolve(uri) }
-                        return dataSpec.buildUpon().setUri(url).build()
-                    } catch (e: Exception) {
-                        throw IOException("Failed to resolve LX stream", e)
-                    }
-                }
-                if (scheme in CLOUD_PROXY_SCHEMES) {
+                if (scheme in CLOUD_PROXY_SCHEMES || scheme == LxProtocol.SCHEME) {
                     val originalUri = uri.toString()
                     val offlineUri = try {
                         runBlocking { cloudOfflineRepository.resolveLocalUri(originalUri) }
@@ -1214,6 +1206,14 @@ class DualPlayerEngine @Inject constructor(
                     }
                     if (offlineUri != null) {
                         return dataSpec.buildUpon().setUri(offlineUri).build()
+                    }
+                    if (scheme == LxProtocol.SCHEME) {
+                        try {
+                            val url = runBlocking { lxRepository.resolve(uri) }
+                            return dataSpec.buildUpon().setUri(url).build()
+                        } catch (e: Exception) {
+                            throw IOException("Failed to resolve LX stream", e)
+                        }
                     }
                     val resolved = resolvedUriCache.get(originalUri)
                         ?: resolveReadyCloudProxyUri(uri)?.also { proxyUri ->

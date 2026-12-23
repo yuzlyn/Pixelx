@@ -56,14 +56,12 @@ internal object LxProtocol {
     // Keep the LX song metadata, never a short-lived stream URL, in Media3 queue snapshots.
     fun song(source: String, info: JSONObject): Song {
         require(source in catalogs && info.getString("source") == source)
-        val id = info.get("songmid").toString()
         val payload = Base64.getUrlEncoder().withoutPadding().encodeToString(info.toString().toByteArray())
         val duration = info.optString("interval").split(':').fold(0L) { total, unit ->
             total * 60 + (unit.toLongOrNull() ?: 0L)
         }
-        val hash = info.optString("hash", "")
         return Song.emptySong().copy(
-            id = "lx_${source}_${id}_$hash",
+            id = songId(source, info),
             title = info.getString("name"), artist = info.optString("singer", ""),
             album = info.optString("albumName", ""), duration = duration * 1_000,
             albumArtUriString = info.optString("img").toHttpUrlOrNull()?.toString(),
@@ -72,9 +70,23 @@ internal object LxProtocol {
         )
     }
 
-    fun musicRequest(source: String, payload: String, qualities: List<String>, preferred: String): JSONObject {
+    private fun songId(source: String, info: JSONObject): String =
+        "lx_${source}_${info.get("songmid")}_${info.optString("hash", "")}"
+
+    private fun decode(source: String, payload: String): JSONObject {
         val info = JSONObject(String(Base64.getUrlDecoder().decode(payload), Charsets.UTF_8))
         require(source in catalogs && info.getString("source") == source)
+        return info
+    }
+
+    // Artwork and other search metadata may change between searches for the same track.
+    fun offlineKey(uri: String): String {
+        val source = uri.removePrefix("$SCHEME://").substringBefore('/')
+        return songId(source, decode(source, uri.substringAfterLast('/')))
+    }
+
+    fun musicRequest(source: String, payload: String, qualities: List<String>, preferred: String): JSONObject {
+        val info = decode(source, payload)
         val available = info.optJSONObject("_types")
         val matches = qualities.filter { available?.has(it) == true }.ifEmpty { qualities }
         val quality = preferred.takeIf { it in matches } ?: matches.first()

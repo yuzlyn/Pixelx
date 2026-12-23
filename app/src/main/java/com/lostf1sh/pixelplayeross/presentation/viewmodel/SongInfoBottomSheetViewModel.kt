@@ -102,7 +102,7 @@ class SongInfoBottomSheetViewModel @Inject constructor(
     fun toggleOfflineDownload(song: Song) {
         if (!CloudOfflineRepository.isCloudSong(song)) return
         viewModelScope.launch {
-            if (_offlineDownload.value != null) {
+            if (_offlineDownload.value?.downloadId == CloudOfflineRepository.downloadId(song.contentUriString)) {
                 cloudOfflineRepository.remove(song)
             } else {
                 cloudOfflineRepository.enqueue(song)
@@ -248,14 +248,8 @@ class SongInfoBottomSheetViewModel @Inject constructor(
         return uri.startsWith("content://") || uri.startsWith("file://")
     }
 
-    private fun getCloudProviderLabel(contentUriString: String): String? {
-        val normalized = contentUriString.lowercase().trim()
-        return when {
-            normalized.startsWith("navidrome://") || normalized.startsWith("navidrome:") -> "Navidrome"
-            normalized.startsWith("jellyfin://") || normalized.startsWith("jellyfin:") -> "Jellyfin"
-            else -> null
-        }
-    }
+    private fun getCloudProviderLabel(contentUriString: String): String? =
+        CloudOfflineRepository.providerFor(contentUriString.trim())?.let { CloudOfflineRepository.providerLabel(it) }
 
     private suspend fun setSongAsToneInternal(song: Song, target: ToneTarget): ToneActionResult {
         if (getCloudProviderLabel(song.contentUriString) != null) {

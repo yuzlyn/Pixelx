@@ -1,7 +1,9 @@
 package com.lostf1sh.pixelplayeross.data.offline
 
 import com.google.common.truth.Truth.assertThat
+import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
 import com.lostf1sh.pixelplayeross.data.model.Song
+import org.json.JSONObject
 import org.junit.jupiter.api.Test
 
 class CloudOfflineRepositoryTest {
@@ -12,6 +14,20 @@ class CloudOfflineRepositoryTest {
         assertThat(CloudOfflineRepository.providerFor("NAVIDROME://track_1")).isEqualTo("navidrome")
         assertThat(CloudOfflineRepository.providerFor("https://example.com/song.mp3")).isNull()
         assertThat(CloudOfflineRepository.providerFor("file:///music/song.mp3")).isNull()
+    }
+
+    @Test
+    fun `LX download uses the catalog song identity across searches`() {
+        val metadata = JSONObject("""{"source":"wy","songmid":42,"name":"Music"}""")
+        val song = LxProtocol.song("wy", metadata)
+        val refreshed = LxProtocol.song("wy", metadata.put("img", "https://example.org/art.jpg"))
+        val other = LxProtocol.song("kw", metadata.put("source", "kw"))
+        val id = CloudOfflineRepository.downloadId(song.contentUriString)
+        assertThat(CloudOfflineRepository.isCloudSong(song)).isTrue()
+        assertThat(CloudOfflineRepository.downloadCandidates(listOf(song, song, other)))
+            .containsExactly(song, other).inOrder()
+        assertThat(CloudOfflineRepository.downloadId(refreshed.contentUriString)).isEqualTo(id)
+        assertThat(CloudOfflineRepository.downloadId(other.contentUriString)).isNotEqualTo(id)
     }
 
     @Test

@@ -143,12 +143,14 @@ fun SongInfoBottomSheet(
     var pendingTonePermissionTarget by remember { mutableStateOf<ToneTarget?>(null) }
     val audioMeta by songInfoViewModel.audioMeta.collectAsStateWithLifecycle()
     val resolvedArtists by songInfoViewModel.resolvedArtists.collectAsStateWithLifecycle()
-    val offlineDownload by songInfoViewModel.offlineDownload.collectAsStateWithLifecycle()
+    val observedDownload by songInfoViewModel.offlineDownload.collectAsStateWithLifecycle()
     val musicBrainzState by songInfoViewModel.musicBrainzState.collectAsStateWithLifecycle()
     val isCloudSong = remember(song.contentUriString) { CloudOfflineRepository.isCloudSong(song) }
-    val offlineFilePath = offlineDownload?.takeIf {
-        it.sourceUri == song.contentUriString && it.status == OfflineDownloadStatus.COMPLETE
-    }?.localPath
+    val downloadId = remember(song.contentUriString) {
+        if (isCloudSong) CloudOfflineRepository.downloadId(song.contentUriString) else null
+    }
+    val offlineDownload = observedDownload?.takeIf { it.downloadId == downloadId }
+    val offlineFilePath = offlineDownload?.takeIf { it.status == OfflineDownloadStatus.COMPLETE }?.localPath
     var sourceUrl by remember(song.id, song.path, song.contentUriString, offlineFilePath) {
         mutableStateOf<String?>(null)
     }
@@ -304,7 +306,7 @@ fun SongInfoBottomSheet(
         songInfoViewModel.getSongLocationInfo(song)
     }
 
-    LaunchedEffect(song.id) {
+    LaunchedEffect(song.id, song.contentUriString) {
         songInfoViewModel.bindSong(song)
         songInfoViewModel.loadAudioMeta(song)
         songInfoViewModel.loadArtistsForSong(song)

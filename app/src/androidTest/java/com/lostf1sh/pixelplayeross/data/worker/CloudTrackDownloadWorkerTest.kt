@@ -1,6 +1,9 @@
 package com.lostf1sh.pixelplayeross.data.worker
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.net.Uri
+import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.ListenableWorker
@@ -11,18 +14,28 @@ import androidx.work.workDataOf
 import com.google.common.truth.Truth.assertThat
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackDao
 import com.lostf1sh.pixelplayeross.data.database.OfflineTrackEntity
+import com.lostf1sh.pixelplayeross.data.database.PixelPlayerDatabase
 import com.lostf1sh.pixelplayeross.data.jellyfin.JellyfinRepository
+import com.lostf1sh.pixelplayeross.data.lx.LxHttp
+import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
+import com.lostf1sh.pixelplayeross.data.lx.LxRepository
 import com.lostf1sh.pixelplayeross.data.navidrome.NavidromeRepository
 import com.lostf1sh.pixelplayeross.data.offline.CloudDownloadExports
 import com.lostf1sh.pixelplayeross.data.offline.CloudExportResult
+import com.lostf1sh.pixelplayeross.data.offline.CloudOfflineRepository
 import com.lostf1sh.pixelplayeross.data.offline.OfflineDownloadStatus
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -58,24 +71,7 @@ class CloudTrackDownloadWorkerTest {
             coEvery { exports.exportDownloadedTrack(file, entity.title, entity.attemptId, true) } throws
                 CancellationException("worker stopped") andThen CloudExportResult.EXPORTED
 
-            val factory = object : WorkerFactory() {
-                override fun createWorker(
-                    appContext: Context,
-                    workerClassName: String,
-                    workerParameters: WorkerParameters
-                ): ListenableWorker =
-                    CloudTrackDownloadWorker(
-                        appContext, workerParameters, dao, navidrome, jellyfin, exports, OkHttpClient()
-                    )
-            }
-            fun worker() = TestListenableWorkerBuilder<CloudTrackDownloadWorker>(context)
-                .setWorkerFactory(factory)
-                .setInputData(workDataOf(
-                    CloudTrackDownloadWorker.KEY_DOWNLOAD_ID to entity.downloadId,
-                    CloudTrackDownloadWorker.KEY_ATTEMPT_ID to entity.attemptId,
-                    CloudTrackDownloadWorker.KEY_SOURCE_URI to entity.sourceUri
-                ))
-                .build()
+            fun worker() = buildWorker(context, entity, dao, navidrome, jellyfin, exports, mockk(), OkHttpClient())
 
             assertThat(runCatching { worker().doWork() }.exceptionOrNull())
                 .isInstanceOf(CancellationException::class.java)
@@ -90,5 +86,90 @@ class CloudTrackDownloadWorkerTest {
             file.delete()
         }
         Unit
+    }
+
+    @Test
+    fun lxDownloadsPreferredQualityAndFindsTheCopyAfterSourceIsDisabled() = runBlocking {
+        val context = object : ContextWrapper(ApplicationProvider.getApplicationContext<Context>()) {
+            private val folder = File(baseContext.cacheDir, UUID.randomUUID().toString()).apply { mkdirs() }
+            override fun getNoBackupFilesDir() = folder
+        }
+        val db = Room.inMemoryDatabaseBuilder(context, PixelPlayerDatabase::class.java)
+            .addCallback(PixelPlayerDatabase.createRuntimeArtifactsCallback()).build()
+        val dao = db.offlineTrackDao()
+        val offline = CloudOfflineRepository(context, dao, mockk())
+        val script = File(context.noBackupFilesDir, "test.js").apply {
+            writeText("""
+                /**
+                 * @name Download fixture
+                 */
+                lx.on(lx.EVENT_NAMES.request, async ({info}) => 'https://example.org/' + info.type)
+                lx.send(lx.EVENT_NAMES.inited, {sources:{
+                  wy:{type:'music', actions:['musicUrl'], qualitys:['128k','320k']}
+                }})
+            """.trimIndent())
+        }
+        val lx = LxRepository(context, LxHttp(OkHttpClient()))
+        val source = lx.importSource(Uri.fromFile(script), "")
+        val info = JSONObject("""{"source":"wy","songmid":42,"name":"Download test"}""")
+            .put("albumName", "A".repeat(12000))
+        val song = LxProtocol.song("wy", info)
+        val entity = OfflineTrackEntity(
+            downloadId = CloudOfflineRepository.downloadId(song.contentUriString),
+            attemptId = UUID.randomUUID().toString(), songId = song.id, sourceUri = song.contentUriString,
+            provider = "lx", title = song.title, mimeType = null, localPath = null,
+            state = OfflineDownloadStatus.QUEUED.storageValue, createdAt = 0L, updatedAt = 0L
+        )
+        val audio = "offline audio fixture"
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            check(chain.request().url.toString() == "https://example.org/320k")
+            check(chain.request().header("Authorization") == null)
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(200).message("OK").header("Content-Type", "audio/mpeg")
+                .body(audio.toResponseBody()).build()
+        }.build()
+        val exports = mockk<CloudDownloadExports>()
+        coEvery { exports.exportDownloadedTrack(any(), any(), any(), false) } returns CloudExportResult.DISABLED
+        try {
+            dao.upsert(entity)
+            lx.select(source.id)
+            lx.prefer("320k")
+            val worker = buildWorker(context, entity, dao, mockk(), mockk(), exports, lx, client)
+            assertThat(worker.doWork()).isEqualTo(ListenableWorker.Result.success())
+            lx.remove(source.id, delete = false)
+            val refreshed = LxProtocol.song("wy", info.put("img", "https://example.org/new.jpg"))
+            assertThat(offline.observe(refreshed).first()?.status).isEqualTo(OfflineDownloadStatus.COMPLETE)
+            val copy = checkNotNull(offline.resolveLocalUri(refreshed.contentUriString))
+            assertThat(File(checkNotNull(copy.path)).readText()).isEqualTo(audio)
+        } finally {
+            lx.remove(source.id, delete = true)
+            dao.getByDownloadId(entity.downloadId)?.localPath?.let { File(it).delete() }
+            db.close()
+            script.delete()
+        }
+        Unit
+    }
+
+    private fun buildWorker(
+        context: Context, entity: OfflineTrackEntity, dao: OfflineTrackDao,
+        navidrome: NavidromeRepository, jellyfin: JellyfinRepository, exports: CloudDownloadExports,
+        lx: LxRepository, client: OkHttpClient
+    ): CloudTrackDownloadWorker {
+        val factory = object : WorkerFactory() {
+            override fun createWorker(
+                appContext: Context,
+                workerClassName: String,
+                workerParameters: WorkerParameters
+            ): ListenableWorker = CloudTrackDownloadWorker(
+                appContext, workerParameters, dao, navidrome, jellyfin, exports, lx, client
+            )
+        }
+        return TestListenableWorkerBuilder<CloudTrackDownloadWorker>(context)
+            .setWorkerFactory(factory)
+            .setInputData(workDataOf(
+                CloudTrackDownloadWorker.KEY_DOWNLOAD_ID to entity.downloadId,
+                CloudTrackDownloadWorker.KEY_ATTEMPT_ID to entity.attemptId
+            ))
+            .build()
     }
 }
