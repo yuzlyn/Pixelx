@@ -24,6 +24,7 @@ class AppLanguageTest {
         AppLanguage.SLOVAK to "Slovenčina",
         AppLanguage.TURKISH to "Türkçe",
         AppLanguage.ZH_RCN to "简体中文",
+        AppLanguage.ZH_RTW to "繁體中文",
         AppLanguage.VIETNAMESE to "Tiếng Việt",
         AppLanguage.PORTUGUESE_BR to "Português (Brasil)"
     )
@@ -47,6 +48,7 @@ class AppLanguageTest {
     fun `normalize matches supported tags case-insensitively and returns the canonical tag`() {
         assertEquals("zh-CN", AppLanguage.normalize("zh-cn"))
         assertEquals("zh-CN", AppLanguage.normalize("ZH-CN"))
+        assertEquals("zh-TW", AppLanguage.normalize("zh-tw"))
         assertEquals("tr", AppLanguage.normalize(" TR "))
         assertEquals("nb", AppLanguage.normalize("nb"))
     }

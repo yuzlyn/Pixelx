@@ -256,7 +256,7 @@
     <string name="presentation_batch_g_presets_cd_pin">置顶</string>
     <string name="presentation_batch_g_presets_cd_rename">重命名</string>
     <string name="presentation_batch_g_presets_cd_delete">删除</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">欢迎使用 PixelPlayer %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">欢迎使用 Pixelx %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">你正在使用测试版本，可能存在漏洞、崩溃或者实验性功能。遇到问题欢迎反馈，帮助项目改进。</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body_stable">你正在使用正式发布版本。查看更新日志了解新功能，遇到异常可以提交反馈。</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">版本说明</string>

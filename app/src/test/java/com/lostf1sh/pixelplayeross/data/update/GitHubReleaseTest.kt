@@ -11,11 +11,11 @@ class GitHubReleaseTest {
     private fun release(version: String, code: Int, suffix: String = ""): JSONObject {
         val assets = JSONArray()
         for (abi in abis.reversed()) {
-            val name = "PixelPlayer-$version-$code$suffix-$abi.apk"
+            val name = "Pixelx-$version-$code$suffix-$abi.apk"
             assets.put(
                 JSONObject()
                     .put("name", name)
-                    .put("browser_download_url", "https://github.com/PixelPlayerHQ/PixelPlayer/releases/download/v$version/$name")
+                    .put("browser_download_url", "https://github.com/yuzlyn/Pixelx/releases/download/v$version/$name")
             )
         }
         return JSONObject()
@@ -28,7 +28,7 @@ class GitHubReleaseTest {
     fun `stable requires a published matching APK and prefers the device ABI order`() {
         val stable = release("0.8.0", 100)
         val apk = AppReleaseSource.parseStable(stable, abis)!!
-        assertThat(apk.apkUrl).endsWith("/PixelPlayer-0.8.0-100-arm64-v8a.apk")
+        assertThat(apk.apkUrl).endsWith("/Pixelx-0.8.0-100-arm64-v8a.apk")
         assertThat(apk.isNewerThan("0.8.0-alpha.9", 99)).isTrue()
         assertThat(apk.isNewerThan("0.8.1-alpha.1", 101)).isFalse()
         assertThat(AppReleaseSource.parseStable(stable, listOf("x86"))).isNull()

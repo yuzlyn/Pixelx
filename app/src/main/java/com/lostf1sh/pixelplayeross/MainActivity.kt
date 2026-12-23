@@ -720,6 +720,7 @@ class MainActivity : ComponentActivity() {
             setOf(
                 Screen.Settings.route,
                 Screen.Accounts.route,
+                Screen.LxSources.route,
                 Screen.PlaylistDetail.route,
                 Screen.DailyMixScreen.route,
                 Screen.RecentlyPlayed.route,

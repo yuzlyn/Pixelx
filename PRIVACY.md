@@ -1,6 +1,6 @@
 # Privacy Policy
 
-PixelPlayer is local-first and does not include analytics, advertising SDKs, Firebase, Crashlytics, or Google Play Services runtime dependencies.
+Pixelx is local-first and does not include analytics, advertising SDKs, Firebase, Crashlytics, or Google Play Services runtime dependencies.
 
 ## Data Stored On Device
 
@@ -17,11 +17,17 @@ Network features are optional and user-controlled:
 - ListenBrainz scrobbling is optional and disabled by default. It activates only after the user connects a ListenBrainz account with their own user token. While connected, the app submits listening activity (track title, artist, album, duration, listen timestamps, and MusicBrainz identifiers when available) to the configured ListenBrainz server for the playback sources the user has enabled — listenbrainz.org by default, or a user-supplied custom URL for self-hosted ListenBrainz-compatible servers such as Maloja; per-source toggles cover local files, Navidrome/Subsonic, and Jellyfin playback. Disconnecting stops submissions and deletes any queued listens. Last.fm is not supported.
 - Both Stable and Alpha check GitHub Releases when you open Updates or tap Check. Daily checks are opt-in. Updates download from GitHub. No account or library data is sent; request headers include the app version.
 
-Server credentials and preferences are stored locally. The app does not sell or share user data.
+Server credentials and preferences are stored locally. Pixelx does not sell user data.
+
+## Custom LX Sources
+
+Importing a URL contacts its host to fetch a script. File imports use the Android document picker. Scripts and the active selection are stored in app-private storage excluded from Android backup. Importing a script does not enable it. Tapping a source runs its code, which may make HTTP or HTTPS requests to destinations chosen by the author. Only enable scripts you trust. Prefer HTTPS, as HTTP traffic may be read or modified in transit.
+
+Selecting an online catalog sends search terms and page numbers to that platform. The built-in catalog runs separately from imported scripts. Playback or preloading gives the enabled script the platform, track metadata and requested quality. The player contacts the returned stream URL and may request artwork. Queue and playback history may retain track metadata after a script is disabled or deleted. Script updates require user action.
 
 ## Files And Media
 
-PixelPlayer requests media/file permissions to scan and play local music, read artwork, edit metadata, and export/import user backups. Optional Navidrome/Subsonic and Jellyfin downloads are stored in the app's private files area for offline playback and are excluded from Android cloud backup and device transfer.
+Pixelx requests media/file permissions to scan and play local music, read artwork, edit metadata, and export/import user backups. Optional Navidrome/Subsonic and Jellyfin downloads are stored in the app's private files area for offline playback and are excluded from Android cloud backup and device transfer.
 
 ## Crash Reports
 

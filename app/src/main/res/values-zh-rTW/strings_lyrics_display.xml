@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_highlight_style_title">逐字高亮</string>
+    <string name="lyrics_highlight_style_subtitle">逐字同步歌詞在演唱時的點亮方式</string>
+    <string name="lyrics_highlight_style_wipe">漸變掃過</string>
+    <string name="lyrics_highlight_style_wipe_desc">柔和的邊緣隨演唱掃過每個詞</string>
+    <string name="lyrics_highlight_style_fade">淡入</string>
+    <string name="lyrics_highlight_style_fade_desc">每個音節在演唱時逐漸淡入</string>
+    <string name="lyrics_highlight_style_classic">即時</string>
+    <string name="lyrics_highlight_style_classic_desc">每個音節一開始就立即點亮</string>
+    <string name="lyrics_duet_layout_title">對唱佈局</string>
+    <string name="lyrics_duet_layout_subtitle">當歌詞標註了聲部（v1:、v2:）時，將每位歌手放在各自一側</string>
+    <string name="lyrics_background_vocals_title">和聲</string>
+    <string name="lyrics_background_vocals_subtitle">在主歌詞下方以較小字號顯示和聲</string>
+</resources>

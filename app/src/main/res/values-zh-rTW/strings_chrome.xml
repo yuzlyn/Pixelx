@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_gate_preparing">正在準備初始配置…</string>
+    <string name="song_info_label_provider">來源</string>
+    <string name="song_info_label_path">路徑</string>
+    <string name="cd_playlist_artwork">歌單</string>
+    <string name="home_your_mix_subtitle">為你準備的今日精選</string>
+    <string name="home_your_mix_queue_name">為你推薦</string>
+    <string name="queue_name_liked_songs">我喜歡的歌曲</string>
+    <string name="queue_name_all_songs_shuffled">全部歌曲（隨機）</string>
+    <string name="queue_name_liked_songs_shuffled">我喜歡的歌曲（隨機）</string>
+    <string name="queue_name_selected_songs">選中的歌曲</string>
+
+    <!-- Player sheet, mini player and full player chrome -->
+    <string name="cd_player_sheet_collapsed">Pixelx 播放器面板已收起，%1$s</string>
+    <string name="cd_player_sheet_expanded">Pixelx 播放器面板已展開，%1$s</string>
+    <string name="cd_player_sheet_collapsed_no_track">Pixelx 播放器面板已收起</string>
+    <string name="cd_player_sheet_expanded_no_track">Pixelx 播放器面板已展開</string>
+    <string name="mini_player_connecting_device">正在連線裝置…</string>
+    <string name="mini_player_preparing_playback">正在準備播放…</string>
+    <string name="mini_player_loading_audio">正在載入音訊…</string>
+    <string name="cd_shuffle">隨機播放</string>
+    <string name="cd_playback_position">播放進度</string>
+    <string name="add_bookmark_title">儲存書籤</string>
+    <string name="add_bookmark_saved_point">已儲存的播放位置</string>
+    <string name="add_bookmark_use_lyric_line">使用歌詞行</string>
+    <string name="add_bookmark_default_name">書籤 @ %1$s</string>
+</resources>

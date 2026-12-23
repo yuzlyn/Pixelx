@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="presentation_batch_g_stats_range_today">今日</string>
+    <string name="presentation_batch_g_stats_range_week_to_date">本週至今</string>
+    <string name="presentation_batch_g_stats_week_label">第 %1$d 周</string>
+    <string name="presentation_batch_g_stats_range_month_to_date">本月至今</string>
+    <string name="presentation_batch_g_stats_range_year_to_date">本年至今</string>
+    <string name="presentation_batch_g_stats_range_all_time">全部時間</string>
+    <string name="presentation_batch_g_stats_title">收聽統計</string>
+    <string name="presentation_batch_g_stats_cd_refresh">重新整理收聽統計</string>
+    <string name="presentation_batch_g_stats_hero_listening">收聽時長</string>
+    <string name="presentation_batch_g_stats_hero_plays">播放次數</string>
+    <string name="presentation_batch_g_stats_em_dash">—</string>
+    <string name="presentation_batch_g_stats_section_listening_habits">收聽習慣</string>
+    <string name="presentation_batch_g_stats_habit_avg_session">平均會話時長</string>
+    <string name="presentation_batch_g_stats_habit_longest_session">最長會話時長</string>
+    <string name="presentation_batch_g_stats_habit_sessions_per_day">每日會話數</string>
+    <string name="presentation_batch_g_stats_habit_most_active_day">活躍度最高日期</string>
+    <string name="presentation_batch_g_stats_habit_no_playback_yet">暫無播放記錄</string>
+    <string name="presentation_batch_g_stats_timeline_metric_listening_time">收聽時長</string>
+    <string name="presentation_batch_g_stats_timeline_metric_listening_time_desc">所選時間範圍內的總收聽時長。</string>
+    <string name="presentation_batch_g_stats_timeline_metric_play_count">播放次數</string>
+    <string name="presentation_batch_g_stats_timeline_metric_play_count_desc">各時間段內完成的播放會話數量。</string>
+    <string name="presentation_batch_g_stats_timeline_metric_avg_session">平均會話</string>
+    <string name="presentation_batch_g_stats_timeline_metric_avg_session_desc">各時間段的平均收聽時長。</string>
+    <string name="presentation_batch_g_stats_n_plays">%1$d 次播放</string>
+    <string name="presentation_batch_g_stats_section_listening_timeline">收聽時間線</string>
+    <string name="presentation_batch_g_stats_empty_no_timeline_title">暫無收聽資料</string>
+    <string name="presentation_batch_g_stats_empty_no_timeline_subtitle">開始播放音樂，生成你的收聽時間線</string>
+    <string name="presentation_batch_g_stats_rhythm_daily">每日節律</string>
+    <string name="presentation_batch_g_stats_rhythm_weekly">每週節律</string>
+    <string name="presentation_batch_g_stats_rhythm_monthly">每月節律</string>
+    <string name="presentation_batch_g_stats_rhythm_year">年度概覽</string>
+    <string name="presentation_batch_g_stats_rhythm_all_time">全時段變化趨勢</string>
+    <string name="presentation_batch_g_stats_grouped_4h">按4小時時段分組</string>
+    <string name="presentation_batch_g_stats_grouped_dow">按星期分組</string>
+    <string name="presentation_batch_g_stats_grouped_week_of_month">按每月周次分組</string>
+    <string name="presentation_batch_g_stats_grouped_by_month">按月份分組</string>
+    <string name="presentation_batch_g_stats_grouped_by_year">按年份分組</string>
+    <string name="presentation_batch_g_stats_peak_segment">高峰時段</string>
+    <string name="presentation_batch_g_stats_timeline_support_day">劃分為4小時區間，展現你的每日收聽節律。</string>
+    <string name="presentation_batch_g_stats_timeline_support_week">按日柱狀圖，方便對比每週收聽習慣。</string>
+    <string name="presentation_batch_g_stats_timeline_support_month">按周柱狀圖，檢視本月收聽變化趨勢。</string>
+    <string name="presentation_batch_g_stats_timeline_support_year">按月柱狀圖，展現全年收聽季節性變化。</string>
+    <string name="presentation_batch_g_stats_timeline_support_all">按年柱狀圖，彙總全部收聽歷史。</string>
+    <string name="presentation_batch_g_stats_empty_no_category_title">暫無分類資料</string>
+    <string name="presentation_batch_g_stats_empty_no_category_subtitle">播放音樂，即可展示你的收聽亮點</string>
+    <string name="presentation_batch_g_stats_empty_no_artists_title">暫無熱門藝術家</string>
+    <string name="presentation_batch_g_stats_empty_no_artists_subtitle">多聽音樂，你喜愛的藝術家就會展示在這裡。</string>
+    <string name="presentation_batch_g_stats_empty_no_albums_title">暫無熱門專輯</string>
+    <string name="presentation_batch_g_stats_empty_no_albums_subtitle">你經常回放的專輯會出現在此處。</string>
+    <string name="presentation_batch_g_stats_empty_no_tracks_title">暫無熱門曲目</string>
+    <string name="presentation_batch_g_stats_empty_no_tracks_subtitle">多播放喜愛歌曲，它們將會展示在此。</string>
+    <string name="presentation_batch_g_stats_track_concentration_subtitle">你的收聽時長在熱門曲目之間的分佈情況。</string>
+    <string name="presentation_batch_g_stats_empty_no_concentration_title">暫無集中度資料</string>
+    <string name="presentation_batch_g_stats_empty_no_concentration_subtitle">播放更多曲目，檢視你的收聽集中程度。</string>
+    <string name="presentation_batch_g_stats_slice_top_1">Top 1</string>
+    <string name="presentation_batch_g_stats_slice_top_2_3">Top 2‑3</string>
+    <string name="presentation_batch_g_stats_slice_others">其他</string>
+    <string name="presentation_batch_g_stats_percent">%1$d%%</string>
+    <string name="presentation_batch_g_stats_avg_plays_per_track">單曲平均播放次數</string>
+    <string name="presentation_batch_g_stats_top_three_share_label">前三曲目佔比</string>
+    <string name="presentation_batch_g_stats_avatar_placeholder">？</string>
+    <string name="presentation_batch_g_stats_hero_per_day">每天 %1$s</string>
+    <string name="presentation_batch_g_stats_section_heavy_rotation">單曲迴圈</string>
+    <string name="presentation_batch_g_stats_heavy_rotation_subtitle">這段時間裡你反覆收聽的內容。</string>
+    <string name="presentation_batch_g_stats_tab_tracks">歌曲</string>
+    <string name="presentation_batch_g_stats_tab_artists">藝人</string>
+    <string name="presentation_batch_g_stats_tab_albums">專輯</string>
+    <string name="presentation_batch_g_stats_tab_genres">流派</string>
+    <string name="presentation_batch_g_stats_top_pick">最愛</string>
+    <string name="presentation_batch_g_stats_section_listening_variety">收聽多樣性</string>
+    <string name="presentation_batch_g_stats_habit_longest_streak">最長連續天數</string>
+    <string name="presentation_batch_g_device_info_title">裝置資訊</string>
+    <string name="presentation_batch_g_device_section_exoplayer">ExoPlayer 音訊引擎</string>
+    <string name="presentation_batch_g_device_label_sample_rate">取樣率</string>
+    <string name="presentation_batch_g_device_label_low_latency">低延遲支援</string>
+    <string name="presentation_batch_g_device_label_pro_audio">專業音訊支援</string>
+    <string name="presentation_batch_g_device_value_hz">%1$d 赫茲</string>
+    <string name="presentation_batch_g_yes">是</string>
+    <string name="presentation_batch_g_no">否</string>
+    <string name="presentation_batch_g_device_key_manufacturer">製造商</string>
+    <string name="presentation_batch_g_device_key_model">型號</string>
+    <string name="presentation_batch_g_device_key_brand">品牌</string>
+    <string name="presentation_batch_g_device_key_device">裝置</string>
+    <string name="presentation_batch_g_device_key_android_version">Android版本</string>
+    <string name="presentation_batch_g_device_key_sdk_version">SDK版本</string>
+    <string name="presentation_batch_g_device_key_hardware">硬體</string>
+    <string name="device_capabilities_unknown_short">--</string>
+    <string name="device_capabilities_ready_title">播放狀態正常</string>
+    <string name="device_capabilities_review_title">播放能力需要檢查</string>
+    <string name="device_capabilities_metric_formats">格式</string>
+    <string name="device_capabilities_metric_hw_decoders">硬體解碼器</string>
+    <string name="device_capabilities_metric_local_music">本地歌曲</string>
+    <string name="device_capabilities_storage_title">本地音樂儲存</string>
+    <string name="device_capabilities_storage_music_size">音樂佔用大小</string>
+    <string name="device_capabilities_storage_music_count">%1$d 首本地歌曲</string>
+    <string name="device_capabilities_storage_available">可用空間</string>
+    <string name="device_capabilities_storage_total">總容量：%1$s</string>
+    <string name="device_capabilities_storage_music_footprint">音樂所佔空間</string>
+    <string name="device_capabilities_storage_device_used">裝置已用空間</string>
+    <string name="device_capabilities_storage_percent">%1$d%%</string>
+    <string name="device_capabilities_storage_less_than_one_percent">&lt;1%</string>
+    <string name="device_capabilities_storage_cloud_count">%1$d 首雲端歌曲</string>
+    <string name="device_capabilities_storage_unavailable_count">%1$d 個檔案無法讀取</string>
+    <string name="device_capabilities_playback_path_title">播放鏈路</string>
+    <string name="device_capabilities_buffer_frames">每個緩衝區 %1$d 幀</string>
+    <string name="device_capabilities_hifi_pcm_float">高保真浮點PCM</string>
+    <string name="device_capabilities_hifi_pcm_float_supporting">32位浮點輸出鏈路</string>
+    <string name="device_capabilities_memory_title">記憶體</string>
+    <string name="device_capabilities_memory_available_of">可用 / %1$s</string>
+    <string name="device_capabilities_offload_title">支援硬體解除安裝的格式</string>
+    <string name="device_capabilities_offload_empty">沒有報告支援硬體解除安裝的壓縮音訊格式。</string>
+    <string name="device_capabilities_outputs_title">檢測到音訊輸出</string>
+    <string name="device_capabilities_outputs_empty">Android未上報任何音訊輸出裝置。</string>
+    <string name="device_capabilities_renderers_count">%1$s 個渲染器</string>
+    <string name="device_capabilities_formats_title">格式相容性</string>
+    <string name="device_capabilities_formats_supported_count">%1$d 個支援的音軌</string>
+    <string name="device_capabilities_formats_unknown_count">%1$d 個未知格式</string>
+    <string name="device_capabilities_format_unsupported">無可用解碼器</string>
+    <string name="device_capabilities_format_hardware">硬體解碼器</string>
+    <string name="device_capabilities_format_software">軟體解碼器</string>
+    <string name="device_capabilities_format_offload">硬體解除安裝</string>
+    <string name="device_capabilities_format_library_count">曲庫內 %1$d 首</string>
+    <string name="device_capabilities_findings_title">相容性檢測結果</string>
+    <string name="device_capabilities_finding_clear_title">無重大相容問題</string>
+    <string name="device_capabilities_finding_clear_body">索引的曲目均可匹配本裝置Android提供的解碼器。</string>
+    <string name="device_capabilities_finding_unsupported_title">%1$d 首曲目可能無法原生解碼</string>
+    <string name="device_capabilities_finding_unsupported_body">需要檢查格式：%1$s。</string>
+    <string name="device_capabilities_finding_resample_title">%1$d 首本地曲目可能會被重取樣</string>
+    <string name="device_capabilities_finding_resample_body">曲庫最高取樣率達到 %1$d 赫茲，高於當前輸出取樣率。</string>
+    <string name="device_capabilities_finding_unknown_title">%1$d 首曲目後設資料未知</string>
+    <string name="device_capabilities_finding_unknown_body">完整重新掃描曲庫，可以補全缺失的MIME型別、位元速率與取樣率資訊。</string>
+    <string name="device_capabilities_more_count">另外 %1$d 項</string>
+    <string name="device_capabilities_output_builtin">裝置內建輸出</string>
+    <string name="device_capabilities_output_bluetooth">藍芽音訊</string>
+    <string name="device_capabilities_output_usb">USB音訊</string>
+    <string name="device_capabilities_output_wired">有線音訊</string>
+    <string name="device_capabilities_output_digital">數字輸出</string>
+    <string name="device_capabilities_output_other">其他輸出裝置</string>
+    <string name="device_capabilities_report_title">效能報告</string>
+    <string name="device_capabilities_report_description">生成可分享的診斷報告，幫助我們分析播放或掃描卡頓問題。報告僅包含裝置、曲庫和計時資料，不包含檔案路徑、歌曲名稱或藝術家。</string>
+    <string name="device_capabilities_report_generate">生成報告</string>
+    <string name="device_capabilities_report_regenerate">重新生成</string>
+    <string name="device_capabilities_report_copy">複製</string>
+    <string name="device_capabilities_report_share">分享</string>
+    <string name="device_capabilities_report_copied">報告已複製到剪貼簿</string>
+    <string name="device_capabilities_report_share_title">Pixelx 效能報告</string>
+    <string name="device_capabilities_advanced_diagnostics_title">高階效能診斷</string>
+    <string name="device_capabilities_advanced_diagnostics_description">預設關閉。記錄簡短的卡頓時間線，用於測試版故障排查。</string>
+    <string name="device_capabilities_advanced_diagnostics_expires">有效期至 %1$s</string>
+    <string name="device_capabilities_advanced_diagnostics_mark_lag">標記當前卡頓</string>
+    <string name="device_capabilities_advanced_diagnostics_marked">已標記卡頓時刻</string>
+    <string name="presentation_batch_g_artist_section_multi_parsing">多藝術家解析</string>
+    <string name="presentation_batch_g_artist_item_char_delimiters">字元分隔符</string>
+    <string name="presentation_batch_g_artist_item_char_delimiters_current">當前：%1$s</string>
+    <string name="presentation_batch_g_artist_item_word_delimiters">關鍵詞分隔符</string>
+    <string name="presentation_batch_g_artist_word_none">無</string>
+    <string name="presentation_batch_g_artist_word_current_prefix">當前：%1$s</string>
+    <string name="presentation_batch_g_artist_cd_configure">配置</string>
+    <string name="presentation_batch_g_artist_extract_from_title">從歌曲標題提取藝術家</string>
+    <string name="presentation_batch_g_artist_extract_from_title_sub">識別標題內 feat.、ft.、with 等合作標識</string>
+    <string name="presentation_batch_g_artist_section_library_org">曲庫整理</string>
+    <string name="presentation_batch_g_artist_group_by_album_artist">按專輯藝術家分組</string>
+    <string name="presentation_batch_g_artist_group_by_album_artist_sub">藝術家列表與專輯將按照專輯藝術家分組，避免合作、合輯藝術家擾亂列表。</string>
+    <string name="presentation_batch_g_artist_info_title">關於多藝術家解析</string>
+    <string name="presentation_batch_g_artist_info_body">Pixelx 使用字元分隔符（/、;、&amp;）以及關鍵詞分隔符（feat.、ft.、vs.、x）拆分藝術家標籤，關鍵詞分隔符匹配不區分大小寫。
+
+“從歌曲標題提取藝術家”可以識別歌名內類似 (feat. 藝人) 的格式。
+
+反斜槓(\)可用來跳脫字元分隔符。</string>
+    <string name="presentation_batch_g_artist_example_arrow"> → </string>
+    <string name="presentation_batch_g_artist_examples_title">示例</string>
+    <string name="presentation_batch_g_artist_ex_1_in">"Artist1/Artist2"</string>
+    <string name="presentation_batch_g_artist_ex_1_out">Artist1，Artist2</string>
+    <string name="presentation_batch_g_artist_ex_2_in">"Drake feat. Rihanna"</string>
+    <string name="presentation_batch_g_artist_ex_2_out">Drake，Rihanna</string>
+    <string name="presentation_batch_g_artist_ex_3_in">"Marshmello x Bastille"</string>
+    <string name="presentation_batch_g_artist_ex_3_out">Marshmello，Bastille</string>
+    <string name="presentation_batch_g_artist_ex_4_in">"Song (ft. B)" by A</string>
+    <string name="presentation_batch_g_artist_ex_4_out">A，B</string>
+    <string name="presentation_batch_g_artist_ex_5_in">"AC\\DC"</string>
+    <string name="presentation_batch_g_artist_ex_5_out">AC/DC（已轉義）</string>
+    <string name="presentation_batch_g_artist_rescan_banner_title">需要重新掃描</string>
+    <string name="presentation_batch_g_artist_rescan_banner_body">藝術家解析設定已變更，請重新掃描曲庫以生效。</string>
+    <string name="presentation_batch_g_artist_rescan_scanning">掃描中…</string>
+    <string name="presentation_batch_g_artist_rescan">重新掃描</string>
+    <string name="presentation_batch_g_topbar_build_stable">正式版</string>
+    <string name="presentation_batch_g_topbar_build_debug">除錯版</string>
+    <string name="presentation_batch_g_topbar_cd_changelog">更新日誌</string>
+    <string name="presentation_batch_g_lyrics_mode_synced">同步歌詞</string>
+    <string name="presentation_batch_g_lyrics_mode_static">靜態歌詞</string>
+    <string name="presentation_batch_g_lyrics_cd_options">歌詞選項</string>
+    <string name="presentation_batch_g_streaming_title">雲端串流</string>
+    <string name="presentation_batch_g_streaming_subtitle">從你的雲端賬號播放音樂</string>
+    <string name="presentation_batch_g_sort_source">來源</string>
+    <string name="presentation_batch_g_sort_order">排序</string>
+    <string name="presentation_batch_g_sort_descending">降序</string>
+    <string name="presentation_batch_g_sort_ascending">升序</string>
+    <string name="presentation_batch_g_sort_original_order">原始順序</string>
+    <string name="presentation_batch_g_cd_switch_on">開關已開啟</string>
+    <string name="presentation_batch_g_file_explorer_cd_close">關閉</string>
+    <string name="presentation_batch_g_file_explorer_cd_refresh">重新整理</string>
+    <string name="presentation_batch_g_file_explorer_cd_done">完成</string>
+    <string name="presentation_batch_g_file_explorer_done">完成</string>
+    <string name="presentation_batch_g_file_explorer_hint">預設全部資料夾納入掃描。排除資料夾即可跳過該目錄；也可開啟已排除目錄，將內部子資料夾重新加入掃描。</string>
+    <string name="presentation_batch_g_file_explorer_empty_folders">此處沒有子資料夾</string>
+    <string name="presentation_batch_g_file_explorer_cd_navigate_up">返回上一級</string>
+    <string name="presentation_batch_g_file_explorer_cd_go_root">回到根目錄</string>
+    <string name="presentation_batch_g_file_explorer_mode_folders">資料夾</string>
+    <string name="presentation_batch_g_file_explorer_mode_all_subfolders">所有子資料夾</string>
+    <string name="presentation_batch_g_file_explorer_loading_all_subfolders">正在收集所有音樂資料夾…</string>
+    <string name="presentation_batch_g_daily_mix_queue_name">每日精選</string>
+    <string name="presentation_batch_g_daily_mix_heading">每日精選</string>
+    <string name="presentation_batch_g_daily_mix_based_on_history">基於收聽歷史</string>
+    <string name="presentation_batch_g_daily_mix_see_all">檢視全部每日精選</string>
+    <string name="presentation_batch_g_selection_one_song">已選擇 1 首歌曲</string>
+    <string name="presentation_batch_g_selection_n_songs">已選擇多首歌曲</string>
+    <string name="presentation_batch_g_selection_cd_share">分享選中項</string>
+    <string name="presentation_batch_g_selection_cd_like">收藏選中項</string>
+    <string name="presentation_batch_g_selection_play">播放</string>
+    <string name="presentation_batch_g_selection_all">全選</string>
+    <string name="presentation_batch_g_selection_deselect">取消選擇</string>
+    <string name="presentation_batch_g_selection_cd_more">更多選項</string>
+    <string name="presentation_batch_g_selection_overflow_count">+%1$d</string>
+    <string name="presentation_batch_g_list_song_artist_album">%1$s · %2$s</string>
+    <string name="presentation_batch_g_list_cd_selected">已選擇</string>
+    <string name="presentation_batch_g_list_cd_more_for_title">%1$s 的更多選項</string>
+    <string name="presentation_batch_g_list_cd_album_art_for">%1$s 的專輯封面</string>
+    <string name="presentation_batch_g_list_cd_playing">正在播放</string>
+    <string name="presentation_batch_g_sync_percent">%1$d%%</string>
+    <string name="presentation_batch_g_stats_overview_title">收聽統計</string>
+    <string name="presentation_batch_g_stats_overview_total_plays">總播放次數</string>
+    <string name="presentation_batch_g_stats_overview_avg_per_day">日均播放</string>
+    <string name="presentation_batch_g_stats_overview_top_track">最熱曲目</string>
+    <string name="presentation_batch_g_stats_overview_top_track_line">%1$s · %2$d 次播放</string>
+    <string name="presentation_batch_g_recently_played_title">最近播放</string>
+    <string name="presentation_batch_g_lyrics_offset_minus_half">−0.5</string>
+    <string name="presentation_batch_g_lyrics_offset_minus_point_one">−0.1</string>
+    <string name="presentation_batch_g_lyrics_offset_plus_point_one">+0.1</string>
+    <string name="presentation_batch_g_lyrics_offset_plus_half">+0.5</string>
+    <string name="presentation_batch_g_lyrics_offset_zero">0秒</string>
+    <string name="presentation_batch_g_lyrics_offset_seconds_fmt">%1$+.1f 秒</string>
+    <string name="presentation_batch_g_genre_sort_title">排序並播放</string>
+    <string name="presentation_batch_g_genre_sort_shuffle">隨機播放</string>
+    <string name="presentation_batch_g_genre_sort_by">排序依據</string>
+    <string name="presentation_batch_g_genre_sort_artist">藝術家</string>
+    <string name="presentation_batch_g_genre_sort_album">專輯</string>
+    <string name="presentation_batch_g_genre_sort_title_opt">標題</string>
+    <string name="presentation_batch_g_cd_selected">已選擇</string>
+    <string name="presentation_batch_g_changelog_title">更新日誌</string>
+    <string name="presentation_batch_g_changelog_view_github">前往 GitHub 檢視</string>
+    <string name="presentation_batch_g_presets_saved_title">已儲存預設</string>
+    <string name="presentation_batch_g_presets_empty">暫無儲存的自定義預設。</string>
+    <string name="presentation_batch_g_presets_cd_unpin">取消置頂</string>
+    <string name="presentation_batch_g_presets_cd_pin">置頂</string>
+    <string name="presentation_batch_g_presets_cd_rename">重新命名</string>
+    <string name="presentation_batch_g_presets_cd_delete">刪除</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">歡迎使用 Pixelx %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_body">你正在使用測試版本，可能存在漏洞、崩潰或者實驗性功能。遇到問題歡迎反饋，幫助專案改進。</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_body_stable">你正在使用正式釋出版本。檢視更新日誌瞭解新功能，遇到異常可以提交反饋。</string>
+    <string name="presentation_batch_g_beta_sheet_expect_title">版本說明</string>
+    <string name="presentation_batch_g_beta_sheet_expect_1">可能會意外出現漏洞、閃退或未完成功能。</string>
+    <string name="presentation_batch_g_beta_sheet_expect_2">部分功能可能未經通知就被修改或移除。</string>
+    <string name="presentation_batch_g_beta_sheet_expect_3">測試版穩定性會低於正式釋出版本。</string>
+    <string name="presentation_batch_g_beta_sheet_expect_4">提交問題前，請確認已經更新到最新版本。</string>
+    <string name="presentation_batch_g_beta_sheet_expect_summary">測試版在測試期間功能可能發生變動、故障或最佳化。</string>
+    <string name="presentation_batch_g_beta_sheet_github_title">GitHub 快速反饋入口</string>
+    <string name="presentation_batch_g_beta_sheet_github_body">先搜尋已有問題，再提交清晰的故障、崩潰、功能需求或疑問報告。</string>
+    <string name="presentation_batch_g_beta_sheet_open_issues">檢視已有問題</string>
+    <string name="presentation_batch_g_beta_sheet_report_bug">提交問題或崩潰報告</string>
+    <string name="presentation_batch_g_beta_sheet_report_title">如何提交反饋</string>
+    <string name="presentation_batch_g_beta_sheet_report_summary">新建反饋前的簡易檢查清單。</string>
+    <string name="presentation_batch_g_beta_sheet_before_title">提交反饋前</string>
+    <string name="presentation_batch_g_beta_sheet_before_1">檢索已存在的開放/已關閉問題，避免重複提交。</string>
+    <string name="presentation_batch_g_beta_sheet_before_2">更新到最新 Pixelx，確認問題依舊存在。</string>
+    <string name="presentation_batch_g_beta_sheet_before_3">重啟應用，確認故障可以復現。</string>
+    <string name="presentation_batch_g_beta_sheet_before_4">儘量復現問題，記錄完整操作步驟。</string>
+    <string name="presentation_batch_g_beta_sheet_issue_type_title">反饋型別</string>
+    <string name="presentation_batch_g_beta_sheet_issue_type_bug">漏洞報告：功能行為不符合預期。</string>
+    <string name="presentation_batch_g_beta_sheet_issue_type_feature">功能請求：希望新增或最佳化功能。</string>
+    <string name="presentation_batch_g_beta_sheet_issue_type_question">疑問：優先使用討論區，或帶上question標籤新建問題。</string>
+    <string name="presentation_batch_g_beta_sheet_bug_title">漏洞報告</string>
+    <string name="presentation_batch_g_beta_sheet_bug_summary_text">出現異常、閃退時複製下面模板填寫。</string>
+    <string name="presentation_batch_g_beta_sheet_bug_template_title">漏洞報告</string>
+    <string name="presentation_batch_g_beta_sheet_bug_summary">簡短描述：</string>
+    <string name="presentation_batch_g_beta_sheet_bug_expected">預期行為：</string>
+    <string name="presentation_batch_g_beta_sheet_bug_actual">實際現象：</string>
+    <string name="presentation_batch_g_beta_sheet_bug_steps">復現步驟：1. 2. 3.</string>
+    <string name="presentation_batch_g_beta_sheet_bug_frequency">復現機率：總是 / 偶爾 / 極少。</string>
+    <string name="presentation_batch_g_beta_sheet_bug_screenshot">截圖/錄屏（如有）。</string>
+    <string name="presentation_batch_g_beta_sheet_bug_logs">日誌/堆疊資訊（如有）。</string>
+    <string name="presentation_batch_g_beta_sheet_env_title">執行環境</string>
+    <string name="presentation_batch_g_beta_sheet_env_version">Pixelx版本：</string>
+    <string name="presentation_batch_g_beta_sheet_env_source">安裝來源：GitHub釋出包、除錯構建、每日構建等</string>
+    <string name="presentation_batch_g_beta_sheet_env_android">Android版本：</string>
+    <string name="presentation_batch_g_beta_sheet_env_device">裝置型號：</string>
+    <string name="presentation_batch_g_beta_sheet_env_extra">補充資訊：SD卡、特殊設定、許可權狀態等。</string>
+    <string name="presentation_batch_g_beta_sheet_feature_title">功能請求</string>
+    <string name="presentation_batch_g_beta_sheet_feature_summary">希望新增或改進功能時複製模板填寫。</string>
+    <string name="presentation_batch_g_beta_sheet_feature_problem">現狀問題：你想要解決什麼問題？</string>
+    <string name="presentation_batch_g_beta_sheet_feature_solution">設想方案：希望功能如何實現？</string>
+    <string name="presentation_batch_g_beta_sheet_feature_alternatives">其他備選方案：有無別的實現思路？</string>
+    <string name="presentation_batch_g_beta_sheet_feature_scope">影響範圍：哪些頁面、流程會被改動？</string>
+    <string name="presentation_batch_g_beta_sheet_feature_mockup">參考截圖或示意圖（如有）。</string>
+    <string name="presentation_batch_g_beta_sheet_quality_title">標題、隱私與範圍</string>
+    <string name="presentation_batch_g_beta_sheet_quality_summary">讓反饋便於處理，同時保護個人隱私。</string>
+    <string name="presentation_batch_g_beta_sheet_title_examples_title">優秀反饋標題示例</string>
+    <string name="presentation_batch_g_beta_sheet_title_example_1">均衡器：切換預設標籤時指示器偏移</string>
+    <string name="presentation_batch_g_beta_sheet_title_example_2">搜尋：無輸入時不顯示歷史列表</string>
+    <string name="presentation_batch_g_beta_sheet_title_example_3">功能：新增“最近新增”歌單排序選項</string>
+    <string name="presentation_batch_g_beta_sheet_avoid_title">請避免</string>
+    <string name="presentation_batch_g_beta_sheet_avoid_1">“軟體不好用”這類籠統描述。</string>
+    <string name="presentation_batch_g_beta_sheet_avoid_2">一份反饋內提交多個互不相關問題。</string>
+    <string name="presentation_batch_g_beta_sheet_avoid_3">日誌、截圖中保留未打碼的個人隱私資訊。</string>
+    <string name="presentation_batch_g_beta_sheet_privacy_title">隱私提醒</string>
+    <string name="presentation_batch_g_beta_sheet_privacy_body">上傳日誌、截圖、影片前，請抹除個人隱私資訊。</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_title">每日構建版本</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_summary">每日構建與正式版區別，以及故障反饋注意事項。</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_body">每日構建來自最新提交，包含尚未完工的改動，會引入臨時漏洞或者功能回退，實驗性高於正式釋出包。</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_access">如可用，可以在倉庫GitHub Actions產物中獲取。</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_report_title">反饋每日構建版本的問題</string>
+    <string name="presentation_batch_g_beta_sheet_nightly_report_body">反饋每日構建的故障時，務必註明是每日構建而非正式版本；儘可能附帶構建日期、工作流編號或者提交雜湊，同時確認該問題在正式版是否同樣存在。</string>
+    <string name="presentation_batch_g_album_sel_count">%1$d 張專輯</string>
+    <string name="presentation_batch_g_album_sel_selected">已選擇</string>
+    <string name="presentation_batch_g_album_sel_queue_hint">加入佇列並播放將嚴格遵循你的選中順序。</string>
+    <string name="presentation_batch_g_album_sel_limit">上限：單次最多選擇 %1$d 張專輯。</string>
+    <string name="presentation_batch_g_app_tagline">音樂播放器</string>
+    <string name="sidebar_edit_shortcuts">編輯快捷方式</string>
+    <string name="sidebar_shortcuts_dialog_title">側邊欄快捷方式</string>
+    <string name="sidebar_open">開啟選單</string>
+    <string name="presentation_batch_g_brick_high">最高分 %1$d</string>
+    <string name="presentation_batch_g_brick_cd_close">關閉</string>
+    <string name="presentation_batch_g_brick_stat_score">分數</string>
+    <string name="presentation_batch_g_brick_stat_lvl">等級 %1$d</string>
+    <string name="presentation_batch_g_brick_stat_lives">生命</string>
+    <string name="presentation_batch_g_brick_level_complete">關卡通關！</string>
+    <string name="presentation_batch_g_brick_game_over">遊戲結束</string>
+    <string name="presentation_batch_g_brick_score_line">得分：%1$d</string>
+    <string name="presentation_batch_g_brick_try_again">再來一局？</string>
+    <string name="presentation_batch_g_brick_next_level">下一關</string>
+    <string name="presentation_batch_g_brick_restart">重新開始遊戲</string>
+    <string name="presentation_batch_g_brick_tap_relaunch">點選重新啟動</string>
+    <string name="presentation_batch_g_brick_play_random">隨機播放音樂</string>
+    <string name="presentation_batch_g_brick_title">打磚塊</string>
+    <string name="presentation_batch_g_brick_high_score">最高分 %1$d</string>
+    <string name="presentation_batch_g_brick_play">開始遊戲</string>
+    <string name="presentation_batch_g_brick_drag_paddle">拖動控制擋板</string>
+    <string name="presentation_batch_g_backup_restore_modules">恢復模組</string>
+    <string name="presentation_batch_g_backup_restoring">正在恢復</string>
+    <string name="presentation_batch_g_backup_restore_selected">恢復選中項</string>
+    <string name="presentation_batch_g_backup_details">備份詳情</string>
+    <string name="presentation_batch_g_backup_created">建立時間</string>
+    <string name="presentation_batch_g_backup_app_version">應用版本</string>
+    <string name="presentation_batch_g_backup_schema">資料架構版本</string>
+    <string name="presentation_batch_g_backup_device">裝置</string>
+    <string name="presentation_batch_g_backup_unknown">未知</string>
+    <string name="presentation_batch_g_backup_modules_selected">已選擇 %1$d / %2$d 個模組</string>
+    <string name="presentation_batch_g_backup_transfer_progress">正在傳輸資料…</string>
+    <string name="presentation_batch_g_backup_cd_select_all">全選</string>
+    <string name="presentation_batch_g_backup_cd_clear_selection">清空選擇</string>
+    <string name="presentation_batch_g_backup_entries_will_replace">%1$d 條資料 · 將會覆蓋當前資料</string>
+    <string name="presentation_batch_g_player_cd_cloud_stream">雲端播放</string>
+    <string name="presentation_batch_g_player_cd_collapse">收起播放器</string>
+    <string name="presentation_batch_g_player_cd_queue">播放佇列</string>
+    <string name="presentation_batch_g_player_cd_lyrics">歌詞</string>
+
+    <string name="presentation_batch_g_changelog_sec_initial_release">首次釋出</string>
+    <string name="presentation_batch_g_changelog_sec_removed_for_foss">開源版移除內容</string>
+    <string name="presentation_batch_g_changelog_sec_release_readiness">釋出準備工作</string>
+    <string name="presentation_batch_g_changelog_sec_security_privacy">安全與隱私</string>
+    <string-array name="presentation_batch_g_changelog_060_whats_new">
+        <item>最近播放記錄與持久化佇列恢復，保留你的播放會話。</item>
+        <item>內建備份恢復v3與賬號管理工具。</item>
+        <item>歌詞系統增強，支援手動搜尋兜底方案，最佳化儲存邏輯。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_060_improvements">
+        <item>大幅度最佳化啟動、曲庫、佇列與播放器互動效能。</item>
+        <item>導航與搜尋邏輯更穩定，路由處理更安全。</item>
+        <item>音訊播放相容性提升，適配更多裝置與格式。</item>
+        <item>歌曲、專輯、歌單頁面多選操作得到擴充套件。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_060_fixes">
+        <item>佇列與隨機播放行為更加穩定可控。</item>
+        <item>修復睡眠定時、檔案頁導航、專輯藝術家相關崩潰問題。</item>
+        <item>最佳化小元件載入與服務穩定性，緩解過熱、記憶體異常問題。</item>
+        <item>全應用多處漏洞修復與介面細節打磨。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_highlights">
+        <item>Material3 表現力介面大更新</item>
+        <item>10段均衡器與音效模組</item>
+        <item>全新曲庫同步流程</item>
+        <item>M3U歌單匯入匯出</item>
+        <item>接入Deezer藝術家封面</item>
+        <item>自定義歌單封面</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_improvements">
+        <item>設定模組架構重構</item>
+        <item>佇列與播放器動畫最佳化</item>
+        <item>基線配置檔案，整體效能提升</item>
+        <item>增強歌詞系統，支援歌詞時間偏移調節</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_050_fixes">
+        <item>播放面板穩定性修復</item>
+        <item>通用漏洞修復與介面整理</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_040_highlights">
+        <item>導航介面大規模重新設計</item>
+        <item>全新檔案瀏覽器，自定義掃描目錄</item>
+        <item>跨裝置無縫接續播放</item>
+        <item>歌曲間無縫銜接播放</item>
+        <item>交叉淡入淡出控制</item>
+        <item>新增自定義轉場效果（僅歌單可用）</item>
+        <item>關閉應用後繼續後臺播放</item>
+        <item>介面效能最佳化</item>
+        <item>統計模組功能增強</item>
+        <item>重新設計佇列控制面板，新增多項功能</item>
+        <item>增強音訊格式支援與後設資料編輯能力</item>
+        <item>許可權控制器最佳化</item>
+        <item>若干小漏洞修復</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_whats_new">
+        <item>收聽統計中心功能擴充，提供更詳盡的會話分析。</item>
+        <item>懸浮快速播放器，可直接開啟預覽本地音訊檔案。</item>
+        <item>新增資料夾頁面，樹形目錄導航，適配歌單檢視。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_improvements">
+        <item>整體Material3介面打磨，佈局更整潔統一。</item>
+        <item>後設資料編輯支援更換專輯封面。</item>
+        <item>全域性動畫轉場更加順滑流暢。</item>
+        <item>藝術家頁面佈局最佳化，細節更加豐富。</item>
+        <item>每日精選與個性推薦演算法升級，曲目選擇更加多元。</item>
+        <item>搜尋相關性與展示效果最佳化，查詢內容更快。</item>
+        <item>支援更多音訊檔案格式。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_030_fixes">
+        <item>修復後設資料異常，保證歌曲資訊在各處保持準確。</item>
+        <item>修復通知快捷操作，可靠跳轉回播放介面。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_added">
+        <item>內建更新日誌，隨時檢視版本新特性。</item>
+        <item>支援內嵌與外部 .LRC 歌詞檔案。</item>
+        <item>離線歌詞支援。</item>
+        <item>時間軸同步歌詞。</item>
+        <item>全新完整佇列頁面。</item>
+        <item>佇列歌曲重排序、刪除。</item>
+        <item>迷你播放器手勢（向下滑動關閉）。</item>
+        <item>更多Material風格動畫。</item>
+        <item>新增介面外觀自定義設定項。</item>
+        <item>新增清理快取設定。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_changed">
+        <item>使用者介面完整重製。</item>
+        <item>播放器頁面完整重製。</item>
+        <item>曲庫效能最佳化。</item>
+        <item>應用啟動速度提升。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_020_fixed">
+        <item>修復標籤編輯器各類漏洞。</item>
+        <item>修復播放通知無法清除的問題。</item>
+        <item>修復多項會造成閃退的程式缺陷。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_whats_new">
+        <item>Pixelx首個公開開源版本。</item>
+        <item>包含本地播放、歌單、收藏、歌詞、收聽統計、動態Material3主題、小元件、備份恢復。</item>
+        <item>保留自建Navidrome/Subsonic、Jellyfin服務支援，可選接入LRCLIB歌詞與Deezer藝術家封面查詢。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_improvements">
+        <item>移除Telegram、網易雲、QQ音樂、Google雲端、Gemini、投屏、Wear OS、應用商店付費、Firebase、崩潰收集、Google服務框架依賴。</item>
+        <item>移除公共Last.fm、ListenBrainz歌曲打卡；自建Navidrome/Subsonic上報僅限於使用者私有伺服器。</item>
+        <item>首個開源版本移除內建多語言包與應用內語言切換，優先提供英文資源。</item>
+        <item>去除依賴本地私有簽名、虛擬簽名值、商店專屬條件的釋出流程。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_fixes">
+        <item>補充F‑Droid後設資料、Fastlane商店資訊、隱私說明、安全提示、依賴許可文件、貢獻者指引。</item>
+        <item>本地不存在簽名金鑰時，釋出構建保持未簽名狀態。</item>
+        <item>新增pixelplayer.disableReleaseSigning=true引數，用於可復現的無簽名校驗構建。</item>
+        <item>整理資源與依賴許可溯源，包含Maven原生二進位制包、JitPack依賴。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_070_added">
+        <item>迴環雲端播放現在需要會話令牌。</item>
+        <item>備份恢復會跳過由專屬模組處理器管理的配置項。</item>
+        <item>正式版日誌收緊，避免HTTP請求頭與原始Android日誌繞過Timber釋出過濾。</item>
+        <item>同時新增智慧歌單持久化、重複曲目掃描、播放倍速控制、更清晰的播放/同步失敗提示，以及無障礙能力改進。</item>
+    </string-array>
+
+    <string name="presentation_batch_g_changelog_sec_whats_new">新增功能</string>
+    <string name="presentation_batch_g_changelog_sec_improvements">最佳化改進</string>
+    <string name="presentation_batch_g_changelog_sec_under_the_hood">底層改動</string>
+    <string-array name="presentation_batch_g_changelog_v020_whats_new">
+        <item>Material3表現力設計升級：全新動效體系、波浪進度條，全域性形狀形變動畫。</item>
+        <item>允許VPN、區域網環境下使用HTTP協議連線Jellyfin伺服器。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v020_improvements">
+        <item>安裝包體積縮小：程式碼壓縮規則最佳化，安裝包減少約1.5MB。</item>
+        <item>啟動更快更順滑：基線配置檔案完全重生成，適配新版UI與程式碼路徑。</item>
+        <item>Compose大規模效能最佳化，列表、彈窗、均衡器響應更加靈敏。</item>
+    </string-array>
+    <string-array name="presentation_batch_g_changelog_v020_under_the_hood">
+        <item>雲端播放可靠性提升：快速切歌時，被取消的Navidrome/Jellyfin請求不再誤報網路錯誤。</item>
+        <item>螢幕旋轉不會丟失備份、恢復、初始化流程事件。</item>
+        <item>程式碼清理：刪除廢棄程式碼，遷移廢棄API，升級第三方依賴。</item>
+    </string-array>
+</resources>

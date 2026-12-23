@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">自訂音源</string>
+    <string name="lx_subtitle">匯入和管理 LX Music 音源腳本</string>
+    <string name="lx_add">新增音源</string>
+    <string name="lx_trust">請只啟用信任的腳本。腳本可連上網路，並取得你播放的線上歌曲資訊。</string>
+    <string name="lx_file">從檔案匯入</string>
+    <string name="lx_url">從網址匯入</string>
+    <string name="lx_link">腳本網址</string>
+    <string name="lx_empty">匯入 .js 檔案後，點選音源名稱即可啟用。</string>
+    <string name="lx_imported">已匯入，點選音源即可啟用。</string>
+    <string name="lx_quality">偏好音質</string>
+    <string name="lx_ready">已啟用 · 在搜尋頁選擇平台</string>
+    <string name="lx_remove">從這部裝置刪除 %1$s？</string>
+    <string name="lx_failed">匯入失敗。請檢查網址與腳本格式，檔案不能重複或超過 2 MiB。</string>
+    <string name="lx_init_failed">啟用失敗。請檢查音源是否支援線上播放後重試。</string>
+    <string name="lx_search_failed">無法取得這個平台的搜尋結果。</string>
+    <string name="lx_prev">上一頁</string>
+    <string name="lx_next">下一頁</string>
+    <string name="lx_update">音源更新提示</string>
+    <string name="lx_open">開啟連結</string>
+    <string name="lx_wy">網易雲音樂</string>
+    <string name="lx_kw">酷我音樂</string>
+    <string name="lx_kg">酷狗音樂</string>
+    <string name="lx_tx">QQ 音樂</string>
+    <string name="lx_mg">咪咕音樂</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_cd_back">返回</string>
+    <string name="auth_show_password">顯示密碼</string>
+    <string name="auth_hide_password">隱藏密碼</string>
+    <string name="auth_connecting">正在連線…</string>
+    <string name="auth_connect">連線</string>
+    <string name="auth_connection_details">連線詳情</string>
+    <string name="auth_connection_details_subtitle">輸入伺服器地址與賬號憑證。</string>
+    <string name="auth_server_url">伺服器地址</string>
+    <string name="auth_username">使用者名稱</string>
+    <string name="auth_password">密碼</string>
+    <string name="auth_password_placeholder">請輸入密碼</string>
+    <string name="auth_username_placeholder_admin">admin</string>
+    <string name="toast_welcome_user">歡迎你，%1$s！</string>
+    <string name="auth_local_network_permission_denied">需要授予附近裝置許可權，才能連線區域網內的伺服器。</string>
+    <string name="auth_select_libraries_title">選擇要同步的媒體庫</string>
+    <string name="auth_select_libraries_subtitle">該伺服器存在多個音樂庫，請選擇需要同步的庫，後續可在伺服器控制面板修改。</string>
+    <string name="auth_select_libraries_confirm">儲存並同步</string>
+
+    <string name="auth_navidrome_title">Subsonic / Navidrome</string>
+    <string name="auth_navidrome_subtitle">連線到自建音樂伺服器</string>
+    <string name="auth_navidrome_info_card">支援 Navidrome、Airsonic、Gonic、Ampache 以及其他相容 Subsonic API 的服務端。</string>
+    <string name="auth_navidrome_server_url_hint">填寫完整伺服器地址，區域網使用 http://，外網遠端伺服器使用 https://。</string>
+    <string name="auth_navidrome_username_hint">填寫你的 Subsonic / Navidrome 賬號名。</string>
+    <string name="auth_navidrome_password_hint">若服務端支援，也可以使用應用專用密碼。</string>
+    <string name="auth_prefill_http">自動填入 http://</string>
+    <string name="auth_use_http">使用 HTTP / VPN</string>
+    <string name="auth_navidrome_footer">相容 Navidrome、Gonic、Airsonic 以及其他 Subsonic 協議伺服器</string>
+    <string name="cd_navidrome_logo">Navidrome</string>
+    <string name="cd_subsonic_logo">Subsonic</string>
+
+    <string name="auth_jellyfin_title">Jellyfin</string>
+    <string name="auth_jellyfin_info_card">可連線 Jellyfin 伺服器，區域網同時支援 HTTP、HTTPS 協議。</string>
+    <string name="auth_jellyfin_subtitle">連線你的 Jellyfin 媒體伺服器</string>
+    <string name="auth_jellyfin_connection_subtitle">輸入 Jellyfin 伺服器地址和賬號資訊。</string>
+    <string name="auth_jellyfin_server_url_hint">填寫包含埠的完整地址。區域網、Tailscale、.local、.lan 地址可使用 HTTP。</string>
+    <string name="auth_jellyfin_username_hint">你的 Jellyfin 賬號使用者名稱。</string>
+    <string name="auth_jellyfin_password_hint">你的 Jellyfin 賬號密碼。</string>
+    <string name="auth_jellyfin_footer">連線 Jellyfin 伺服器，流式播放你的音樂庫</string>
+    <string name="cd_jellyfin_logo">Jellyfin</string>
+
+
+    <string name="auth_web_retry">重試</string>
+</resources>

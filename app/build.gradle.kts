@@ -55,7 +55,7 @@ android {
         localeFilters.addAll(
             listOf(
                 "en", "ar", "cs", "de", "es", "fr", "in",
-                "it", "ko", "nb", "pt-rBR", "ru", "sk", "tr", "zh-rCN", "vi"
+                "it", "ko", "nb", "pt-rBR", "ru", "sk", "tr", "zh-rCN", "zh-rTW", "vi"
             )
         )
     }
@@ -78,7 +78,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pixel.player"
+        applicationId = "com.yuzlyn.pixelx"
         minSdk = 30
         targetSdk = 37
         versionCode = (project.findProperty("APP_VERSION_CODE") as? String)?.toInt() ?: 1
@@ -254,6 +254,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.okhttp)
+    implementation(libs.androidx.datastore.preferences)
+    implementation("com.squareup.okhttp3:okhttp-coroutines:${libs.versions.okhttp.get()}")
+    implementation("wang.harlon.quickjs:wrapper-android:3.2.3")
     implementation(libs.logging.interceptor)
     implementation(libs.gson)
     implementation(libs.kotlinx.serialization.json)

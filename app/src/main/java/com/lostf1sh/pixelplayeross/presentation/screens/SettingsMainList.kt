@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Lyrics
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
@@ -88,6 +89,13 @@ internal sealed interface MainSettingsEntry {
             iconTone = SettingsIconTone.SECONDARY,
             route = Screen.LyricsSettings.createRoute()
         ),
+        LX_SOURCES(
+            titleRes = R.string.lx_sources,
+            subtitleRes = R.string.lx_subtitle,
+            icon = Icons.Rounded.LibraryMusic,
+            iconTone = SettingsIconTone.TERTIARY,
+            route = Screen.LxSources.route
+        ),
         DOWNLOADS(
             titleRes = R.string.cloud_downloads_title,
             subtitleRes = R.string.cloud_downloads_settings_subtitle,
@@ -121,6 +129,7 @@ internal val mainSettingsEntries: List<MainSettingsEntry> = buildList {
         .filter { it != SettingsCategory.DEVICE_CAPABILITIES && it != SettingsCategory.ABOUT }
         .forEach { category ->
             add(MainSettingsEntry.Category(category))
+            if (category == SettingsCategory.LIBRARY) add(MainSettingsEntry.Destination.LX_SOURCES)
             if (category == SettingsCategory.PLAYBACK) add(MainSettingsEntry.Destination.LYRICS)
         }
     add(MainSettingsEntry.Destination.DOWNLOADS)

@@ -40,6 +40,7 @@ import com.lostf1sh.pixelplayeross.presentation.screens.CloudDownloadsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.UpdatesScreen
 import com.lostf1sh.pixelplayeross.presentation.model.SettingsCategory
 import com.lostf1sh.pixelplayeross.presentation.screens.AccountsScreen
+import com.lostf1sh.pixelplayeross.presentation.screens.LxSourcesScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.ArtistDetailScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.ArtistSettingsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.DailyMixScreen
@@ -230,6 +231,17 @@ fun AppNavigation(
                             navController.popBackStack()
                         }
                     )
+                }
+            }
+            composable(
+                route = Screen.LxSources.route,
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { popEnterTransition() },
+                popExitTransition = { popExitTransition() },
+            ) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    LxSourcesScreen(onBackClick = { navController.popBackStack() })
                 }
             }
             composable(

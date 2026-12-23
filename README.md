@@ -1,207 +1,38 @@
+# Pixelx
 
-<p align="center">
-  <img src="assets/PixelPlayerOSS.svg" alt="App Icon" height="250"/>
-</p>
+Pixelx 是 Android 11 以上的音樂播放器。它直接沿用 PixelPlayer 的 Compose 介面、音樂庫、佇列和 Media3 播放引擎，並加入 LX-N Music 的自訂音源功能。應用程式 ID 為 `com.yuzlyn.pixelx`，可和 PixelPlayer 並存。
 
-<p align="center">
-  <a href="https://github.com/PixelPlayerHQ/PixelPlayer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/PixelPlayerHQ/PixelPlayer?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
-  </a>
-  <a href="https://github.com/PixelPlayerHQ/PixelPlayer/releases">
-    <img src="https://img.shields.io/github/downloads/PixelPlayerHQ/PixelPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
-  </a>
-  <a href="https://github.com/sponsors/lostf1sh">
-    <img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors">
-  </a>
-  <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11+">
-  <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 license">
-</p>
+## 使用自訂音源
 
-<p align="center">
-  <img src="assets/screenshot1.jpeg" alt="PixelPlayer home screen" width="205"/>
-  <img src="assets/screenshot2.jpeg" alt="PixelPlayer now playing screen" width="205"/>
-  <img src="assets/screenshot3.jpeg" alt="PixelPlayer library screen" width="205"/>
-  <img src="assets/screenshot4.jpeg" alt="PixelPlayer lyrics screen" width="205"/>
-</p>
+1. 在「設定 → 自訂音源」選擇「從檔案匯入」或「從網址匯入」。網址需直接回傳 LX Music 的 `.js` 腳本。每個腳本上限為 2 MiB。
+2. 確認來源可信後點選音源名稱。初始化成功才會切換，若失敗會保留上一個可用音源。可保存多個音源，同時啟用一個。
+3. 選擇偏好音質。若該歌曲或音源未提供這個音質，會依音源支援的順序選擇可用音質。
+4. 在「搜尋」輸入關鍵字，再點選線上平台。點選歌曲後，Pixelx 會向音源請求播放網址。可用平台取決於腳本宣告的能力。
+5. 再點一次已啟用的音源即可停用。點選垃圾桶並確認可刪除腳本。若腳本提供更新提示，可自行檢視連結並匯入新版本。
 
-## What It Is
+本專案不附第三方播放音源。只啟用信任且有權使用的腳本，優先使用 HTTPS。腳本可以發出網路請求並取得播放歌曲的資訊。詳見 [隱私說明](PRIVACY.md)。
 
-PixelPlayer is an Android music player maintained by [@lostf1sh](https://github.com/lostf1sh). It focuses on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
+## 相容範圍
 
-The app works offline by default. Optional online services are disabled until you enable them in setup or settings.
+- 使用 LX 的 `inited`、`request` 和 `musicUrl` 介面，支援網易雲音樂 `wy`、酷我 `kw`、酷狗 `kg`、QQ 音樂 `tx` 和咪咕 `mg` 的歌曲搜尋與分頁。
+- 搜尋由內建的 LX-N 曲庫模組處理，播放時才由選取的音源解析網址。佇列保存歌曲資料，播放時重新解析，以免已過期的連結留在佇列中。
+- 能否播放由腳本、平台、所在地及歌曲授權決定。此版本沒有接入 LX 帳號同步、腳本歌詞、腳本封面或 LX 離線下載。
 
-Android application ID: `com.pixel.player`
+## 建置與測試
 
-## Public Android build
-
-This repository continues the PixelPlayerOSS codebase as one free, open-source edition. Both Stable and Alpha include all features, including direct audio output and the metadata editor. The Google Play edition is maintained separately. This build does not require Google Play Services and does not include Play billing, Firebase, Cast or Wear OS.
-
-## Features
-
-| Area | Highlights |
-| --- | --- |
-| Playback | Media3 playback engine, FFmpeg support, gapless playback, crossfade, custom transitions, queue controls, shuffle, repeat, sleep timer, external file playback |
-| Library | Local scanning for MP3, FLAC, AAC, OGG, WAV, M4A, albums, artists, genres, folders, favorites, playlists, stats, metadata editing |
-| Self-hosted | Navidrome/Subsonic and Jellyfin login, sync, streaming, artwork, and app-private offline downloads |
-| Lyrics | Embedded lyrics, local `.lrc` files, lyrics import/editing, optional LRCLIB lookup |
-| Artwork | Local artwork, album-art palette extraction, optional Deezer artist image lookup |
-| Metadata | On-demand MusicBrainz matching for recording, release, and artist identifiers |
-| UI | Jetpack Compose, Material 3, dynamic color, light/dark themes, Glance widgets, animated player surfaces |
-| Backup | Preferences, playlists, favorites, lyrics, stats, and app state backup/restore |
-
-## Online Services
-
-PixelPlayer separates offline playback from network lookups.
-
-| Service | Purpose | Default |
-| --- | --- | --- |
-| Navidrome/Subsonic | Self-hosted library sync, streaming, and offline downloads | User login required |
-| Jellyfin | Self-hosted library sync, streaming, and offline downloads | User login required |
-| MusicBrainz | On-demand metadata matching and identifier enrichment | Only when requested |
-| LRCLIB | Search online lyrics when local or embedded lyrics are missing | Off |
-| Deezer | Fetch missing artist artwork and cache it locally | Off |
-
-LRCLIB and Deezer can be enabled during first-run setup or later from `Settings > Music Management > Optional online services`. MusicBrainz searches run only when you choose the lookup action for a track.
-
-## Requirements
-
-| Requirement | Version |
-| --- | --- |
-| Android | 11 or newer, API 30+ |
-| JDK | 21 |
-| Android SDK | compile/target 37 |
-
-## Build From Source
-
-Clone the repository:
+使用 JDK 21、Android SDK 37 與專案內的 Gradle Wrapper。設定 `ANDROID_HOME` 或在 `local.properties` 指定 `sdk.dir`。
 
 ```sh
-git clone https://github.com/PixelPlayerHQ/PixelPlayer.git
-cd PixelPlayer
+./gradlew :app:assembleDebug -Ppixelplayer.enableAbiSplits=false
+./gradlew :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:connectedDebugAndroidTest -Ppixelplayer.enableAbiSplits=false \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.lostf1sh.pixelplayeross.data.lx.LxSessionTest
 ```
 
-Build the debug APK:
+通用測試版位於 `app/build/outputs/apk/debug/app-debug.apk`，套件名稱為 `com.yuzlyn.pixelx.debug`。最後一項測試需連接 Android 裝置或模擬器。
 
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug
-```
+## 程式來源與授權
 
-Build one universal debug APK for local installation:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Ppixelplayer.enableAbiSplits=false
-```
-
-Build an unsigned universal release APK for verification:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Ppixelplayer.enableAbiSplits=false -Ppixelplayer.disableReleaseSigning=true
-```
-
-Run unit tests:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
-```
-
-Generate the baseline profile with a connected device or emulator:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :baselineprofile:generateBaselineProfile
-```
-
-## Download
-
-Use [PixelPlayer releases](https://github.com/PixelPlayerHQ/PixelPlayer/releases). Choose `PixelPlayer-<version>-<code>-arm64-v8a.apk` for most devices or `armeabi-v7a` for older 32-bit devices. Both are the same FOSS edition. Older beta releases from before the move use a different application ID. Check for `com.pixel.player` before installing.
-
-In Obtainium, add `https://github.com/PixelPlayerHQ/PixelPlayer` as a new source. Enable prereleases only if you want Alpha builds. **Settings → Updates** also lets you select Stable or Alpha. Automatic daily checks are off by default. Switching channels waits for a newer build. After an upgrade, the first launch shows the installed version and a link to its release notes.
-
-### Moving from PixelPlayerOSS
-
-1. In PixelPlayerOSS, open **Settings → Backup & Restore → Export Backup**. Save the `.pxpl` file outside the app and keep the password if you encrypted it.
-2. Install PixelPlayer alongside PixelPlayerOSS. No uninstall is required. During setup, restore the backup or use **Settings → Backup & Restore → Import Backup**.
-3. Let the library scan finish and check your playlists, favorites and listening history. Sign back into your servers and download any offline tracks again. Keep the old app and the backup until you have verified the transfer.
-
-## Support
-
-If PixelPlayer is useful to you, you can support ongoing development through [GitHub Sponsors](https://github.com/sponsors/lostf1sh).
-
-## Project Structure
-
-```text
-app/src/main/java/com/lostf1sh/pixelplayeross/
-- data/             Room, repositories, preferences, services, workers
-- di/               Hilt modules and qualifiers
-- presentation/     Compose screens, components, navigation, ViewModels
-- ui/               Theme and Glance widgets
-- utils/            Shared utilities
-
-baselineprofile/      Macrobenchmark and baseline profile generation
-```
-
-## Tech Stack
-
-| Area | Technology |
-| --- | --- |
-| Language | Kotlin |
-| UI | Jetpack Compose |
-| Design | Material 3 |
-| Playback | AndroidX Media3, ExoPlayer, FFmpeg |
-| Database | Room |
-| Dependency Injection | Hilt |
-| Preferences | DataStore |
-| Background Work | WorkManager |
-| Networking | Retrofit, OkHttp |
-| Images | Coil |
-| Metadata | TagLib |
-
-## Contributing
-
-Contributions are welcome. Open an issue or pull request with a focused change and include test/build results when possible.
-
-Useful local checks:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:compileDebugKotlin
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:lintDebug
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
-```
-
-Release process: [docs/RELEASE.md](docs/RELEASE.md)
-
-Privacy policy: [PRIVACY.md](PRIVACY.md)
-
-Security policy: [SECURITY.md](SECURITY.md)
-
-## License
-
-The current PixelPlayer codebase is licensed under the [GNU General Public License v3.0](LICENSE) (`SPDX-License-Identifier: GPL-3.0-or-later`).
-
-Versions published before the PixelPlayerOSS import retain their original licenses.
-
-```
-PixelPlayer
-Copyright (C) 2026 Theo Vilardo
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-```
-
-Distributed APKs include third-party components under their own licenses. In particular, the optional FFmpeg decoder dependency `org.jellyfin.media3:media3-ffmpeg-decoder` is GPL-3.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-<p align="center">
-  Maintained by <a href="https://github.com/lostf1sh">lostf1sh</a>
-</p>
-<p align="center">
-  Logo designed by <a href="https://github.com/NPSummers">Aureal</a>.
-</p>
+- [PixelPlayer](https://github.com/PixelPlayerHQ/PixelPlayer/tree/f10cd4a4ab91ed03c813fbda1d0b85237e5652d3) 提供 Android 專案、介面和播放功能。保留[上游說明](README-PixelPlayer.md)供查閱原版功能。
+- [LX-N Music](https://github.com/souvenp/lx-netease-music-mobile/tree/2048457635a57a5ec1bf437bff827859c9ebef3c) 提供 QuickJS 橋接、預載腳本與曲庫模組。Pixelx 使用 Kotlin 協程、OkHttp 和 DataStore 連接 Android 與這些模組，無須另裝 React Native。
+- Pixelx 使用 [GPLv3](LICENSE)。LX-N Music 的沿用部分保留 [Apache 2.0](LICENSE-LX-N) 授權。詳見[第三方聲明](THIRD_PARTY_NOTICES.md)。

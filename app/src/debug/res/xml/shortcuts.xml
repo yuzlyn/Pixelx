@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_shuffle_long">
         <intent
             android:action="com.pixel.player.ACTION_SHUFFLE_ALL"
-            android:targetPackage="com.pixel.player.debug"
+            android:targetPackage="com.yuzlyn.pixelx.debug"
             android:targetClass="com.lostf1sh.pixelplayeross.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>

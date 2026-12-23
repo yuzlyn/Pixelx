@@ -151,7 +151,7 @@ private val AboutMaintainers = listOf(
     NonFossMaintainer,
 )
 
-private const val SourceRepoUrl = "https://github.com/PixelPlayerHQ/PixelPlayer"
+private const val SourceRepoUrl = "https://github.com/yuzlyn/Pixelx"
 private const val SponsorUrl = "https://github.com/sponsors/lostf1sh"
 
 private data class ProjectLink(

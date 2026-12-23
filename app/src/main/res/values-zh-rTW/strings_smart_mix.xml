@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mix_title">Smart Mix</string>
+    <string name="mix_tune_today">調整今日精選</string>
+    <string name="mix_daily_subtitle">先預覽更改，再應用到今天</string>
+    <string name="mix_library_subtitle">用你的音樂庫生成混音歌單</string>
+    <string name="mix_close">關閉混音</string>
+    <string name="mix_request_label">你想聽什麼？</string>
+    <string name="mix_request_placeholder">藝術家、流派、心情或活動</string>
+    <string name="mix_suggest_recent">最近請求：%1$s</string>
+    <string name="mix_suggest_rediscover">重溫 %1$s</string>
+    <string name="mix_back">返回你的請求</string>
+    <string name="mix_done">完成</string>
+    <string name="mix_thinking">思考中…</string>
+    <string name="mix_refine">細化你的混音</string>
+    <string name="mix_length">歌單長度</string>
+    <string name="mix_auto">自動</string>
+    <string name="mix_up_to">最多 %1$d 首</string>
+    <string name="mix_energy">能量</string>
+    <string name="mix_energy_calm">平靜</string>
+    <string name="mix_energy_steady">適中</string>
+    <string name="mix_energy_energetic">活力</string>
+    <string name="mix_refine_hint">“自動”會遵循你的請求。選擇能量會增加一項要求，匹配的歌曲可能會減少。</string>
+    <string name="mix_selection_summary">長度：%1$s · 能量：%2$s</string>
+    <string name="mix_edit_request">編輯請求</string>
+    <string name="mix_playlist_name">歌單名稱</string>
+    <string name="mix_short_result">音樂庫中匹配的歌曲少於請求數量。我們保留了你的要求。</string>
+    <string name="mix_preview_action">預覽混音</string>
+    <string name="mix_play">播放</string>
+    <string name="mix_use_today">用作今日精選</string>
+    <string name="mix_save">儲存歌單</string>
+    <string name="mix_saved_action">已儲存</string>
+    <string name="mix_saved">已儲存為 %1$s</string>
+    <string name="mix_save_failed">無法儲存此歌單。預覽仍保留在這裡，請重新儲存。</string>
+    <string name="mix_no_matches">未找到匹配的歌曲。請編輯你的請求，或將能量設為“自動”。</string>
+    <string name="mix_daily_updated">每日精選已更新</string>
+    <string name="mix_undo">撤銷</string>
+    <plurals name="mix_matching_songs">
+        <item quantity="other">%1$d 首匹配歌曲 · %2$d 分鐘</item>
+    </plurals>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="lx_sources">Custom music sources</string>
+    <string name="lx_subtitle">Import and manage LX Music scripts</string>
+    <string name="lx_add">Add a source</string>
+    <string name="lx_trust">Only enable scripts you trust. They can make network requests and receive details of songs you play.</string>
+    <string name="lx_file">Import from file</string>
+    <string name="lx_url">Import from URL</string>
+    <string name="lx_link">Script URL</string>
+    <string name="lx_empty">Import a .js file, then tap its name to enable it.</string>
+    <string name="lx_imported">Imported. Tap the source to enable it.</string>
+    <string name="lx_quality">Preferred quality</string>
+    <string name="lx_ready">Enabled · Open Search and select a platform</string>
+    <string name="lx_remove">Delete %1$s from this device?</string>
+    <string name="lx_failed">Could not import. Check the URL and use a new LX script up to 2 MiB.</string>
+    <string name="lx_init_failed">Could not enable this source. Check whether it supports online playback and try again.</string>
+    <string name="lx_search_failed">Could not reach this catalog.</string>
+    <string name="lx_prev">Previous page</string>
+    <string name="lx_next">Next page</string>
+    <string name="lx_update">Source update</string>
+    <string name="lx_open">Open link</string>
+    <string name="lx_wy">NetEase</string>
+    <string name="lx_kw">Kuwo</string>
+    <string name="lx_kg">Kugou</string>
+    <string name="lx_tx">QQ Music</string>
+    <string name="lx_mg">Migu</string>
+</resources>

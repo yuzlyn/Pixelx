@@ -1,10 +1,17 @@
 # Third-Party Notices
 
-PixelPlayer is licensed under the GNU General Public License v3.0 (GPL-3.0) and includes third-party open-source components.
+Pixelx is licensed under the GNU General Public License v3.0 (GPL-3.0) and includes third-party open-source components.
 
 Portions of this software were originally contributed to the public PixelPlayer repository under the MIT License. Those contributions remain licensed under the MIT License, and their notice is preserved as required.
 
 The full text of every license listed here is bundled in `licenses/texts/`.
+
+## Pixelx modifications
+
+- Pixelx is based on PixelPlayer (PixelPlayerHQ/PixelPlayer, revision `f10cd4a4ab91ed03c813fbda1d0b85237e5652d3`). The original contributor notices follow below.
+- LX-N Music contributors, `https://github.com/souvenp/lx-netease-music-mobile`, revision `2048457635a57a5ec1bf437bff827859c9ebef3c`, Apache License 2.0. Pixelx adapted `userApi` and `crypto` under `com/lxnetease/music/mobile`, `assets/script/user-api-preload.js`, the five `musicSdk` search adapters in `assets/script/catalog`, and script metadata parsing. The changes replace the React Native host with Android, use OkHttp, separate catalog search from user scripts and route playback through Media3. See LICENSE-LX-N in the source tree.
+- QuickJS Wrapper 3.2.3 by Harlon Wang, `https://github.com/HarlonWang/quickjs-wrapper`, Apache License 2.0. QuickJS by Fabrice Bellard and Charlie Gordon, MIT License.
+- Traditional Chinese resources include conversions of PixelPlayer's Simplified Chinese resources made with OpenCC (s2twp).
 
 ## PixelPlayer contributors
 

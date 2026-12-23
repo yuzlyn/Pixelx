@@ -485,7 +485,7 @@ fun AudioBookmarkFolderScreen(
         navController = navController,
         playerViewModel = playerViewModel
     ) {
-        val topBarState = rememberBookmarksCollapsibleTopBarState(maxTopBarHeight = 300.dp)
+        val topBarState = rememberCollapsibleListTopBarState(maxTopBarHeight = 300.dp)
         val density = LocalDensity.current
         val configuration = LocalConfiguration.current
         val headerImageRequestSize = remember(configuration.screenWidthDp, density.density) {
@@ -981,7 +981,7 @@ private fun rememberBookmarkGenreFont(
         )
     }
 
-private data class BookmarksCollapsibleTopBarState(
+internal data class CollapsibleListTopBarState(
     val lazyListState: LazyListState,
     val nestedScrollConnection: NestedScrollConnection,
     val headerHeight: Dp,
@@ -989,10 +989,10 @@ private data class BookmarksCollapsibleTopBarState(
 )
 
 @Composable
-private fun rememberBookmarksCollapsibleTopBarState(
+internal fun rememberCollapsibleListTopBarState(
     maxTopBarHeight: Dp = 174.dp,
     minTopBarContentHeight: Dp = 64.dp
-): BookmarksCollapsibleTopBarState {
+): CollapsibleListTopBarState {
     val density = LocalDensity.current
     val coroutineScope = rememberCoroutineScope()
     val lazyListState = rememberLazyListState()
@@ -1051,7 +1051,7 @@ private fun rememberBookmarksCollapsibleTopBarState(
         }
     }
 
-    return BookmarksCollapsibleTopBarState(
+    return CollapsibleListTopBarState(
         lazyListState = lazyListState,
         nestedScrollConnection = nestedScrollConnection,
         headerHeight = with(density) { topBarHeight.value.toDp() },

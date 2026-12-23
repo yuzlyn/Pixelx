@@ -38,6 +38,9 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import com.lostf1sh.pixelplayeross.data.lx.CatalogPage
+import kotlinx.coroutines.CancellationException
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -305,7 +308,29 @@ fun SearchScreen(
     LaunchedEffect(searchQuery) {
         playerViewModel.performSearch(searchQuery)
     }
-    val searchResults = searchUiState.searchResults
+    val lx: LxViewModel = hiltViewModel()
+    val source by lx.settings.collectAsStateWithLifecycle()
+    var selectedCode by rememberSaveable(source.selected, searchQuery.isBlank()) { mutableStateOf<String?>(null) }
+    val code = selectedCode?.takeIf { it in source.platforms && searchQuery.isNotBlank() }
+    var page by rememberSaveable(searchQuery, code) { mutableStateOf(1) }
+    var retry by remember { mutableStateOf(0) }
+    var remote by remember(searchQuery, code, page, retry, source.selected) {
+        mutableStateOf<Result<CatalogPage>?>(null)
+    }
+    LaunchedEffect(searchQuery, code, page, retry, source.selected) {
+        if (code == null) return@LaunchedEffect
+        delay(400)
+        remote = try {
+            Result.success(lx.search(code, searchQuery.trim(), page))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+    val searchResults = if (code == null) searchUiState.searchResults else remember(remote) {
+        remote?.getOrNull()?.songs.orEmpty().map { SearchResultItem.SongItem(it) }.toImmutableList()
+    }
     val handleSongMoreOptionsClick: (Song) -> Unit = { song ->
         playerViewModel.selectSongForInfo(song)
         showSongInfoBottomSheet = true
@@ -550,12 +575,19 @@ fun SearchScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(0.dp)
                                 ) {
-                                    SearchFilterChip(SearchFilterType.ALL, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.SONGS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.ALBUMS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.ARTISTS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.PLAYLISTS, currentFilter, playerViewModel)
-                                    SearchFilterChip(SearchFilterType.LYRICS, currentFilter, playerViewModel)
+                                    SearchFilterType.entries.forEach { filter ->
+                                        SearchFilterChip(stringResource(searchFilterLabelRes(filter)),
+                                            selected = code == null && filter == currentFilter) {
+                                            selectedCode = null
+                                            playerViewModel.updateSearchFilter(filter)
+                                        }
+                                    }
+                                    source.platforms.keys.forEach { platform ->
+                                        SearchFilterChip(platformName(platform), selected = platform == code) {
+                                            selectedCode = if (platform == code) null else platform
+                                            keyboardController?.hide()
+                                        }
+                                    }
                                 }
                             }
                         ) {
@@ -601,13 +633,30 @@ fun SearchScreen(
                                     .padding(vertical = 8.dp, horizontal = 8.dp)
                             )
                         }
+                        val pageCount = remote?.getOrNull()?.pages ?: 1
+                        if (code != null && pageCount > 1) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically) {
+                                TextButton(enabled = page > 1, onClick = { page-- }) { Text(stringResource(R.string.lx_prev)) }
+                                Text("$page / $pageCount")
+                                TextButton(enabled = page < pageCount, onClick = { page++ }) { Text(stringResource(R.string.lx_next)) }
+                            }
+                        }
                         Box(modifier = Modifier.fillMaxSize()) {
                             Crossfade(
                                 targetState = searchResults.isEmpty(),
                                 animationSpec = tween(durationMillis = 190),
                                 label = "search_results_fade"
                             ) { isEmpty ->
-                                if (isEmpty) {
+                                if (code != null && remote == null) {
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                                } else if (code != null && remote?.isFailure == true) {
+                                    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
+                                        horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(stringResource(R.string.lx_search_failed))
+                                        TextButton(onClick = { retry++ }) { Text(stringResource(R.string.cloud_download_retry)) }
+                                    }
+                                } else if (isEmpty) {
                                     EmptySearchResults(
                                         searchQuery = searchQuery,
                                         colorScheme = colorScheme
@@ -616,7 +665,7 @@ fun SearchScreen(
                                     SearchResultsList(
                                         results = searchResults,
                                         searchQuery = searchQuery,
-                                        selectedFilter = currentFilter,
+                                        selectedFilter = if (code == null) currentFilter else SearchFilterType.SONGS,
                                         playerViewModel = playerViewModel,
                                         onItemSelected = {
                                             if (searchQuery.isNotBlank()) {
@@ -1786,18 +1835,10 @@ private fun SearchSelectionBadge(
 @androidx.annotation.OptIn(UnstableApi::class)
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SearchFilterChip(
-    filterType: SearchFilterType,
-    currentFilter: SearchFilterType,
-    playerViewModel: PlayerViewModel,
-    modifier: Modifier = Modifier
-) {
-    val selected = filterType == currentFilter
-
+private fun SearchFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
     ToggleButton(
         checked = selected,
-        onCheckedChange = { playerViewModel.updateSearchFilter(filterType) },
-        modifier = modifier,
+        onCheckedChange = { onClick() },
         colors = ToggleButtonDefaults.colors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1813,7 +1854,7 @@ fun SearchFilterChip(
             )
             Spacer(Modifier.width(8.dp))
         }
-        Text(stringResource(searchFilterLabelRes(filterType)))
+        Text(label)
     }
 }
 

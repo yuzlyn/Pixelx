@@ -337,6 +337,16 @@ object SettingsRegistry {
                 keywordsStatic = listOf("reset lyrics", "imported lyrics", "clear", "remove", "delete lyrics")
             ),
 
+            SettingSpec(
+                id = "lx_sources",
+                itemKey = "item_lx_sources",
+                titleRes = R.string.lx_sources,
+                subtitleRes = R.string.lx_subtitle,
+                category = SettingsCategory.LIBRARY,
+                subscreenRoute = Screen.LxSources.route,
+                type = SettingType.NAVIGABLE_CARD,
+                keywordsStatic = listOf("lx", "script", "js", "音源", "洛雪", "自定义源", "自訂音源")
+            ),
             // --- ACCOUNTS (grouped under Library) ---
             SettingSpec(
                 id = "accounts_hub",

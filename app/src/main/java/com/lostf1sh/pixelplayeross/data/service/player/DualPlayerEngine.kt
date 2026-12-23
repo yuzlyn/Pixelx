@@ -22,6 +22,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.ResolvingDataSource
+import com.lostf1sh.pixelplayeross.data.lx.LxRepository
+import com.lostf1sh.pixelplayeross.data.lx.LxProtocol
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -260,6 +262,7 @@ class DualPlayerEngine @Inject constructor(
     private val navidromeStreamProxy: NavidromeStreamProxy,
     private val jellyfinStreamProxy: com.lostf1sh.pixelplayeross.data.jellyfin.JellyfinStreamProxy,
     private val cloudOfflineRepository: CloudOfflineRepository,
+    private val lxRepository: LxRepository,
     private val equalizerManager: EqualizerManager
 ) {
     private companion object {
@@ -272,7 +275,7 @@ class DualPlayerEngine @Inject constructor(
         private const val POST_TRANSITION_OFFLOAD_GUARD_MS = 2_000L
         private const val MAX_AUXILIARY_TIMELINE_ITEMS = QueueWindowPolicy.MAX_AUXILIARY_TIMELINE_ITEMS
         private val LOCAL_MEDIA_SCHEMES = setOf("content", "file", "android.resource")
-        private val REMOTE_MEDIA_SCHEMES = setOf("http", "https", "navidrome", "jellyfin")
+        private val REMOTE_MEDIA_SCHEMES = setOf("http", "https", "navidrome", "jellyfin", LxProtocol.SCHEME)
         private val CLOUD_PROXY_SCHEMES = setOf("navidrome", "jellyfin")
     }
 
@@ -1193,6 +1196,14 @@ class DualPlayerEngine @Inject constructor(
             override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
                 val uri = dataSpec.uri
                 val scheme = uri.scheme
+                if (scheme == LxProtocol.SCHEME) {
+                    try {
+                        val url = runBlocking { lxRepository.resolve(uri) }
+                        return dataSpec.buildUpon().setUri(url).build()
+                    } catch (e: Exception) {
+                        throw IOException("Failed to resolve LX stream", e)
+                    }
+                }
                 if (scheme in CLOUD_PROXY_SCHEMES) {
                     val originalUri = uri.toString()
                     val offlineUri = try {

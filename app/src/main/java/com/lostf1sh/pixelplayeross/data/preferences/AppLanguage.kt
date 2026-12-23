@@ -20,6 +20,7 @@ enum class AppLanguage(val tag: String, @StringRes val labelRes: Int) {
     SLOVAK("sk", R.string.setcat_language_slovak),
     TURKISH("tr", R.string.setcat_language_turkish),
     ZH_RCN("zh-CN", R.string.language_zh_rCN),
+    ZH_RTW("zh-TW", R.string.language_zh_rTW),
     VIETNAMESE("vi", R.string.setcat_language_vietnamese),
     PORTUGUESE_BR("pt-BR", R.string.setcat_language_portuguese_br);
 
