@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.lostf1sh.pixelplayeross.presentation.model.SettingsCategory
 import com.lostf1sh.pixelplayeross.presentation.navigation.Screen
+import com.lostf1sh.pixelplayeross.presentation.settings.search.SettingsRegistry
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertSame
@@ -59,6 +60,19 @@ class SettingsMainListTest {
 
         assertEquals(expected.size, mainSettingsEntries.size)
         assertEquals(expected.toSet(), mainSettingsEntries.toSet())
+    }
+
+    @Test
+    fun `stats bookmarks and equalizer each have one matching settings and search destination`() {
+        for (route in listOf(Screen.Stats.route, Screen.AudioBookmarks.route, Screen.Equalizer.createRoute())) {
+            val row = mainSettingsEntries.single { it.route == route }
+            val result = SettingsRegistry.allSettings.single { it.subscreenRoute == route }
+            val title = when (row) {
+                is MainSettingsEntry.Category -> row.category.titleRes
+                is MainSettingsEntry.Destination -> row.titleRes
+            }
+            assertEquals(title, result.titleRes)
+        }
     }
 
     @Test

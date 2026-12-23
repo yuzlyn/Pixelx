@@ -98,11 +98,12 @@ object SettingsRegistry {
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("collapse", "collapsed", "expand", "fold", "artist page", "album list")
             ),
-            // An action because the stats route declares no highlightKey argument to append.
+            // These screens have no highlightKey argument, so open their routes directly.
             SettingSpec(
                 id = "listening_stats",
                 itemKey = "item_listening_stats",
                 titleRes = R.string.presentation_batch_g_stats_title,
+                subtitleRes = R.string.presentation_batch_g_stats_section_listening_habits,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.Stats.route,
                 type = SettingType.ACTION,
@@ -110,6 +111,17 @@ object SettingsRegistry {
                     "stats", "statistics", "listening", "history", "habits", "top songs", "most played", "heavy rotation"
                 ),
                 onAction = { it.navigateSafely(Screen.Stats.route) }
+            ),
+            SettingSpec(
+                id = "audio_bookmarks",
+                itemKey = "item_audio_bookmarks",
+                titleRes = R.string.audio_bookmarks_title,
+                subtitleRes = R.string.add_bookmark_saved_point,
+                category = SettingsCategory.LIBRARY,
+                subscreenRoute = Screen.AudioBookmarks.route,
+                type = SettingType.ACTION,
+                keywordsStatic = listOf("bookmark", "bookmarks", "saved positions", "書籤", "书签"),
+                onAction = { it.navigateSafely(Screen.AudioBookmarks.route) }
             ),
             SettingSpec(
                 id = "library_min_duration",

@@ -326,9 +326,6 @@ Dấu gạch chéo ngược (\) có thể dùng để thoát ký tự phân tác
     <string name="presentation_batch_g_album_sel_queue_hint">Phát hoặc đưa các album đã chọn vào hàng đợi.</string>
     <string name="presentation_batch_g_album_sel_limit">Đã đạt giới hạn chọn tối đa %1$d album</string>
     <string name="presentation_batch_g_app_tagline">Tự do thưởng thức âm nhạc theo cách của bạn</string>
-    <string name="sidebar_edit_shortcuts">Chỉnh sửa lối tắt thanh bên</string>
-    <string name="sidebar_shortcuts_dialog_title">Tùy biến lối tắt</string>
-    <string name="sidebar_open">Mở thanh bên</string>
     <string name="presentation_batch_g_brick_high">Điểm cao: %1$d</string>
     <string name="presentation_batch_g_brick_cd_close">Đóng trò chơi</string>
     <string name="presentation_batch_g_brick_stat_score">ĐIỂM</string>

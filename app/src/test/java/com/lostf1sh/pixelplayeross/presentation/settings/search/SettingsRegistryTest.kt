@@ -117,16 +117,16 @@ class SettingsRegistryTest {
     }
 
     @Test
-    fun `listening stats result opens the stats route without a highlight query`() {
-        // The stats destination declares no highlightKey argument, so the result must not
-        // fall back to createNavigationRoute().
+    fun `stats and bookmarks results open directly without a highlight query`() {
         val navController = mockk<NavController>(relaxed = true)
         every { navController.currentBackStackEntry?.lifecycle?.currentState } returns
             Lifecycle.State.RESUMED
 
         spec("listening_stats").onAction!!.invoke(navController)
+        spec("audio_bookmarks").onAction!!.invoke(navController)
 
         verify(exactly = 1) { navController.navigate(Screen.Stats.route, any<NavOptionsBuilder.() -> Unit>()) }
+        verify(exactly = 1) { navController.navigate(Screen.AudioBookmarks.route, any<NavOptionsBuilder.() -> Unit>()) }
     }
 
     @Test

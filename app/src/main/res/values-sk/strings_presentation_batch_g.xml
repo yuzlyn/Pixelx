@@ -311,9 +311,6 @@
     <string name="presentation_batch_g_album_sel_queue_hint">Pri pridaní do frontu a prehrávaní sa zachová poradie výberu.</string>
     <string name="presentation_batch_g_album_sel_limit">Maximálny počet albumov na výber: %1$d.</string>
     <string name="presentation_batch_g_app_tagline">Hudobný prehrávač</string>
-    <string name="sidebar_edit_shortcuts">Upraviť skratky</string>
-    <string name="sidebar_shortcuts_dialog_title">Skratky bočného panela</string>
-    <string name="sidebar_open">Otvoriť ponuku</string>
     <string name="presentation_batch_g_brick_high">REKORD %1$d</string>
     <string name="presentation_batch_g_brick_cd_close">Zavrieť</string>
     <string name="presentation_batch_g_brick_stat_score">SKÓRE</string>

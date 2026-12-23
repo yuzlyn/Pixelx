@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -96,6 +98,20 @@ internal sealed interface MainSettingsEntry {
             iconTone = SettingsIconTone.TERTIARY,
             route = Screen.LxSources.route
         ),
+        LISTENING_STATS(
+            titleRes = R.string.presentation_batch_g_stats_title,
+            subtitleRes = R.string.presentation_batch_g_stats_section_listening_habits,
+            icon = Icons.Rounded.BarChart,
+            iconTone = SettingsIconTone.SECONDARY,
+            route = Screen.Stats.route
+        ),
+        AUDIO_BOOKMARKS(
+            titleRes = R.string.audio_bookmarks_title,
+            subtitleRes = R.string.add_bookmark_saved_point,
+            icon = Icons.Rounded.Bookmark,
+            iconTone = SettingsIconTone.PRIMARY,
+            route = Screen.AudioBookmarks.route
+        ),
         DOWNLOADS(
             titleRes = R.string.cloud_downloads_title,
             subtitleRes = R.string.cloud_downloads_settings_subtitle,
@@ -129,7 +145,11 @@ internal val mainSettingsEntries: List<MainSettingsEntry> = buildList {
         .filter { it != SettingsCategory.DEVICE_CAPABILITIES && it != SettingsCategory.ABOUT }
         .forEach { category ->
             add(MainSettingsEntry.Category(category))
-            if (category == SettingsCategory.LIBRARY) add(MainSettingsEntry.Destination.LX_SOURCES)
+            if (category == SettingsCategory.LIBRARY) {
+                add(MainSettingsEntry.Destination.LX_SOURCES)
+                add(MainSettingsEntry.Destination.LISTENING_STATS)
+                add(MainSettingsEntry.Destination.AUDIO_BOOKMARKS)
+            }
             if (category == SettingsCategory.PLAYBACK) add(MainSettingsEntry.Destination.LYRICS)
         }
     add(MainSettingsEntry.Destination.DOWNLOADS)

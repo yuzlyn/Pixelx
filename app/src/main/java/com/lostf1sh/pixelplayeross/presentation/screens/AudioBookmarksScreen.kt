@@ -177,7 +177,6 @@ import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 fun AudioBookmarksScreen(
     navController: NavController,
     playerViewModel: PlayerViewModel,
-    onOpenSidebar: () -> Unit,
     bookmarksViewModel: AudioBookmarksViewModel = hiltViewModel()
 ) {
     val bookmarks by bookmarksViewModel.allBookmarks.collectAsStateWithLifecycle()
@@ -343,11 +342,7 @@ fun AudioBookmarksScreen(
                     query = query,
                     onQueryChange = { query = it },
                     surfaceFraction = topBarSurfaceFraction,
-                    onNavigationClick = {
-                        if (!navController.popBackStack()) {
-                            onOpenSidebar()
-                        }
-                    },
+                    onNavigationClick = { navController.navigateUp() },
                     onClearQuery = { query = "" },
                     modifier = Modifier
                         .align(Alignment.TopCenter)

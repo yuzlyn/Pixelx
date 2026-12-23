@@ -326,9 +326,6 @@
     <string name="presentation_batch_g_album_sel_queue_hint">加入佇列並播放將嚴格遵循你的選中順序。</string>
     <string name="presentation_batch_g_album_sel_limit">上限：單次最多選擇 %1$d 張專輯。</string>
     <string name="presentation_batch_g_app_tagline">音樂播放器</string>
-    <string name="sidebar_edit_shortcuts">編輯快捷方式</string>
-    <string name="sidebar_shortcuts_dialog_title">側邊欄快捷方式</string>
-    <string name="sidebar_open">開啟選單</string>
     <string name="presentation_batch_g_brick_high">最高分 %1$d</string>
     <string name="presentation_batch_g_brick_cd_close">關閉</string>
     <string name="presentation_batch_g_brick_stat_score">分數</string>
