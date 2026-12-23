@@ -31,6 +31,19 @@ Pixelx 是 Android 11 以上的音樂播放器。它直接沿用 PixelPlayer 的
 
 通用測試版位於 `app/build/outputs/apk/debug/app-debug.apk`，套件名稱為 `com.yuzlyn.pixelx.debug`。最後一項測試需連接 Android 裝置或模擬器。
 
+### 在手機上測試動畫效能
+
+比較動畫時，請用與正式版相同的 R8 最佳化和 Baseline Profile。下列命令產生可覆蓋本機 Debug 版的 APK，需使用相同的 Debug 金鑰。
+
+```sh
+./gradlew :app:assembleRelease -Ppixelx.localPerformanceBuild=true -Ppixelplayer.enableAbiSplits=false
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+這個選項只供本機測試。套件名稱仍為 `com.yuzlyn.pixelx.debug`，應用程式顯示為「Pixelx」，無法附加除錯器。發佈時請省略 `-Ppixelx.localPerformanceBuild=true` 並重新建置，以使用正式套件名稱和簽章設定。
+
+測試時先在首頁展開、收起播放器一次。執行 `adb shell dumpsys gfxinfo com.yuzlyn.pixelx.debug reset`，重複同一動作 8 輪，再執行 `adb shell dumpsys gfxinfo com.yuzlyn.pixelx.debug framestats`。分別記錄 `Janky frames` 和 `95th percentile`，並固定手機、歌曲與播放狀態。比較分頁切換或拖曳時，請為每一組動作重新計數。
+
 ## 程式來源與授權
 
 - [PixelPlayer](https://github.com/PixelPlayerHQ/PixelPlayer/tree/f10cd4a4ab91ed03c813fbda1d0b85237e5652d3) 提供 Android 專案、介面和播放功能。保留[上游說明](README-PixelPlayer.md)供查閱原版功能。

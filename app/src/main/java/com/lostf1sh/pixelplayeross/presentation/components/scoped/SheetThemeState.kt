@@ -1,6 +1,7 @@
 package com.lostf1sh.pixelplayeross.presentation.components.scoped
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -8,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.util.lerp
 import com.lostf1sh.pixelplayeross.data.model.Song
 import com.lostf1sh.pixelplayeross.data.preferences.ThemePreference
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.ColorSchemePair
@@ -29,12 +30,12 @@ import com.lostf1sh.pixelplayeross.ui.theme.withAmoledSurfaces
  * reading directly from the [Animatable] expansion fraction during the draw phase.
  * This eliminates per-frame recomposition that the old [Transition]-based approach caused.
  */
+@Stable
 internal data class SheetThemeState(
     val albumColorScheme: ColorScheme,
     val miniPlayerScheme: ColorScheme,
     val isPreparingPlayback: Boolean,
-    val miniReadyAlpha: Float,
-    val miniAppearScale: Float,
+    val miniAppearProgress: Animatable<Float, AnimationVector1D>,
     val playerAreaBackground: Color
 )
 
@@ -128,10 +129,8 @@ internal fun rememberSheetThemeState(
         )
     }
 
-    val rawMiniPlayerScheme = rawAlbumColorScheme
-
     val albumColorScheme = rememberBatchAnimatedColorScheme(rawAlbumColorScheme)
-    val miniPlayerScheme = rememberBatchAnimatedColorScheme(rawMiniPlayerScheme)
+    val miniPlayerScheme = albumColorScheme
 
     val miniAppearProgress = remember { Animatable(0f) }
     LaunchedEffect(currentSong?.id) {
@@ -145,16 +144,13 @@ internal fun rememberSheetThemeState(
         }
     }
 
-    val miniReadyAlpha = miniAppearProgress.value
-    val miniAppearScale = lerp(0.985f, 1f, miniAppearProgress.value)
     val playerAreaBackground = miniPlayerScheme.primaryContainer
 
     return SheetThemeState(
         albumColorScheme = albumColorScheme,
         miniPlayerScheme = miniPlayerScheme,
         isPreparingPlayback = isPreparingPlayback,
-        miniReadyAlpha = miniReadyAlpha,
-        miniAppearScale = miniAppearScale,
+        miniAppearProgress = miniAppearProgress,
         playerAreaBackground = playerAreaBackground
     )
 }

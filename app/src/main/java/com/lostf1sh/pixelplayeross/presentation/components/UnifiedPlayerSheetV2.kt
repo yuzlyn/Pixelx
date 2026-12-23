@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -169,7 +168,6 @@ fun UnifiedPlayerSheetV2(
 
     val infrequentPlayerStateReference = playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
     val infrequentPlayerState = infrequentPlayerStateReference.value
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
 
     val currentPositionState = playerViewModel.currentPlaybackPosition.collectAsStateWithLifecycle()
     val positionToDisplayProvider = remember(currentPositionState) {
@@ -192,7 +190,7 @@ fun UnifiedPlayerSheetV2(
     val preparingSongId = playerUiSheetSlice.preparingSongId
 
     val currentSheetContentState by playerViewModel.sheetState.collectAsStateWithLifecycle()
-    val predictiveBackCollapseProgress by playerViewModel.predictiveBackCollapseFraction.collectAsStateWithLifecycle()
+    val predictiveBackCollapseProgressState = playerViewModel.predictiveBackCollapseFraction.collectAsStateWithLifecycle()
     val predictiveBackSwipeEdge by playerViewModel.predictiveBackSwipeEdge.collectAsStateWithLifecycle()
     val prewarmFullPlayer = rememberPrewarmFullPlayer(infrequentPlayerState.currentSong?.id)
 
@@ -386,7 +384,7 @@ fun UnifiedPlayerSheetV2(
         collapsedStateHorizontalPadding = collapsedStateHorizontalPadding,
         collapsedStateHorizontalPaddingStart = collapsedStateHorizontalPaddingStart,
         collapsedStateHorizontalPaddingEnd = collapsedStateHorizontalPaddingEnd,
-        predictiveBackCollapseProgress = predictiveBackCollapseProgress,
+        predictiveBackCollapseProgressState = predictiveBackCollapseProgressState,
         predictiveBackSwipeEdge = predictiveBackSwipeEdge,
         currentSheetContentState = currentSheetContentState,
         playerContentExpansionFraction = playerContentExpansionFraction,
@@ -509,15 +507,15 @@ fun UnifiedPlayerSheetV2(
         }
     )
 
-    PlayerSheetPredictiveBackHandler(
+    PlayerSheetPredictiveBackNavHost(
         enabled = canHandlePlayerBack,
+        navController = navController,
         playerViewModel = playerViewModel,
         sheetCollapsedTargetY = sheetCollapsedTargetY,
         sheetExpandedTargetY = sheetExpandedTargetY,
         sheetMotionController = sheetMotionController,
         animationDurationMs = ANIMATION_DURATION_MS,
-        onSwipeEdgeChanged = { playerViewModel.updatePredictiveBackSwipeEdge(it) },
-        registrationKey = currentBackStackEntry?.id
+        onSwipeEdgeChanged = { playerViewModel.updatePredictiveBackSwipeEdge(it) }
     )
 
     val queuePredictiveBackProgress = remember { Animatable(0f) }
@@ -578,11 +576,10 @@ fun UnifiedPlayerSheetV2(
     val albumColorScheme = sheetThemeState.albumColorScheme
     val miniPlayerScheme = sheetThemeState.miniPlayerScheme
     val isPreparingPlayback = sheetThemeState.isPreparingPlayback
-    val miniReadyAlpha = sheetThemeState.miniReadyAlpha
-    val miniAppearScale = sheetThemeState.miniAppearScale
+    val miniAppearProgress = sheetThemeState.miniAppearProgress
     val playerAreaBackground = sheetThemeState.playerAreaBackground
     val isDragging = sheetBackAndDragState.isDragging
-    val visualCardShadowElevation by remember(showQueueSheet, miniReadyAlpha, isDragging) {
+    val visualCardShadowElevationState = remember(showQueueSheet, miniAppearProgress, isDragging) {
         derivedStateOf {
             if (
                 showQueueSheet ||
@@ -592,7 +589,7 @@ fun UnifiedPlayerSheetV2(
             ) {
                 0.dp
             } else {
-                (3f * miniReadyAlpha).dp
+                (3f * miniAppearProgress.value).dp
             }
         }
     }
@@ -668,11 +665,13 @@ fun UnifiedPlayerSheetV2(
                             .graphicsLayer {
                                 // offsetAnimatable and skipOffsetX are mutually exclusive: the
                                 // active horizontal gesture owns one and leaves the other at 0.
+                                val appear = miniAppearProgress.value
+                                val appearScale = androidx.compose.ui.util.lerp(0.985f, 1f, appear)
                                 translationX = offsetAnimatable.value + skipOffsetX.value
                                 translationY = collapsedDismissOffsetY.value
-                                scaleX = miniAppearScale
-                                scaleY = visualOvershootScaleY.value * miniAppearScale
-                                alpha = miniReadyAlpha * skipContentAlpha.value
+                                scaleX = appearScale
+                                scaleY = visualOvershootScaleY.value * appearScale
+                                alpha = appear * skipContentAlpha.value
                                 transformOrigin = TransformOrigin(0.5f, 1f)
                             }
                             .layout { measurable, constraints ->
@@ -697,16 +696,20 @@ fun UnifiedPlayerSheetV2(
                                     placeable.placeRelative(startPaddingPx, 0)
                                 }
                             }
-                            .shadow(
-                                elevation = visualCardShadowElevation,
-                                shape = sheetInteractionState.playerShadowShape,
+                            .graphicsLayer {
+                                shadowElevation = visualCardShadowElevationState.value.toPx()
+                                shape = sheetInteractionState.playerShadowShape
                                 clip = false
-                            )
+                            }
                             .background(
                                 color = playerAreaBackground,
                                 shape = sheetInteractionState.playerShadowShape
                             )
-                            .clip(sheetInteractionState.playerShadowShape)
+                            // The top clip goes last: Compose takes the touch and accessibility
+                            // bounds of the modifiers below from the innermost clip, and only the
+                            // bottom clip reaches above the card.
+                            .clip(sheetInteractionState.playerBottomClipShape)
+                            .clip(sheetInteractionState.playerTopClipShape)
                             .miniPlayerHorizontalGesture(
                                 enabled = currentSheetContentState == PlayerSheetState.COLLAPSED,
                                 skipMode = miniPlayerSwipeToSkip,
@@ -859,5 +862,30 @@ fun UnifiedPlayerSheetV2(
     UnifiedPlayerSaveQueueLayer(
         pendingOverlay = pendingSaveQueueOverlay,
         onDismissOverlay = { sheetModalOverlayController.dismissSaveQueueOverlay() }
+    )
+}
+
+@androidx.annotation.OptIn(UnstableApi::class)
+@Composable
+private fun PlayerSheetPredictiveBackNavHost(
+    enabled: Boolean,
+    navController: NavHostController,
+    playerViewModel: PlayerViewModel,
+    sheetCollapsedTargetY: Float,
+    sheetExpandedTargetY: Float,
+    sheetMotionController: SheetMotionController,
+    animationDurationMs: Int,
+    onSwipeEdgeChanged: (Int?) -> Unit
+) {
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    PlayerSheetPredictiveBackHandler(
+        enabled = enabled,
+        playerViewModel = playerViewModel,
+        sheetCollapsedTargetY = sheetCollapsedTargetY,
+        sheetExpandedTargetY = sheetExpandedTargetY,
+        sheetMotionController = sheetMotionController,
+        animationDurationMs = animationDurationMs,
+        onSwipeEdgeChanged = onSwipeEdgeChanged,
+        registrationKey = currentBackStackEntry?.id
     )
 }
