@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -16,6 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -26,12 +31,14 @@ import com.lostf1sh.pixelplayeross.data.lx.LxRepository
 import com.lostf1sh.pixelplayeross.data.lx.LxSettings
 import com.lostf1sh.pixelplayeross.presentation.components.CollapsibleCommonTopBar
 import com.lostf1sh.pixelplayeross.presentation.components.MiniPlayerHeight
+import com.lostf1sh.pixelplayeross.presentation.components.ToggleSegmentButton
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import java.io.IOException
 import javax.inject.Inject
 
 @HiltViewModel
@@ -65,7 +72,13 @@ internal class LxViewModel @Inject constructor(private val repository: LxReposit
     }
 
     fun delete(id: String) = perform { repository.remove(id, delete = true) }
-    fun prefer(type: String) = perform { repository.prefer(type) }
+    // DataStore serializes edits. Keep the controls in place and responsive while saving.
+    fun prefer(type: String) {
+        viewModelScope.launch {
+            try { repository.prefer(type) }
+            catch (_: IOException) { message = R.string.error_unknown }
+        }
+    }
     suspend fun search(code: String, query: String, page: Int) = repository.search(code, query, page)
 }
 
@@ -136,15 +149,31 @@ internal fun LxSourcesScreen(onBackClick: () -> Unit, viewModel: LxViewModel = h
                     )
                 }
             }
-            if (state.selected != null) item {
+            if (state.selected != null) item(key = "lx_quality") {
                 val names = state.platforms.keys.map { platformName(it) }
                 Text(stringResource(R.string.lx_quality), style = MaterialTheme.typography.titleMedium)
                 Text(names.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
                 val options = state.platforms.values.flatten().distinct()
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val quality = state.quality.takeIf { it in options } ?: options.firstOrNull()
+                FlowRow(
+                    modifier = Modifier.padding(top = 8.dp).selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     options.forEach { type ->
-                        FilterChip(selected = type == (state.quality.takeIf { it in options } ?: options.first()),
-                            onClick = { viewModel.prefer(type) }, label = { Text(type.uppercase()) })
+                        val active = type == quality
+                        ToggleSegmentButton(
+                            modifier = Modifier.widthIn(min = 92.dp).width(IntrinsicSize.Max).height(48.dp)
+                                .semantics { role = Role.RadioButton; selected = active },
+                            text = type.uppercase(),
+                            active = active,
+                            activeColor = MaterialTheme.colorScheme.primary,
+                            inactiveColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary,
+                            inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            activeCornerRadius = 24.dp,
+                            onClick = { if (!active) viewModel.prefer(type) },
+                        )
                     }
                 }
             }
